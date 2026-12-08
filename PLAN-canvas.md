@@ -4,7 +4,7 @@ Asked for 2026-11-02 (Heath). Plan by Claude Opus; decisions answered the same d
 
 ## What Heath asked for
 
-Bring back the large whiteboard from the first version of the tool, the **Sandworm Report Build Board** (https://claude.ai/artifact/SV4YH4Pt9jAm4YTrtZBQDG). That board had three areas: *Requirements*, a *"Report build: drag options here"* column, and *Draft options*, which held about 60 colour-coded stickies (one per option: fact sheets, questions A/B/C, narratives, include or leave out). Heath dragged options into the build column. In the new tool:
+Bring back the large whiteboard from the first version of the tool, the **Sandworm Report Build Board**. That board had three areas: *Requirements*, a *"Report build: drag options here"* column, and *Draft options*, which held about 60 colour-coded stickies (one per option: fact sheets, questions A/B/C, narratives, include or leave out). Heath dragged options into the build column. In the new tool:
 
 - A very large canvas where report pieces can be dragged, placed freely and grouped.
 - On the canvas, a **structured, sectioned box that is the current draft**, in its current order. Anything outside the box is not in the report.
@@ -95,7 +95,7 @@ Each phase:
 - Rebuild **both** packs and run the smoke test on each. Extend `tests/smoke.js` for the new behaviour: toggle, pan and zoom maths, sanitize of a bad canvas document, the move-in and move-out writes.
 - Compare with the previous output (`tests/compare.py`) and explain every difference.
 - Commit.
-- Publish to the **test artifact only** (https://claude.ai/artifact/Fej9Ys6A4hcWuuh8QC82si), after Heath's yes, so Heath can try it before the live Manufacturing and OT builders change.
+- Publish to the **test artifact only**, after Heath's yes, so Heath can try it before the live Manufacturing and OT builders change.
 
 ## Risks
 

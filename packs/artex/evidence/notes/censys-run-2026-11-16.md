@@ -4,7 +4,7 @@ updated: 2026-11-17
 citekey: "tia2026censysartex (row in artex/sources.csv since 27 November 2026; the location §N is the query id from queries.json)"
 scope: "34 Censys Platform queries for AI attack frameworks, run 16 November 2026 (05:29 to 05:41 UTC). TIA's own measurement, not a corpus source"
 data: "artex/data/censys-2026-11-16/ (queries.json, facets.json, cards.json, comparison/)"
-dashboard: "https://claude.ai/artifact/CHf3UFENVbV4pso9jvdUCA (private)"
+dashboard: "a private artifact (not shared)"
 ---
 
 This note records how TIA counted internet-exposed AI attack framework consoles on 16 November 2026, and what the counts were. It is the methods record behind every `[tia2026censysartex, §<query id>]` citation in draft 2. Each `##` section below is also a measurement card (`CEN-…`) in the AI attack frameworks builder; the card adds the exact query text and count for each query id from `queries.json`.

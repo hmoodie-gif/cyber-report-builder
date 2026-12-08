@@ -81,7 +81,7 @@ The release path for the builder as a Claude artifact (spec #98, ADR 0011): a Cl
 
 - Edit the shared skill files in `plugin-src/` (`contracts.md`, `reading-the-report.md`, `check_quotes.py`) and `engine/base-guide.md`; `python -I plugin_build.py` copies them, and the last passing base page (`packs/base/dist/stable.html`), into the skills. `check_all.py` runs it, then `tests/test_plugin.py`, when every pack passed.
 - `python -I tests/test_plugin.py`: manifest, skills, evals lists, the bundled page byte-identical to the last passing build, the quote checker's rule, and `claude plugin validate` where the CLI is installed.
-- The fallback template is Heath's private artifact "Report Builder" (https://claude.ai/artifact/QhBnwTew3tnTijPMiEfM86, published 2026-12-08 from `packs/base/dist/stable.html`, capabilities `db`, `user`, `sample`, `downloads`, `dictation`, `desktop`); its link is in `plugin/skills/make-builder/references/copy-from-template.md`. It stays private (Heath, 2026-12-08: no public template). To update it, republish `index.html` from the newest passing base build. Before each release raise `version`. The plugin ships from GitHub only (Heath, 2026-12-08): it is not submitted to Anthropic's plugin directory.
+- There is no published template builder (Heath, 2026-12-08: no public template). Every new builder is made from the page bundled in the plugin (`plugin/skills/make-builder/assets/`); `references/copy-from-template.md` says what to do when a session cannot publish that file.
 
 ## Publishing
 

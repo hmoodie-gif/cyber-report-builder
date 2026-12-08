@@ -185,7 +185,7 @@ test('a card edited in the builder (meta/cardedits) is what Claude reads; the pa
 
 
 test('#136 a whole report opens as its linked Claude artifact; small tasks show what Claude hands the view', async () => {
-  const url = 'https://claude.ai/artifact/1z261mQ19TFdKDCTza8sgE';
+  const url = 'https://claude.ai/artifact/ExampleReport123';
   assert.match(errOf(await call('link_artifact', {report: 'demo', url: 'https://evil.test/artifact/x'})), /invalid_url/);
   assert.ok(!(await call('link_artifact', {report: 'demo', url})).isError);
   assert.equal(JSON.parse(fs.readFileSync(path.join(storeDir, 'meta', 'artifact.json'), 'utf8')).url, url);

@@ -54,7 +54,7 @@ test('Claude host: report_library is there too, open_report keeps its Claude wor
 
 test('ChatGPT host: open_report opens from the folder, never an artifact link, and says what to do without a view', async () => {
   const id = await freshReport('linked-report');
-  await call('link_artifact', {report: id, url: 'https://claude.ai/artifact/1z261mQ19TFdKDCTza8sgE'});
+  await call('link_artifact', {report: id, url: 'https://claude.ai/artifact/ExampleReport123'});
   const r = await call('open_report', {report: id});
   assert.ok(!r.structuredContent.artifact, 'no artifact link in ChatGPT');
   assert.match(r.content[0].text, /is open for the user/);

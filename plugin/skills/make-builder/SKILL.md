@@ -26,7 +26,7 @@ The builder is one HTML page (`assets/report-builder.html`, the base template). 
 
 ## Fallback: no way to publish the bundled file
 
-Follow `references/copy-from-template.md`: open the public template builder, read it, publish a copy under the new name, then do steps 4 to 6.
+Follow `references/copy-from-template.md`: say plainly that this session cannot publish the page, and point to where it works.
 
 ## Rules
 
