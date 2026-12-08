@@ -17,6 +17,7 @@ permissions:
 jobs:
   extension:
     runs-on: windows-latest   # Windows only: no Linux release for now (Heath, 2026-12-08)
+    timeout-minutes: 45   # a stuck test fails the release instead of holding it for hours
     env: {PYTHONUTF8: '1'}   # the Windows console is cp1252 otherwise
     defaults:
       run: {shell: bash}   # Git Bash on the Windows runner
@@ -26,9 +27,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (actions pinned to full SHAs, as in check.yml)
         with: {persist-credentials: false}   # no token left in .git/config while npm install scripts run
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with: {python-version: '3.12'}
+        with: {python-version-file: .python-version}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with: {node-version: '22'}
+        with: {node-version-file: .nvmrc}
+      - name: Test dependencies and Chromium (the server's browser tests wait for a browser, as in check.yml)
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install chromium
 
       - name: The tag matches the extension's version
         if: startsWith(github.ref, 'refs/tags/')
