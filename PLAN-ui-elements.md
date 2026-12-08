@@ -45,7 +45,7 @@ Each phase: rebuild both packs, run the smoke test on both, extend `tests/smoke.
 
 ## Round 2 (2026-10-29, test copy only)
 
-Heath's notes after trying the test copy, compacted. Publish to the test artifact only (https://claude.ai/artifact/Fej9Ys6A4hcWuuh8QC82si); Heath pre-approved that publish. Live builders untouched.
+Heath's notes after trying the test copy, compacted. Publish to the test artifact only; Heath pre-approved that publish. Live builders untouched.
 
 7. **Fold an element.** A button in the element's left column, under the up/down arrows, folds the element to its top row (chip, id, title) and back. Per viewer, not stored in the draft.
 8. **Add to section from the Details panel.** When a card is open in the right-hand Details panel, its action is "Add to section" (not "Add to draft"): pick a section (defaults to the last section worked on, else the last section) and the card goes to the bottom of it. Library cards keep "Add to draft".

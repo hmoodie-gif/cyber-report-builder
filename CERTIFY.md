@@ -2,7 +2,7 @@
 
 The checklist that gates milestone M0 (spec #98, ADR 0011). M0 closes when every line passes. Run it in the Claude desktop app on Windows, in a plain chat and in a project; the "outside colleague" lines are run by testers outside TIA's organisation. Record each run: result (pass, fail, or blocked with the reason), date (YYYY-MM-DD) and who ran it. A failed line gets an issue on hmoodie-gif/report-builder, linked in the result.
 
-"The builder" below is a Builder artifact made from the base template (`packs/base`) with its capabilities declared: `db`, `user`, `sample`, `downloads`, `dictation`, `desktop`. The base template itself is published as Heath's private artifact "Report Builder", https://claude.ai/artifact/QhBnwTew3tnTijPMiEfM86 (2026-12-08, version 0.1.0); it opened in the artifact viewer with no console errors, the first-run steps and the Claude edits tab showing.
+"The builder" below is a Builder artifact made from the base template (`packs/base`) with its capabilities declared: `db`, `user`, `sample`, `downloads`, `dictation`, `desktop`. The base template itself was published as a private artifact for this run (2026-12-08, version 0.1.0); it opened in the artifact viewer with no console errors, the first-run steps and the Claude edits tab showing.
 
 | # | Line | How to run | Result | Date | Who |
 |---|---|---|---|---|---|

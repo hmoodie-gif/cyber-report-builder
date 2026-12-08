@@ -43,12 +43,12 @@ test('handshake: the view initializes, takes the report from the tool input and 
 });
 
 test('#136 a report linked to its Claude artifact shows a button to it, not a second builder; in_chat opens the builder', {skip: SKIP}, async () => {
-  const id = await report('art-report'), url = 'https://claude.ai/artifact/1z261mQ19TFdKDCTza8sgE';
+  const id = await report('art-report'), url = 'https://claude.ai/artifact/ExampleReport123';
   await client.callTool({name: 'link_artifact', arguments: {report: id, url}});
   const v = await openView({report: id});
   await sleep(600);
   const txt = await v.frame().evaluate(`(document.getElementById('rb-shell') || document.body).textContent`);
-  assert.match(txt, /opens as its Claude artifact/); assert.match(txt, /1z261mQ19TFdKDCTza8sgE/);
+  assert.match(txt, /opens as its Claude artifact/); assert.match(txt, /ExampleReport123/);
   assert.ok(!(await v.log()).some(m => m.method === 'tools/call' && m.name === 'rb_page_read'), 'the page is not loaded');
   await v.frame().click('#rb-art'); await sleep(200);
   assert.ok((await v.log()).some(m => m.method === 'ui/open-link' && m.params && m.params.url === url), 'the button asks the host to open the artifact');

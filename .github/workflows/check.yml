@@ -27,6 +27,7 @@ on:
   push:
     branches: [main]
     paths-ignore: *notes
+  workflow_dispatch: {}   # Run workflow by hand, e.g. after a push that started no run
 
 permissions:
   contents: read
