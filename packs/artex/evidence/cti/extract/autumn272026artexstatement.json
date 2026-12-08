@@ -1,0 +1,107 @@
+{
+  "citekey": "autumn272026artexstatement",
+  "short_name": "Autumn-27: ARTEX security statement (2026, Chinese)",
+  "source_kind": "web-clipping",
+  "source_url": "https://github.com/Autumn-27",
+  "file_md": "autumn272026artexstatement.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-08",
+  "title": "ARTEX 安全声明 (ARTEX security statement), Autumn-27 GitHub profile README",
+  "publisher": "Autumn-27 (GitHub profile README)",
+  "authors": ["Autumn-27"],
+  "published": "2026-10-08",
+  "published_page": "1",
+  "report_type": "developer statement",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "The ARTEX developer says the tool has been abused by some malicious actors, denies any link to the attacks, condemns unauthorised use, and says ARTEX will stop being updated and go closed source.",
+  "summary": "This is the ARTEX developer's own statement, posted on the Autumn-27 GitHub profile README and dated 8 October 2026. Bottom line: the author acknowledges that ARTEX has recently been abused by some malicious actors to launch cyber attacks, says the attacks have nothing to do with the author, and announces that the project will no longer be updated, will become closed source, and will get no further public releases or maintenance. The author says ARTEX was designed for learning and research, to help enterprises and organisations run security risk testing within authorised asset scope. The author disclaims liability for any unauthorised or unlawful use and strongly condemns it. The statement gives no detail on who abused the tool, which victims were hit, when attacks happened, or how ARTEX works; it does not mention LLMs, models or autonomy. The profile also lists other Autumn-27 repositories, including the ScopeSentry server, scanner and UI source and a security news feed (SecureFlow). For the grouping assessment, its value is the developer's position and the takedown/closed-source date, not actor or victim data.",
+  "period_covered": "statement dated 8 October 2026; refers to recent (近期) abuse without dates",
+  "sectors": [],
+  "regions": [],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1"]},
+    {"name": "ScopeSentry (listed as another Autumn-27 repository, not linked to the abuse)", "sections": ["1"]},
+    {"name": "SecureFlow (安全信息流; listed as another Autumn-27 repository)", "sections": ["1"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["GitHub"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Autumn-27 GitHub profile README: ARTEX security statement"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "The ARTEX author states that ARTEX has recently been abused by some malicious actors to launch cyber attacks, and that these attacks have nothing to do with the tool's author.",
+      "detail": "The statement names no actors, victims, sectors, countries or dates for the abuse; it is a denial of involvement, not an account of the attacks.",
+      "section": "Autumn-27 GitHub profile README: ARTEX security statement",
+      "sections": ["1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "近期，注意到 ARTEX 工具被部分恶意行为者滥用，用于发起网络攻击。作为 ARTEX 的作者，我在此郑重声明：", "section": "1", "why": "EN: 'Recently, it was noticed that the ARTEX tool has been abused by some malicious actors to launch cyber attacks. As the author of ARTEX, I hereby solemnly declare:' Shows the developer acknowledges real-world malicious use."},
+        {"quote": "...作为 ARTEX 的作者，我在此郑重声明： 一、本次恶意攻击事件与工具作者无关。", "section": "1", "why": "EN: '...As the author of ARTEX, I hereby solemnly declare: One, these malicious attack incidents have nothing to do with the tool's author.' Developer's denial of involvement."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["developer-statement", "attribution", "misuse", "artex"]
+    },
+    {
+      "id": "F2",
+      "finding": "The author says ARTEX was designed for learning and research, to help enterprises and organisations carry out security risk testing within authorised asset scope and improve their defences.",
+      "detail": "This is the developer's stated intent and the only description of the tool's purpose in the source; it says nothing about ARTEX's architecture, LLM use or level of autonomy.",
+      "section": "Autumn-27 GitHub profile README: ARTEX security statement",
+      "sections": ["1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX 的设计初衷是出于学习与研究目的，旨在帮助企业、组织在获得授权的资产范围内进行安全风险测试，提升安全防护能力。", "section": "1", "why": "EN: 'ARTEX was originally designed for learning and research purposes, aiming to help enterprises and organisations conduct security risk testing within authorised asset scope and improve security protection.' The developer's stated purpose."}
+      ],
+      "contradicting": [
+        {"quote": "近期，注意到 ARTEX 工具被部分恶意行为者滥用，用于发起网络攻击。", "section": "1", "why": "EN: 'Recently, it was noticed that the ARTEX tool has been abused by some malicious actors to launch cyber attacks.' The author's own acknowledgement that real use departs from the stated intent."}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["developer-statement", "dual-use", "tool-purpose", "artex"]
+    },
+    {
+      "id": "F3",
+      "finding": "The author states that, because of the abuse, the ARTEX project will no longer be updated and will become closed source, with no further public releases or maintenance support.",
+      "detail": "The statement is dated 8 October 2026, which gives a developer-side date for ARTEX going closed source; copies or forks already in circulation are not addressed.",
+      "section": "Autumn-27 GitHub profile README: ARTEX security statement",
+      "sections": ["1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "三、鉴于工具被滥用的现实情况，ARTEX 项目将不再更新，并转为闭源。后续不再对外发布任何版本或维护支持。", "section": "1", "why": "EN: 'Three: in view of the reality that the tool has been abused, the ARTEX project will no longer be updated and will become closed source. No further versions or maintenance support will be released publicly.' The takedown/closed-source decision."},
+        {"quote": "...请务必遵守法律法规，切勿以身试法。 ARTEX 作者 2026年10月8日", "section": "1", "why": "EN: '...be sure to obey laws and regulations, never knowingly break the law. ARTEX author, 8 October 2026.' Dates the statement and closed-source announcement."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["developer-statement", "takedown", "closed-source", "timeline", "artex"]
+    },
+    {
+      "id": "F4",
+      "finding": "The author says the malicious use completely goes against the author's intent, disclaims any responsibility for unauthorised or unlawful use, and strongly condemns it.",
+      "detail": "A liability disclaimer and condemnation; it adds a reminder to users that technology should be used properly and within the law.",
+      "section": "Autumn-27 GitHub profile README: ARTEX security statement",
+      "sections": ["1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "二、该工具被恶意利用，完全违背了作者的初衷。对于任何未经授权、违反法律法规的使用行为，作者不承担任何责任，并予以强烈谴责。", "section": "1", "why": "EN: 'Two: the malicious exploitation of this tool completely violates the author's original intent. For any unauthorised use that violates laws and regulations, the author bears no responsibility and strongly condemns it.' Liability disclaimer."},
+        {"quote": "感谢大家一直以来的关注与支持。也提醒每一位使用者：技术应当用于正途，请务必遵守法律法规，切勿以身试法。", "section": "1", "why": "EN: 'Thank you all for your continued attention and support. I also remind every user: technology should be used for proper purposes; be sure to obey laws and regulations and never knowingly break the law.' Closing user warning."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["developer-statement", "disclaimer", "misuse", "artex"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Statement date", "value": "2026年10月8日 (8 October 2026)", "quote": "...技术应当用于正途，请务必遵守法律法规，切勿以身试法。 ARTEX 作者 2026年10月8日", "section": "1"}
+  ],
+  "limitations_stated_by_report": [],
+  "analyst_notes": "My judgement: this is a primary source for the developer's own position only; it relays nothing from vendors and names no actors, victims, infrastructure or vendor clusters, so it adds nothing directly to the grouping of operators. Its main use is the 8 October 2026 closed-source and end-of-updates date, which should be lined up against vendor timelines of ARTEX activity, and the fact that Autumn-27 also authors ScopeSentry (worth checking against vendor reporting that sees ScopeSentry alongside ARTEX). The denial of involvement and stated research intent are self-serving and unverifiable from this text; going closed source does not remove copies or forks already in circulation.",
+  "quotes_worth_keeping": [
+    {"quote": "近期，注意到 ARTEX 工具被部分恶意行为者滥用，用于发起网络攻击。作为 ARTEX 的作者，我在此郑重声明：", "section": "1"},
+    {"quote": "三、鉴于工具被滥用的现实情况，ARTEX 项目将不再更新，并转为闭源。后续不再对外发布任何版本或维护支持。", "section": "1"}
+  ]
+}

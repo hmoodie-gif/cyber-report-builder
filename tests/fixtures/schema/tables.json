@@ -1,0 +1,990 @@
+{
+ "$comment": "Parity fixtures (#51): each case's doc and the reason codes (code:field) the page and validate_pack.py must both give. No codes: the doc is good, and the JSON Schema (schema/) must accept it; any code: the schema must reject it, unless schemaBlind says why JSON Schema can't. Macros, expanded by the tests: {\"$repeat\": [s, n]} is s repeated n times, {\"$list\": [x, n]} a list of n copies of x, {\"$keys\": [x, n]} an object of n keys k0... with the value x.",
+ "cases": [
+  {
+   "name": "minimal",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "every field",
+   "doc": {
+    "v": 1,
+    "intro": "{n} of {total} rows",
+    "search": "Search",
+    "cls": "cov",
+    "filters": [
+     {
+      "id": "kind",
+      "label": "Kind",
+      "options": [
+       {
+        "k": "a",
+        "label": "A"
+       },
+       {
+        "k": "b"
+       }
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "label": "Date",
+      "title": "When"
+     },
+     {
+      "label": "What"
+     }
+    ],
+    "rows": [
+     {
+      "open": "F-01",
+      "search": "hidden",
+      "tags": {
+       "kind": [
+        "a"
+       ]
+      },
+      "cells": [
+       "2026-01-02",
+       {
+        "t": "Thing",
+        "sub": "more",
+        "cls": "num",
+        "pill": "ok",
+        "title": "tip",
+        "link": "https://e.test/",
+        "q": true,
+        "strong": true,
+        "faint": true
+       }
+      ]
+     },
+     {
+      "tags": {
+       "kind": "b"
+      },
+      "cells": [
+       {
+        "t": "x"
+       },
+       ""
+      ]
+     },
+     {
+      "tags": {
+       "kind": null
+      },
+      "cells": [
+       "y",
+       "z"
+      ]
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "at every limit",
+   "doc": {
+    "intro": {
+     "$repeat": [
+      "i",
+      400
+     ]
+    },
+    "search": {
+     "$repeat": [
+      "s",
+      120
+     ]
+    },
+    "filters": {
+     "$list": [
+      {
+       "id": "f",
+       "label": {
+        "$repeat": [
+         "l",
+         80
+        ]
+       },
+       "options": {
+        "$list": [
+         {
+          "k": {
+           "$repeat": [
+            "k",
+            200
+           ]
+          },
+          "label": {
+           "$repeat": [
+            "l",
+            200
+           ]
+          }
+         },
+         200
+        ]
+       }
+      },
+      6
+     ]
+    },
+    "columns": {
+     "$list": [
+      {
+       "label": {
+        "$repeat": [
+         "c",
+         120
+        ]
+       },
+       "title": {
+        "$repeat": [
+         "t",
+         300
+        ]
+       }
+      },
+      20
+     ]
+    },
+    "rows": {
+     "$list": [
+      {
+       "search": {
+        "$repeat": [
+         "s",
+         4000
+        ]
+       },
+       "tags": {
+        "f": {
+         "$list": [
+          "v",
+          60
+         ]
+        }
+       },
+       "cells": {
+        "$list": [
+         {
+          "t": {
+           "$repeat": [
+            "t",
+            4000
+           ]
+          },
+          "sub": {
+           "$repeat": [
+            "s",
+            2000
+           ]
+          },
+          "title": {
+           "$repeat": [
+            "t",
+            300
+           ]
+          }
+         },
+         20
+        ]
+       }
+      },
+      3
+     ]
+    }
+   },
+   "codes": []
+  },
+  {
+   "name": "3000 rows",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": {
+     "$list": [
+      {
+       "cells": [
+        "x"
+       ]
+      },
+      3000
+     ]
+    }
+   },
+   "codes": []
+  },
+  {
+   "name": "not an object",
+   "doc": "x",
+   "codes": [
+    "table-shape:"
+   ]
+  },
+  {
+   "name": "no columns",
+   "doc": {
+    "columns": [],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "table-shape:"
+   ]
+  },
+  {
+   "name": "no rows",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ]
+   },
+   "codes": [
+    "table-shape:"
+   ]
+  },
+  {
+   "name": "columns not a list",
+   "doc": {
+    "columns": {
+     "label": "A"
+    },
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "table-shape:"
+   ]
+  },
+  {
+   "name": "from a newer builder",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "v": 2
+   },
+   "codes": [
+    "table-newer:v"
+   ]
+  },
+  {
+   "name": "version as text",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "v": "x"
+   },
+   "codes": [
+    "bad-version:v"
+   ]
+  },
+  {
+   "name": "21 columns",
+   "doc": {
+    "columns": {
+     "$list": [
+      {
+       "label": "A"
+      },
+      21
+     ]
+    },
+    "rows": []
+   },
+   "codes": [
+    "too-many:columns"
+   ]
+  },
+  {
+   "name": "a column as text",
+   "doc": {
+    "columns": [
+     "A"
+    ],
+    "rows": []
+   },
+   "codes": [
+    "bad-entry:columns"
+   ]
+  },
+  {
+   "name": "column label too long",
+   "doc": {
+    "columns": [
+     {
+      "label": {
+       "$repeat": [
+        "c",
+        121
+       ]
+      }
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:columns"
+   ]
+  },
+  {
+   "name": "column label a number",
+   "doc": {
+    "columns": [
+     {
+      "label": 5
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "not-text:columns"
+   ]
+  },
+  {
+   "name": "row of the wrong width",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x",
+       "y"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "table-row-cells:rows"
+   ],
+   "schemaBlind": "JSON Schema can't compare a row's cells with the number of columns"
+  },
+  {
+   "name": "row not an object",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     "x"
+    ]
+   },
+   "codes": [
+    "bad-entry:rows"
+   ]
+  },
+  {
+   "name": "row without cells",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "open": "F-01"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:rows"
+   ]
+  },
+  {
+   "name": "3001 rows",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": {
+     "$list": [
+      {
+       "cells": [
+        "x"
+       ]
+      },
+      3001
+     ]
+    }
+   },
+   "codes": [
+    "too-many:rows"
+   ]
+  },
+  {
+   "name": "cell too long",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "$repeat": [
+         "x",
+         4001
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:cells"
+   ]
+  },
+  {
+   "name": "cell a number",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       5
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:cells"
+   ]
+  },
+  {
+   "name": "cell link not http",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "t": "x",
+        "link": "javascript:alert(1)"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:cells"
+   ]
+  },
+  {
+   "name": "cell pill unknown",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "t": "x",
+        "pill": "maybe"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:cells"
+   ]
+  },
+  {
+   "name": "cell class unsafe",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "t": "x",
+        "cls": "a b"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:cells"
+   ]
+  },
+  {
+   "name": "cell sub too long",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "t": "x",
+        "sub": {
+         "$repeat": [
+          "s",
+          2001
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:cells"
+   ]
+  },
+  {
+   "name": "cell text a number",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "t": 5
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "not-text:cells"
+   ]
+  },
+  {
+   "name": "row opens a bad id",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "open": "a/b",
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:rows"
+   ]
+  },
+  {
+   "name": "row search too long",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "search": {
+       "$repeat": [
+        "s",
+        4001
+       ]
+      },
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:rows"
+   ]
+  },
+  {
+   "name": "row tags a list",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "tags": [],
+      "cells": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "wrong-shape:rows"
+   ]
+  },
+  {
+   "name": "61 tag values",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "tags": {
+       "f": {
+        "$list": [
+         "v",
+         61
+        ]
+       }
+      },
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": [
+     {
+      "id": "f"
+     }
+    ]
+   },
+   "codes": [
+    "too-many:rows"
+   ]
+  },
+  {
+   "name": "tag value a number",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "tags": {
+       "f": [
+        5
+       ]
+      },
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": [
+     {
+      "id": "f"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:rows"
+   ]
+  },
+  {
+   "name": "7 filters",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": {
+     "$list": [
+      {
+       "id": "f"
+      },
+      7
+     ]
+    }
+   },
+   "codes": [
+    "too-many:filters"
+   ]
+  },
+  {
+   "name": "filter with a bad id",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": [
+     {
+      "id": "a b"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:filters"
+   ]
+  },
+  {
+   "name": "filters not a list",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": {
+     "id": "f"
+    }
+   },
+   "codes": [
+    "wrong-shape:filters"
+   ]
+  },
+  {
+   "name": "option without k",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": [
+     {
+      "id": "f",
+      "options": [
+       {
+        "label": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:filters"
+   ]
+  },
+  {
+   "name": "201 options",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "filters": [
+     {
+      "id": "f",
+      "options": {
+       "$list": [
+        {
+         "k": "a"
+        },
+        201
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-many:filters"
+   ]
+  },
+  {
+   "name": "intro too long",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "intro": {
+     "$repeat": [
+      "i",
+      401
+     ]
+    }
+   },
+   "codes": [
+    "too-long:intro"
+   ]
+  },
+  {
+   "name": "search a number",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "search": 5
+   },
+   "codes": [
+    "not-text:search"
+   ]
+  },
+  {
+   "name": "class unsafe",
+   "doc": {
+    "columns": [
+     {
+      "label": "A"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "x"
+      ]
+     }
+    ],
+    "cls": "x}y"
+   },
+   "codes": [
+    "bad-entry:cls"
+   ]
+  }
+ ]
+}

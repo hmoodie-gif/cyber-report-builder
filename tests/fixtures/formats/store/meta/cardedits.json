@@ -1,0 +1,19 @@
+{
+ "edits": {
+  "A-02": {
+   "fields": {
+    "title": "New title",
+    "facts": [
+     [
+      "Sector",
+      "Water"
+     ]
+    ],
+    "loc": null
+   },
+   "baseHash": "1x9k2",
+   "editedAt": "2026-12-07T00:00:00.000Z"
+  }
+ },
+ "updatedAt": "2026-12-07T00:00:00.000Z"
+}

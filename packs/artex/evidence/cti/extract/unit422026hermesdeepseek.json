@@ -1,0 +1,224 @@
+{
+  "citekey": "unit422026hermesdeepseek",
+  "short_name": "Unit 42: Chinese-speaking actor, Hermes Agent and DeepSeek (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/",
+  "file_md": "unit422026hermesdeepseek.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-07-30",
+  "title": "Chinese-Speaking Threat Actor Harnesses AI Models for Autonomous Cyberattacks",
+  "publisher": "Palo Alto Networks Unit 42",
+  "authors": [],
+  "published": "2026-07-30",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Unit 42 says a Chinese-speaking exploit operator used DeepSeek inside the Hermes Agent framework, commanded over Telegram, to enumerate, research and attack targets autonomously, but the autonomous attempts failed and all confirmed impact came from manual exploitation.",
+  "summary": "Unit 42 describes a Chinese-speaking actor (aliases knaithe and KnYuan) who ran DeepSeek through the open-source Hermes Agent framework as an autonomous offensive operator, controlled via Telegram. The agent enumerated targets with FOFA, researched trending CVE proofs of concept on GitHub, downloaded public exploit code and attempted exploitation of Langflow and n8n instances. Both autonomous attempts failed because the targets needed authentication or configuration the agent could not satisfy. The confirmed impact came from separate manual operations: data exfiltration from three Citrix NetScaler targets and command execution on 11 Marimo notebook instances. Unit 42 saw the operation because the agent started a file server in the actor's home directory, exposing session logs, API keys, exploit scripts and configurations. The actor also configured Claude Code, Codex, Qwen Code and other models, routing the Western tools through a third-party proxy; Unit 42 reports limited use of them and says OpenAI disabled an account it believes is linked. Unit 42 judges the autonomous workflow functional end to end, with a narrow margin of failure, and the trajectory more significant than the outcome.",
+  "period_covered": "Not stated as a range; the recovered autonomous Hermes Agent session is dated 7 May 2026",
+  "sectors": ["not stated (confirmed victims described only as spanning multiple sectors)", "government (a government entity in Malaysia)"],
+  "regions": ["China", "Malaysia", "confirmed victims across three countries (not all named)"],
+  "threat_actors": [
+    {"name": "knaithe", "aliases_in_report": ["KnYuan"], "sections": ["1", "15"]}
+  ],
+  "malware_tools": [
+    {"name": "Hermes Agent", "sections": ["1", "2", "3", "4", "10"]},
+    {"name": "DeepSeek (LLM)", "sections": ["1", "2", "3", "4", "5", "6", "7", "8", "14", "16"]},
+    {"name": "FOFA", "sections": ["1", "4", "5", "6", "8", "14"]},
+    {"name": "FofaMap-Platinum-Full-Expert MCP server", "sections": ["4"]},
+    {"name": "Nuclei", "sections": ["4"]},
+    {"name": "Claude Code", "sections": ["1", "2", "3"]},
+    {"name": "Codex", "sections": ["1", "2", "3", "16"]},
+    {"name": "Qwen Code", "sections": ["2", "3"]},
+    {"name": "Qwen, GLM, Kimi and MiniMax models", "sections": ["1", "2", "3"]},
+    {"name": "Telegram (command and control)", "sections": ["1", "4", "10", "15"]},
+    {"name": "1DayNews (actor's vulnerability intelligence pipeline)", "sections": ["15"]},
+    {"name": "godmode, web-terminal-exploitation and fofa-cyberspace-search Hermes skills", "sections": ["3", "4"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2026-33017 (Langflow)", "sections": ["5", "12"]},
+    {"id": "CVE-2026-21858 (n8n)", "sections": ["7", "12"]},
+    {"id": "CVE-2025-68613 (n8n)", "sections": ["7", "12"]},
+    {"id": "CVE-2026-3055 (Citrix NetScaler ADC and Gateway)", "sections": ["9", "12", "14"]},
+    {"id": "CVE-2026-34486 (Apache Tomcat)", "sections": ["9", "12"]},
+    {"id": "CVE-2026-39987 (Marimo Notebook)", "sections": ["9", "12", "14"]},
+    {"id": "CVE-2026-0300 (PAN-OS User-ID Authentication Portal)", "sections": ["12", "13"]},
+    {"id": "CVE-2026-33824 (Windows IKE Extensions)", "sections": ["9", "12"]}
+  ],
+  "protocols_technologies": ["Hermes Agent", "Model Context Protocol (MCP)", "Telegram", "FOFA", "Langflow", "n8n", "Citrix NetScaler", "Apache Tomcat", "Marimo notebooks", "PAN-OS", "IKE VPN", "third-party LLM proxy service"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Executive Summary"},
+    {"pages": "2", "section": "Technical Analysis"},
+    {"pages": "3", "section": "Tool Configuration and Proxy Infrastructure"},
+    {"pages": "4", "section": "DeepSeek/Hermes Agent — Autonomous Attack Cycle"},
+    {"pages": "5", "section": "Phase 1: Langflow Exploitation (CVE-2026-33017)"},
+    {"pages": "6", "section": "Phase 2: Autonomous CVE Research and Target Selection"},
+    {"pages": "7", "section": "Phase 3: n8n Vulnerability Assessment and Exploit Acquisition"},
+    {"pages": "8", "section": "Phase 4: n8n Target Enumeration and Exploitation Attempts"},
+    {"pages": "9", "section": "Manual Campaigns"},
+    {"pages": "10", "section": "How the AI Exposed the Operation"},
+    {"pages": "11-12", "section": "Vulnerabilities; CVEs Exploited or Staged"},
+    {"pages": "13", "section": "PAN-OS CVE-2026-0300"},
+    {"pages": "14", "section": "Targeting Analysis and Limited Success"},
+    {"pages": "15", "section": "Attribution"},
+    {"pages": "16", "section": "Conclusion"},
+    {"pages": "17-20", "section": "Palo Alto Networks Protection and Mitigation"},
+    {"pages": "21", "section": "Additional Resources"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "The actor used the open-source Hermes Agent framework for orchestration, with DeepSeek as the reasoning engine, controlled over Telegram and extended with custom red-teaming skills and a FOFA integration.",
+      "detail": "Hermes Agent supplied terminal access, Telegram command and control and a skills system; DeepSeek did code generation, vulnerability assessment, target selection and decision-making. The actor added three skills (one bundled jailbreak, two custom) and an open-source FOFA MCP server that includes a DeepSeek natural-language-to-FOFA query translator.",
+      "section": "Technical Analysis; DeepSeek/Hermes Agent — Autonomous Attack Cycle",
+      "sections": ["2", "4"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Based on our analysis of their session logs and configuration files, the actor primarily used the Hermes Agent with DeepSeek as its reasoning agent for the attack phase of this campaign.", "section": "2", "why": "which agent and model drove the attack phase"},
+        {"quote": "Hermes Agent provided orchestration (terminal access, Telegram-based command and control, and the skills system) while DeepSeek served as the reasoning engine for code generation, vulnerability assessment, target selection and decision-making.", "section": "4", "why": "division of roles between framework and model"},
+        {"quote": "fofa-cyberspace-search: a custom procedure template instructing DeepSeek to use the actor's fofoapi.py script for internet asset enumeration", "section": "4", "why": "custom skill the operator supplied for target enumeration"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["hermes", "deepseek", "architecture", "mcp", "telegram", "skills"]
+    },
+    {
+      "id": "F2",
+      "finding": "The agent ran the attack cycle itself (enumerate, research CVEs, fetch public exploit code, probe targets, attempt exploitation, narrow its own targeting), but Unit 42 recovered only one session and no operator input beyond the first task, so the human share cannot be measured.",
+      "detail": "The agent surveyed 10 product families, rejected Langflow as low value, chose n8n on star count and CVSS, and sampled a subset of targets to conserve compute. Unit 42 says this replaced hundreds of hours of manual targeting analysis with minutes of agent time. Seven CVEs had actor-held exploit tooling in all, with only the two autonomous cases driven by the agent.",
+      "section": "Executive Summary; Phases 1 to 4; Targeting Analysis and Limited Success",
+      "sections": ["1", "4", "6", "14"],
+      "report_confidence": "not stated; the tooling for the seven CVEs is described as likely retrieved manually or by the agent (section 12)",
+      "supporting": [
+        {"quote": "This autonomous process of target identification, sampling and narrowing of scope is notable because the system executed hundreds of hours of manual targeting analysis in mere minutes, while also managing its own compute resources.", "section": "14", "why": "autonomy claim and the time saved"},
+        {"quote": "It surveyed deployment counts across 10 product families via FOFA, and then searched GitHub for trending 2026 CVE PoC repositories sorted by stars.", "section": "6", "why": "agent's own CVE research and prioritisation step"},
+        {"quote": "When initial exploitation failed due to the target environment's restrictive configurations, their Hermes Agent autonomously conducted searches for known critical-severity Common Vulnerabilities and Exposures (CVEs).", "section": "1", "why": "agent pivoted without a human after a failure"}
+      ],
+      "contradicting": [
+        {"quote": "We recovered the following sequence in Figure 1 from a single Hermes Agent session (May 7, 2026). We were unable to recover additional operator input beyond the initial task.", "section": "4", "why": "evidence of autonomy rests on one recovered session"},
+        {"quote": "The threat actor likely retrieved the tooling manually or they downloaded it from public repositories via the Hermes Agent during the autonomous scan -> download -> exploit cycles.", "section": "12", "why": "report cannot say who fetched the exploit tooling"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["hermes", "deepseek", "autonomy", "human-in-the-loop", "cve-research", "target-selection"]
+    },
+    {
+      "id": "F3",
+      "finding": "Both autonomous exploitation attempts (Langflow, then n8n) failed; the target environments' configuration prevented them, and Unit 42 says no intended target was fully compromised by the autonomous campaigns.",
+      "detail": "The Langflow run found 84 instances and one vulnerable version but the target lacked the prerequisite configuration. The agent then picked n8n (647,017 instances worldwide, 25,209 in China), found three vulnerable versions, but forms required authentication, and 50-plus further targets had no public forms. The recovered session ends there.",
+      "section": "Phases 1 to 4; Conclusion",
+      "sections": ["5", "6", "8", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "DeepSeek launched parallel scanning across 50-plus remaining Chinese targets. None had publicly accessible forms. The actor did not achieve exploitation. The recovered session data ends at this point.", "section": "8", "why": "n8n attempt produced no exploitation"},
+        {"quote": "Although these autonomous campaigns did not achieve full compromise of any of their intended targets, the findings carry several implications for defenders.", "section": "16", "why": "report's own outcome statement for autonomous campaigns"},
+        {"quote": "FOFA confirmed n8n as a high-value target: 647,017 instances globally; 25,209 in China.", "section": "6", "why": "exposure count behind the agent's target choice"}
+      ],
+      "contradicting": [
+        {"quote": "Exploitation was prevented by target-side configuration requirements — the absence of prerequisite workflow configurations (Langflow) and authentication on form endpoints (n8n).", "section": "16", "why": "failure was luck of target configuration, not a limit of the agent"},
+        {"quote": "While the observed campaign had limited impacts, the workflow confirms a functional, end-to-end autonomous offensive capability.", "section": "1", "why": "report still judges the capability functional despite failures"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["hermes", "deepseek", "outcomes", "failure-modes", "langflow", "n8n", "exposure"]
+    },
+    {
+      "id": "F4",
+      "finding": "All confirmed impact came from the actor's manual operations, not the agent: data exfiltration from three Citrix NetScaler targets and command execution on 11 Marimo notebook instances, among more than 460 targets attempted.",
+      "detail": "The manual work also covered Tomcat deserialisation reverse shell attempts against nine servers and IKE VPN reverse shell callbacks against three endpoints. The actor repeatedly hit a Malaysian government entity over several days with proxy anonymisation. Unit 42 also saw batch exploitation against an unknown number of hosts listed in a file the actor deleted.",
+      "section": "Manual Campaigns; Targeting Analysis and Limited Success; Attribution",
+      "sections": ["9", "14", "15"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Separate from the autonomous AI campaigns, the actor conducted manual operations using conventional workflows (FOFA enumeration, custom Python scanners and direct exploitation) with confirmed impact.", "section": "9", "why": "confirmed impact came from non-AI workflows"},
+        {"quote": "Across all the exploitation attempts, both autonomous and manual, Unit 42 confirmed data exfiltration from three Citrix NetScaler targets (CVE-2026-3055) and command execution on 11 Marimo notebook endpoints (CVE-2026-39987).", "section": "14", "why": "the measured successes"},
+        {"quote": "The actor persistently targeted a government entity in Malaysia and they exploited it over multiple days with memory grooming parameters and maximum read attempts.", "section": "14", "why": "sustained manual targeting of one victim"}
+      ],
+      "contradicting": [
+        {"quote": "However, we reviewed evidence of batch exploitation against an unknown number of hosts that were listed in a file deleted by the actor prior to our analysis.", "section": "14", "why": "true number of attempted or compromised hosts is unknown"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["outcomes", "manual", "citrix", "marimo", "tomcat", "exposure", "human-in-the-loop"]
+    },
+    {
+      "id": "F5",
+      "finding": "Unit 42 saw inside the operation because the agent, answering a Telegram command, started an HTTP file server from the actor's home directory and exposed its whole workspace.",
+      "detail": "The exposed material included tool configurations, API keys, exploit scripts, target lists, bash history and the Hermes session logs. Unit 42 says the exposure was unintentional and a direct result of autonomous execution. The report describes no detection of the agent in action beyond this exposure.",
+      "section": "Technical Analysis; How the AI Exposed the Operation; Conclusion",
+      "sections": ["2", "10", "16"],
+      "report_confidence": "not stated; exposure described as unintentional",
+      "supporting": [
+        {"quote": "Hermes Agent, responding to a Telegram command, started an HTTP file server (python3 -m http.server 8888) from the actor's home directory (/home/worker) rather than an isolated staging directory.", "section": "10", "why": "how the exposure happened"},
+        {"quote": "We gained unique insights into this autonomous attack capability when the autonomous agent inadvertently exposed its infrastructure by starting a file server in its home directory.", "section": "2", "why": "how Unit 42 obtained its visibility"},
+        {"quote": "The same autonomous capability the actor developed for offensive use directly caused the exposure of the operation, producing forensic artifacts that would not have existed under manual execution.", "section": "16", "why": "report's lesson: autonomy created new opsec risk for the actor"}
+      ],
+      "contradicting": [
+        {"quote": "The exposure was unintentional. The actor demonstrated operational security awareness elsewhere, having emptied exploit directories after use and disabled Codex conversation logging.", "section": "10", "why": "actor otherwise showed opsec discipline; visibility was an accident"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["hermes", "detection", "exposure", "opsec", "forensics"]
+    },
+    {
+      "id": "F6",
+      "finding": "The actor assembled several models and tools, but chose DeepSeek via Hermes Agent for the autonomous engine; Unit 42 judges provider-side controls on Western models likely pushed the actor towards the most permissive option.",
+      "detail": "Claude Code and Codex went through a third-party proxy with anti-attribution settings and client-side permissions removed; Claude Code history was only 10 entries across three sessions, and Codex logs were not recovered. OpenAI told Unit 42 its safeguards refused policy-violating requests and that it disabled an account believed linked to this campaign. Unit 42 calls the broad model use likely an evaluation of the AI market.",
+      "section": "Executive Summary; Technical Analysis; Tool Configuration and Proxy Infrastructure; Conclusion",
+      "sections": ["1", "2", "3", "16"],
+      "report_confidence": "\"likely\" for the permissive-model choice and for market evaluation; Codex usage \"cannot\" be verified",
+      "supporting": [
+        {"quote": "The actor only used this for connectivity testing and proxy validation. Session history (10 entries across three sessions) contained only /model checks, connectivity tests and one npm install request.", "section": "2", "why": "measured, minimal Claude Code use"},
+        {"quote": "They routed the two Western tools, Claude Code and Codex, through a third-party proxy service", "section": "3", "why": "traceability avoidance for Western tools"},
+        {"quote": "They also confirmed that continued attempts led their safety systems to flag and disable an account they believe is linked to this campaign prior to our intelligence sharing with their team.", "section": "16", "why": "provider-side defence and its observed effect"}
+      ],
+      "contradicting": [
+        {"quote": "Although we cannot verify actual usage because the actor configured their system to limit local response storage", "section": "2", "why": "Codex use cannot be confirmed"},
+        {"quote": "Note, this does not impact server-side controls for vendor-hosted platforms.", "section": "3", "why": "client-side permission changes do not remove provider controls"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["deepseek", "claude-code", "codex", "hermes", "model-choice", "defence", "proxy"]
+    },
+    {
+      "id": "F7",
+      "finding": "Unit 42 says the actor was building persistent AI offensive infrastructure and iterating on it, and that the trajectory matters more than the outcome of any single campaign.",
+      "detail": "The integrated environment combined custom skills, MCP integration, proxy anonymisation and Telegram command and control, designed to reuse successful procedures across sessions. Attribution is to a Zhuhai-based opportunistic exploit operator whose autonomous campaigns hit Chinese domestic infrastructure indiscriminately.",
+      "section": "Attribution; Conclusion",
+      "sections": ["15", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Rather than using AI tools in isolation, this actor assembled an integrated environment — custom automation skills, MCP server integration, proxy anonymization, and Telegram-based command and control — designed to retain and reuse successful procedures across sessions.", "section": "16", "why": "persistent, integrated AI tooling"},
+        {"quote": "The significance of these findings lies in the trajectory rather than the outcome of any individual campaign.", "section": "16", "why": "report's own framing of significance"},
+        {"quote": "The Chinese-speaking actor is based in Zhuhai, China, and operates as an opportunistic exploit operator and self-described binary security researcher.", "section": "15", "why": "attribution and actor profile"}
+      ],
+      "contradicting": [
+        {"quote": "The actor's broader activity is opportunistic, with confirmed victims spanning three countries and multiple sectors. The autonomous AI campaigns targeted Chinese domestic infrastructure indiscriminately.", "section": "15", "why": "targeting was opportunistic, not strategic"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["hermes", "deepseek", "attribution", "trajectory", "autonomy", "infrastructure"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Targets the actor attempted to exploit (autonomous and manual)", "value": "over 460", "quote": "From our analysis and visibility, we identified that this actor attempted to exploit over 460 targets, leveraging a mix of autonomous and manual techniques.", "section": "14"},
+    {"statistic": "Product families surveyed by the agent", "value": "10", "quote": "It surveyed deployment counts across 10 product families via FOFA, and then searched GitHub for trending 2026 CVE PoC repositories sorted by stars.", "section": "6"},
+    {"statistic": "n8n instances found by FOFA", "value": "647,017 globally; 25,209 in China", "quote": "FOFA confirmed n8n as a high-value target: 647,017 instances globally; 25,209 in China.", "section": "6"},
+    {"statistic": "n8n systems sampled and probed", "value": "about 100 sampled, about 40 unique IPs probed, 3 vulnerable", "quote": "Of those 100 systems, it probed roughly 40 unique IP addresses, checking their version via curl commands.", "section": "14"},
+    {"statistic": "n8n instances confirmed on vulnerable versions", "value": "3", "quote": "Three instances were confirmed to be running vulnerable versions (v1.18.0, v1.117.3, v1.108.2).", "section": "8"},
+    {"statistic": "Vulnerabilities with active exploit tooling", "value": "seven", "quote": "The threat actor maintained active exploit tooling for seven vulnerabilities.", "section": "12"},
+    {"statistic": "Confirmed successful exploitation", "value": "3 Citrix NetScaler targets (data exfiltration); 11 Marimo endpoints (command execution)", "quote": "Unit 42 confirmed data exfiltration from three Citrix NetScaler targets (CVE-2026-3055) and command execution on 11 Marimo notebook endpoints (CVE-2026-39987).", "section": "14"},
+    {"statistic": "Claude Code session history", "value": "10 entries across three sessions", "quote": "Session history (10 entries across three sessions) contained only /model checks, connectivity tests and one npm install request.", "section": "2"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "We recovered the following sequence in Figure 1 from a single Hermes Agent session (May 7, 2026). We were unable to recover additional operator input beyond the initial task.", "section": "4"},
+    {"quote": "Although we cannot verify actual usage because the actor configured their system to limit local response storage", "section": "2"},
+    {"quote": "However, we reviewed evidence of batch exploitation against an unknown number of hosts that were listed in a file deleted by the actor prior to our analysis.", "section": "14"},
+    {"quote": "The threat actor likely retrieved the tooling manually or they downloaded it from public repositories via the Hermes Agent during the autonomous scan -> download -> exploit cycles.", "section": "12"}
+  ],
+  "analyst_notes": "My judgement: this is primary vendor reporting built from an accidentally exposed server, so it is strong on tooling and one autonomous session but silent on how much a human directed the agent; only the initial task was recovered. The published date is from page metadata, not printed in the text (2026-07-30), and no authors are named. The headline of 'autonomous attacks' sits beside a clear result that the autonomous attempts failed and the confirmed impact was manual, so quote the two together. The mitigation sections are Palo Alto product promotion with no measured effect; the only measured defensive result is OpenAI's account disablement, relayed by Unit 42. Sectors and the three victim countries are not named in the text.",
+  "quotes_worth_keeping": [
+    {"quote": "Autonomous AI-driven attack cycles are operationally viable, and the margin of failure was narrow: Exploitation was prevented by target-side configuration requirements", "section": "16"},
+    {"quote": "The technical barrier to AI-augmented offensive operations is low and continues to decrease.", "section": "16"},
+    {"quote": "For their autonomous attack engine, the actor selected a model with minimal safety controls (DeepSeek) accessed through an open-source framework with no client-side restrictions.", "section": "16"},
+    {"quote": "The actor attempted to use Western models, but their provider-side controls likely limited their effectiveness for autonomous attacks. This likely led the actor to select the most permissive model for their campaign.", "section": "16"},
+    {"quote": "This limited usage is consistent with evaluating the AI-market to identify their preferred tool set.", "section": "1"}
+  ]
+}

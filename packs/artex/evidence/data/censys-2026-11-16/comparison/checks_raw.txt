@@ -1,0 +1,109 @@
+O-ARTEX-CyberStrikeAI | 60 | ARTEX=63; CyberStrikeAI=62; FRP=16; PentAGI=3; Nessus=2 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited=11; ANTBOX1-AS-AP - Antbox Networks Limited=5; N963-AS-AP - N963 PTE. LTD.=5; CHINATELECOM-IDC-BTHBD-AP - China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch=3; CTGSERVERLIMITED-AS-AP - CTG Server Limited=3 | China=18; Hong Kong=17; United States=11; Lithuania=3; Singapore=3
+O-Cairn | 33 | Cairn=33; Suspicious Directory=2; Asset Reconnaissance Lighthouse=1; CyberStrikeAI=1; PentAGI=1 | ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.=5; AS-COLOCROSSING - HostPapa=3; GOOGLE-CLOUD-PLATFORM - Google LLC=3; TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue=3; AS-VULTR - The Constant Company, LLC=2 | China=7; Hong Kong=7; United States=6; Canada=3; Finland=2
+O-HexStrike AI | 3 | HexStrike AI=3 | AMAZON-AES - Amazon.com, Inc.=2; ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.=1 | United States=2; China=1
+O-ARTEX-PentAGI | 17 | ARTEX=17; PentAGI=17; CyberStrikeAI=3; Scope Sentry=1; Vshell=1 | CTGSERVERLIMITED-AS-AP - CTG Server Limited=9; ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd.=1; CAPL-AS-AP - Contabo Asia Private Limited=1; HETZNER-AS - Hetzner Online GmbH=1; HONG7-AS-AP - HONG KONG LIGHTLAYER TECHNOLOGY CO., LIMITED=1 | Hong Kong=11; United States=3; Germany=1; Japan=1; Singapore=1
+O-ARTEX-Cairn | 0 |  |  |
+O-ARTEX-HexStrike AI | 0 |  |  |
+O-CyberStrikeAI-PentAGI | 241 | CyberStrikeAI=465; PentAGI=241; ARTEX=3; Vshell=1 | PEG-LA - PEG TECH INC=234; CTGSERVERLIMITED-AS-AP - CTG Server Limited=5; ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd.=1; TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue=1 | United States=234; Hong Kong=6; Japan=1
+O-CyberStrikeAI-Cairn | 1 | Cairn=1; CyberStrikeAI=1 | CHINANET-IDC-BJ-AP - IDC, China Telecommunications Corporation=1 | China=1
+O-CyberStrikeAI-HexStrike AI | 0 |  |  |
+O-PentAGI-Cairn | 1 | Cairn=1; PentAGI=1 | AS-COLOCROSSING - HostPapa=1 | United States=1
+O-PentAGI-HexStrike AI | 0 |  |  |
+O-Cairn-HexStrike AI | 0 |  |  |
+O-ARTEX-Scope Sentry | 48 | ARTEX=53; Scope Sentry=48; CyberStrikeAI=3; FRP=3; Adaptix C2=1 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited=7; TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue=5; HKISP-AS-AP - OWGELS INTERNATIONAL CO., LIMITED=3; AROSS-AS - AROSSCLOUD INC.=2; BGPNETPTELTD-AS-AP - BGPNET PTE. LTD.=2 | China=11; Hong Kong=11; United States=8; Japan=4; Netherlands=4
+O-ARTEX-FRP | 30 | FRP=42; ARTEX=31; CyberStrikeAI=6; Scope Sentry=2 | ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.=5; N963-AS-AP - N963 PTE. LTD.=5; TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited=4; USCLOUD INC - Uscloud Inc=3; EVOXTSDNBHD-AS-AP - Evoxt Sdn. Bhd.=2 | China=11; United States=11; Hong Kong=4; Singapore=2; Malaysia=1
+O-ARTEX-Cobalt Strike | 1 | Cobalt Strike=2; ARTEX=1 | CHINATELECOM-IDC-BTHBD-AP - China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch=1 | China=1
+O-CyberStrikeAI-Scope Sentry | 7 | CyberStrikeAI=9; Scope Sentry=7; ARTEX=3; Asset Reconnaissance Lighthouse=2; FRP=2 | AS-COLOCROSSING - HostPapa=2; TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited=2; ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd.=1; CHINANET-SH-AP - China Telecom (Group)=1; UCLOUD-HK-AS-AP - UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED=1 | China=3; Hong Kong=2; United States=2
+O-CyberStrikeAI-FRP | 19 | FRP=35; CyberStrikeAI=21; ARTEX=6; Asset Reconnaissance Lighthouse=2; Scope Sentry=1 | N963-AS-AP - N963 PTE. LTD.=5; TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited=4; ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd.=1; ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.=1; CHINANET-SH-AP - China Telecom (Group)=1 | China=7; United States=6; Hong Kong=5; Netherlands=1
+O-CyberStrikeAI-Cobalt Strike | 0 |  |  |
+O-PentAGI-Scope Sentry | 1 | ARTEX=1; PentAGI=1; Scope Sentry=1 | IS-AS-1 - Interserver, Inc=1 | United States=1
+O-PentAGI-FRP | 1 | FRP=1; PentAGI=1 | ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.=1 | China=1
+O-PentAGI-Cobalt Strike | 3 | Cobalt Strike=9; Nezha Monitoring=3; PentAGI=3; Vshell=1 | DXTL-HK - DXTL Tseung Kwan O Service=3 | Hong Kong=3
+O-Cairn-Scope Sentry | 1 | Cairn=1; Scope Sentry=1 | AS-COLOCROSSING - HostPapa=1 | United States=1
+O-Cairn-FRP | 0 |  |  |
+O-Cairn-Cobalt Strike | 0 |  |  |
+O-HexStrike AI-Scope Sentry | 0 |  |  |
+O-HexStrike AI-FRP | 0 |  |  |
+O-HexStrike AI-Cobalt Strike | 0 |  |  |
+K-AS174 | 3 | CyberStrikeAI=2; Cairn=1 | COGENT-174 - Cogent Communications, LLC=3 | United States=3
+K-AS20473 | 24 | ARTEX=19; CyberStrikeAI=3; Cairn=2; PentAGI=2 | AS-VULTR - The Constant Company, LLC=24 | Japan=9; Singapore=5; United States=5; Netherlands=2; India=1
+K-AS36352 | 84 | ARTEX=48; CyberStrikeAI=32; PentAGI=8; Cairn=3; NPS=3 | AS-COLOCROSSING - HostPapa=84 | United States=84
+K-AS54600 | 497 | ARTEX=751; CyberStrikeAI=1; PentAGI=1; Scope Sentry=1 | PEG-SV - PEG TECH INC=497 | United States=497
+K-AS56594 | 0 |  |  |
+K-AS138415 | 238 | ARTEX=237; CyberStrikeAI=1 | YANCYLIMITED-AS-HK - Yancy Limited=238 | Hong Kong=238
+K-AS152918 | 0 |  |  |
+K-AS154177 | 20 | ARTEX=11; CyberStrikeAI=9; PentAGI=2; Suspicious Directory=2; Adaptix C2=1 | LIGHT4-AS-AP - LIGHT NODE LIMITED=20 | Japan=6; Hong Kong=3; United States=3; United Arab Emirates=2; France=1
+K-AS200019 | 2 | ARTEX=2 | AlexHost - ALEXHOST S.R.L.=2 | Moldova=1; United States=1
+K-AS398823 | 237 | CyberStrikeAI=465; PentAGI=234 | PEG-LA - PEG TECH INC=237 | United States=237
+K-AS399077 | 4 | CyberStrikeAI=2; ARTEX=1; Cairn=1; PentAGI=1 | TERAEXCH - Tcloudnet=4 | Hong Kong=3; Singapore=1
+N-38.11.221.0/24 | 125 | ARTEX=250 | PEG-SV - PEG TECH INC=125 | United States=125
+N-38.11.173.0/24 | 125 | ARTEX=250 | PEG-SV - PEG TECH INC=125 | United States=125
+N-156.234.0.0/16 | 203 | ARTEX=203 | YANCYLIMITED-AS-HK - Yancy Limited=203 | Hong Kong=203
+N-156.251.11.0/24 | 0 |  |  |
+N-23.248.224.0/20 | 0 |  |  |
+=====
+172.245.89.137 | AS-COLOCROSSING - HostPapa (36352) | Elk Grove Village, Illinois (US) |  | 80/HTTP,443/HTTP | Benign
+202.95.14.60 | CTGSERVERLIMITED-AS-AP - CTG Server Limited (152194) | Tung Chung, Islands (HK) |  | 80/HTTP,443/CLICKHOUSE_NATIVE,17722/SSH,21080/SOCKS,4433/CLICKHOUSE_NATIVE,15443/CLICKHOUSE_NATIVE | Benign
+161.8.161.140 | WINDSTREAM - Windstream Communications LLC (7029) | Vienna, Virginia (US) |  | 5395/SOCKS | Benign
+123.57.3.71 | ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd. (37963) | Beijing (CN) | Cairn | 8000/HTTP,22/SSH | Suspicious
+117.72.220.70 | CHINATELECOM-IDC-BTHBD-AP - China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch (141679) | Beijing (CN) | ARTEX,Cobalt Strike | 443/COBALT_STRIKE,8443/HTTP,8787/HTTP,22/SSH,80/HTTP,8888/UNKNOWN | Malicious
+176.65.144.71 | DEDIK-CH - DEDIK SERVICES LIMITED (209413) | Lugano, Ticino (CH) |  | 21/FTP,22/SSH,23/TELNET,80/HTTP,3389/RDP,5900/VNC | Malicious
+103.181.134.12 | GNETINC-AS-AP - GNET INC. (9294) | Tung Chung, Islands (HK) |  | 22/SSH,80/HTTP,33061/MYSQL,63790/UNKNOWN,2222/SSH,33062/MYSQL | Benign
+209.209.85.38 | Westeros - Westeros Communications (THAILAND) CO., LTD. (215748) | Kuala Lumpur (MY) |  | 22/SSH,443/HTTP | Benign
+206.187.215.173 | ILAYERLIMITED-AS-AP - I LAYER LIMITED (137899) | Hong Kong (HK) | ARTEX,Scope Sentry | 8082/HTTP,8787/HTTP,22/SSH,631/IPP,6099/HTTP,6379/REDIS | Malicious
+199.19.95.68 | NETMINDERS - Netminders Server Hosting (7040) | Toronto, Ontario (CA) |  | 22/SSH,111/PORTMAP,8000/HTTP,111/PORTMAP,8099/HTTP | Suspicious
+199.19.95.66 | NETMINDERS - Netminders Server Hosting (7040) | Toronto, Ontario (CA) |  | 22/SSH,111/PORTMAP,8000/HTTP,111/PORTMAP,8099/HTTP | Suspicious
+199.19.95.67 | NETMINDERS - Netminders Server Hosting (7040) | Toronto, Ontario (CA) |  | 22/SSH,111/PORTMAP,8000/HTTP,111/PORTMAP,8099/HTTP | Suspicious
+43.139.50.42 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Guangzhou, Guangdong (CN) | ARTEX,Vshell | 3000/HTTP,61012/HTTP,22/SSH,123/NTP,60000/HTTP | Malicious
+104.250.149.210 | GORILLASERVERS - GorillaServers, Inc. (53850) | Los Angeles, California (US) |  | 22/SSH | Benign
+124.223.104.170 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Shanghai (CN) | PentAGI | 8443/HTTP,22/SSH | Malicious
+38.11.221.26 | PEG-SV - PEG TECH INC (54600) | San Jose, California (US) | ARTEX | 8787/HTTP,8790/HTTP,1080/SOCKS,8080/HTTP,16128/SSH | Malicious
+194.165.16.21 | FLYSERVERS-ENDCLIENTS - Flyservers S.A. (48721) | Vilnius (LT) |  | 22/SSH,8543/HTTP,18080/HTTP | Benign
+192.236.172.197 | AS-COLOCROSSING - HostPapa (36352) | Buffalo, New York (US) |  | 22/SSH | Benign
+31.22.91.156 | NOACKHOSTING-AS - No ACK Group Holding AB (30893) | Stockholm (SE) |  | 22/SSH,2096/HTTP,54321/HTTP | Benign
+154.12.86.207 | COGNETCLOUD-2 - cognetcloud INC (401701) | Sham Shui Po, Sham Shui Po District (HK) |  | 80/HTTP | Benign
+104.168.112.237 | AS-COLOCROSSING - HostPapa (36352) | Buffalo, New York (US) | ARTEX | 8787/HTTP,22/SSH | Malicious
+108.165.147.226 | EVOXTSDNBHD-AS-AP - Evoxt Sdn. Bhd. (149440) | Hong Kong (HK) | ARTEX,CyberStrikeAI,FRP | 7000/FRPS,8787/HTTP,12160/HTTP,22/SSH,80/HTTP,7777/HTTP | Malicious
+156.240.236.6 | TERAEXCH - Tcloudnet (399077) | Hong Kong (HK) | Cairn | 8001/HTTP,22/SSH,80/HTTP,111/PORTMAP,111/PORTMAP,8000/HTTP | Malicious
+110.42.215.163 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Shanghai (CN) | ARTEX | 8787/HTTP,22/SSH,111/PORTMAP,123/NTP,631/IPP,111/PORTMAP | Malicious
+173.254.220.78 | AS-COLOCROSSING - HostPapa (36352) | Los Angeles, California (US) |  | 22/SSH,8088/HTTP | Benign
+1.14.193.53 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Guangzhou, Guangdong (CN) | ARTEX,Gophish,NPS,Vshell | 80/HTTP,81/HTTP,3333/HTTP,7717/HTTP,8089/HTTP,8787/HTTP | Malicious
+103.142.140.158 | KirinoNET - Kirino LLC (41378) | Singapore (SG) |  | 6022/SSH,6544/HTTP,6545/HTTP | Benign
+203.160.133.172 | MOBIFONE-AS-VN - MOBIFONE Corporation (131429) | Ho Chi Minh City, Ho Chi Minh City (HCMC) (VN) |  | 22/UNKNOWN,443/HTTP | Benign
+23.95.170.215 | AS-COLOCROSSING - HostPapa (36352) | Buffalo, New York (US) | PentAGI | 8443/HTTP,22/SSH | Malicious
+8.216.41.60 | ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd. (45102) | Tokyo (JP) |  | 22/SSH,80/HTTP | Benign
+31.40.205.155 | AS209737 - Meric Internet Teknolojileri A.S. (209737) | Istanbul (TR) |  | 22/SSH,111/PORTMAP,443/HTTP,18084/UNKNOWN,111/PORTMAP,8080/HTTP | Benign
+5.255.124.144 | Liteserver - The Infrastructure Group B.V. (60404) | Lelystad, Flevoland (NL) | ScopeWeaver | 8080/HTTP,80/HTTP,111/PORTMAP,111/PORTMAP,443/HTTP | Malicious
+43.250.53.42 | RSL-AS-AP - RedSwitches (50049) | Amsterdam, North Holland (NL) |  | 22/SSH,80/HTTP,443/HTTP,9091/HTTP,9092/HTTP,9093/HTTP | Benign
+101.53.80.20 | ARISK-COMMUNICATIONS-INC - Arisk Communications inc. (395793) | Seoul (KR) |  | 22/UNKNOWN,443/HTTP | Benign
+199.91.220.129 | BLNWX - BL Networks (399629) | Amsterdam, North Holland (NL) |  | 22/SSH | Benign
+144.172.64.99 | ROUTERHOSTING - RouterHosting LLC (14956) | Sydney, New South Wales (AU) |  | 3389/RDP | Suspicious
+150.136.38.110 | ORACLE-BMC-31898 - Oracle Corporation (31898) | Ashburn, Virginia (US) |  | 80/HTTP,22150/SSH,3000/HTTP | Benign
+198.44.123.66 | AS-COLOCROSSING - HostPapa (36352) | Buffalo, New York (US) |  | 22/SSH | Benign
+128.242.115.131 | NTT-DATA-2914 - NTT America, Inc. (2914) | Los Angeles, California (US) |  | 22/SSH,7892/HTTP,8539/HTTP,26944/HTTP,29702/HTTP,36172/HTTP | Benign
+172.245.224.188 | AS-COLOCROSSING - HostPapa (36352) | Dallas, Texas (US) |  | 22/SSH,80/HTTP,3478/STUN,443/HTTP | Benign
+118.107.47.11 | CTGSERVERLIMITED-AS-AP - CTG Server Limited (152194) | Tung Chung, Islands (HK) |  | 22/SSH,8080/HTTP,8443/HTTP | Benign
+199.247.27.2 | AS-VULTR - The Constant Company, LLC (20473) | Amsterdam, North Holland (NL) |  | 22/SSH,443/HTTP,3478/STUN,3478/STUN,5349/STUN,7443/HTTP | Benign
+23.158.220.98 | DATAZONE - DataZone Networks LLC (7361) | Bangkok (TH) |  | 22/SSH,443/HTTP | Benign
+203.195.243.103 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Guangzhou, Guangdong (CN) | ARTEX | 8081/HTTP,8082/HTTP | Suspicious
+101.42.4.91 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Beijing (CN) | NPS,Vshell | 18080/HTTP,22/SSH | Malicious
+149.88.85.20 | COGNETCLOUD - cognetcloud INC (401696) | Kwai Chung, Kwai Tsing District (HK) |  | 22/SSH,111/PORTMAP,443/HTTP,5150/UNKNOWN,5986/FTP,111/PORTMAP | Benign
+23.226.135.117 | AS-COLOCROSSING - HostPapa (36352) | San Jose, California (US) | PentAGI | 8443/HTTP,22/SSH,80/HTTP,443/HTTP,6000/SSH | Malicious
+1.14.104.208 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Chengdu, Sichuan (CN) | ARTEX,Adaptix C2 | 4321/HTTP,8787/HTTP,22/SSH,3000/HTTP,5005/HTTP,8000/HTTP | Malicious
+199.247.25.25 | AS-VULTR - The Constant Company, LLC (20473) | Amsterdam, North Holland (NL) |  | 22/SSH | Benign
+45.87.53.10 | SRFX-AS-AP - STAR FAX GROUP PTE LTD (142637) | Singapore (SG) |  | 22/SSH,6076/HTTP | Suspicious
+119.45.26.102 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Nanjing, Jiangsu (CN) |  | 22/SSH,123/NTP,18080/HTTP,18084/HTTP,18085/HTTP | Benign
+130.94.31.86 | LIGHT4-AS-AP - LIGHT NODE LIMITED (154177) | Seoul (KR) |  | 22/SSH,8080/HTTP | Benign
+45.87.53.6 | SRFX-AS-AP - STAR FAX GROUP PTE LTD (142637) | Singapore (SG) | Asset Reconnaissance Lighthouse,CyberStrikeAI | 5003/HTTP,8080/HTTP,22/SSH,8886/UNKNOWN,8787/HTTP,8881/HTTP | Malicious
+45.87.53.3 | SRFX-AS-AP - STAR FAX GROUP PTE LTD (142637) | Singapore (SG) |  | 500/IKE,1194/OPENVPN | Benign
+181.41.194.136 | OVH - OVH SAS (16276) | Frankfurt am Main, Hesse (DE) |  | 80/HTTP,9011/SSH,443/HTTP | Benign
+84.247.152.233 | CAPL-AS-AP - Contabo Asia Private Limited (141995) | Tokyo (JP) | ARTEX,PentAGI | 8443/HTTP,8787/HTTP,22/SSH,80/HTTP,8080/UNKNOWN,443/HTTP | Malicious
+85.11.167.52 | TECHTIES-AS - TechTies Inc. (197170) | Amsterdam, North Holland (NL) |  | 22/SSH,80/UNKNOWN,8090/HTTP,443/UNKNOWN | Benign
+111.228.36.150 | CHINATELECOM-IDC-BTHBD-AP - China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch (141679) | Tianjin (CN) |  | 22/SSH,80/HTTP,5432/POSTGRES,888/HTTP | Benign
+204.44.66.81 | AS-COLOCROSSING - HostPapa (36352) | Buffalo, New York (US) | ARTEX | 8787/HTTP,22/SSH | Malicious
+212.129.221.26 | TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (45090) | Shanghai (CN) | ARTEX | 8787/HTTP,18800/HTTP | Suspicious
+111.68.4.13 | NETSEC-HK - Netsec Limited (45753) | Hoi Fu Court, Yau Tsim Mong District (HK) | ARTEX,Suspicious Directory | 8787/HTTP,18080/HTTP,22/SSH,80/HTTP,3306/MYSQL,443/HTTP | Malicious
+103.100.158.103 | NEAROUTE - Nearoute Limited (51847) | Tokyo (JP) |  | 888/HTTP,8092/HTTP,15555/HTTP,18080/HTTP | Benign
+125.103.213.41 | UCOM - ARTERIA Networks Corporation (17506) | Tokyo (JP) |  | 6544/HTTP,9922/SSH | Benign
+124.155.252.63 | HUTCHISON-AS-AP - HGC Global Communications Limited (9304) | Hong Kong (HK) |  | 22/SSH,443/HTTP | Benign
+82.25.190.221 | HOSTKEY-AS - HOSTKEY B.V. (57043) | Frankfurt am Main, Hesse (DE) | PentAGI | 8443/HTTP,22/SSH,80/HTTP,443/HTTP | Malicious

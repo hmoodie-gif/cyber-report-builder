@@ -1,0 +1,206 @@
+[
+ {
+  "qid": "A1",
+  "family": "ARTEX",
+  "variant": "Primary: Censys-published query (hosts or web)",
+  "query": "(web.endpoints.http.html_title=~\"^ARTEX[ :—]\" and web.endpoints.http.body: \"_next/static\") or (host.services.endpoints.http.html_title =~ \"^ARTEX[ :—]\" and host.services.endpoints.http.body: \"_next/static\")"
+ },
+ {
+  "qid": "A2",
+  "family": "ARTEX",
+  "variant": "Hosts half of A1",
+  "query": "(host.services.endpoints.http.html_title =~ \"^ARTEX[ :—]\" and host.services.endpoints.http.body: \"_next/static\")"
+ },
+ {
+  "qid": "A3",
+  "family": "ARTEX",
+  "variant": "Web-property half of A1",
+  "query": "(web.endpoints.http.html_title=~\"^ARTEX[ :—]\" and web.endpoints.http.body: \"_next/static\")"
+ },
+ {
+  "qid": "A4",
+  "family": "ARTEX",
+  "variant": "Threat label",
+  "query": "host.services.threats.name: \"ARTEX\""
+ },
+ {
+  "qid": "A5",
+  "family": "ARTEX",
+  "variant": "Tighten: port 8787, same service",
+  "query": "host.services: (port = 8787 and endpoints.http.html_title =~ \"^ARTEX[ :—]\" and endpoints.http.body: \"_next/static\")"
+ },
+ {
+  "qid": "A6",
+  "family": "ARTEX",
+  "variant": "Tighten: A5 minus AS54600 and AS138415",
+  "query": "host.services: (port = 8787 and endpoints.http.html_title =~ \"^ARTEX[ :—]\" and endpoints.http.body: \"_next/static\") and not host.autonomous_system.asn: {54600, 138415}"
+ },
+ {
+  "qid": "A7",
+  "family": "ARTEX",
+  "variant": "Loosen: case, forks, Basic auth",
+  "query": "host.services.endpoints.http.html_title =~ \"(?i)artex|scopeweaver|aegisloop\" or host.services.banner: \"realm=\\\"ARTEX\\\"\""
+ },
+ {
+  "qid": "A8",
+  "family": "ARTEX",
+  "variant": "Co-location: A2 with any threat",
+  "query": "(host.services.endpoints.http.html_title =~ \"^ARTEX[ :—]\" and host.services.endpoints.http.body: \"_next/static\") and host.services.threats.name: *"
+ },
+ {
+  "qid": "C1",
+  "family": "Cairn",
+  "variant": "Primary: title and body marker",
+  "query": "host.services.endpoints.http.html_title = \"Cairn\" and host.services.endpoints.http.body: \"alpine.min.js\""
+ },
+ {
+  "qid": "C2",
+  "family": "Cairn",
+  "variant": "Fallback: body regex",
+  "query": "host.services.endpoints.http.html_title = \"Cairn\" and host.services.endpoints.http.body =~ \"static/vendor/alpine\\.min\\.js\""
+ },
+ {
+  "qid": "C3",
+  "family": "Cairn",
+  "variant": "Tighten: port 8000 plus uvicorn",
+  "query": "host.services: (port = 8000 and endpoints.http.html_title = \"Cairn\") and host.services.software.product: \"uvicorn\""
+ },
+ {
+  "qid": "C4",
+  "family": "Cairn",
+  "variant": "Loosen: title regex only (noisy)",
+  "query": "host.services.endpoints.http.html_title =~ \"(?i)^cairn\""
+ },
+ {
+  "qid": "C5",
+  "family": "Cairn",
+  "variant": "Web-property twin of C1",
+  "query": "web.endpoints.http.html_title = \"Cairn\" and web.endpoints.http.body: \"alpine.min.js\""
+ },
+ {
+  "qid": "S1",
+  "family": "CyberStrikeAI",
+  "variant": "Primary: exact title",
+  "query": "host.services.endpoints.http.html_title = \"CyberStrikeAI\""
+ },
+ {
+  "qid": "S2",
+  "family": "CyberStrikeAI",
+  "variant": "Tighten: port 8080",
+  "query": "host.services: (port = 8080 and endpoints.http.html_title = \"CyberStrikeAI\")"
+ },
+ {
+  "qid": "S3",
+  "family": "CyberStrikeAI",
+  "variant": "Loosen: tokenised title",
+  "query": "host.services.endpoints.http.html_title: \"CyberStrikeAI\""
+ },
+ {
+  "qid": "S4",
+  "family": "CyberStrikeAI",
+  "variant": "Threat label",
+  "query": "host.services.threats.name: \"CyberStrikeAI\""
+ },
+ {
+  "qid": "S5",
+  "family": "CyberStrikeAI",
+  "variant": "Web-property twin of S1",
+  "query": "web.endpoints.http.html_title = \"CyberStrikeAI\""
+ },
+ {
+  "qid": "P1",
+  "family": "PentAGI",
+  "variant": "Primary: exact title",
+  "query": "host.services.endpoints.http.html_title = \"PentAGI\""
+ },
+ {
+  "qid": "P2",
+  "family": "PentAGI",
+  "variant": "Certificate issuer",
+  "query": "host.services.cert.parsed.issuer_dn: \"PentAGI CA\""
+ },
+ {
+  "qid": "P3",
+  "family": "PentAGI",
+  "variant": "Favicon SHA-256 (Netlas value)",
+  "query": "web.endpoints.http.favicons.hash_sha256: \"2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366\""
+ },
+ {
+  "qid": "P4",
+  "family": "PentAGI",
+  "variant": "Tighten: port 8443",
+  "query": "host.services: (port = 8443 and endpoints.http.html_title = \"PentAGI\")"
+ },
+ {
+  "qid": "P5",
+  "family": "PentAGI",
+  "variant": "Threat label",
+  "query": "host.services.threats.name: \"PentAGI\""
+ },
+ {
+  "qid": "P6",
+  "family": "PentAGI",
+  "variant": "Web-property twin of P1",
+  "query": "web.endpoints.http.html_title = \"PentAGI\""
+ },
+ {
+  "qid": "H1",
+  "family": "HexStrike AI",
+  "variant": "Threat label",
+  "query": "host.services.threats.name: \"HexStrike AI\""
+ },
+ {
+  "qid": "H2",
+  "family": "HexStrike AI",
+  "variant": "Fallback: 8888 plus Werkzeug (noisy)",
+  "query": "host.services.port = 8888 and host.services.banner: \"Werkzeug\""
+ },
+ {
+  "qid": "X1",
+  "family": "Strix",
+  "variant": "Title",
+  "query": "host.services.endpoints.http.html_title = \"Strix Results\""
+ },
+ {
+  "qid": "V1",
+  "family": "Villager",
+  "variant": "Ports 25989 and 37695",
+  "query": "host.services.port = 25989 and host.services.port = 37695"
+ },
+ {
+  "qid": "M1",
+  "family": "Hermes Agent",
+  "variant": "Title",
+  "query": "host.services.endpoints.http.html_title = \"Hermes Agent - Dashboard\""
+ },
+ {
+  "qid": "M2",
+  "family": "Hermes Agent",
+  "variant": "Loosen: tokenised title",
+  "query": "host.services.endpoints.http.html_title: \"Hermes Agent\""
+ },
+ {
+  "qid": "U1",
+  "family": "Sub2API",
+  "variant": "Title (context only)",
+  "query": "host.services.endpoints.http.html_title =~ \"^Sub2API\""
+ },
+ {
+  "qid": "N1",
+  "family": "New API",
+  "variant": "Overlap with ARTEX label (context only)",
+  "query": "host.services.endpoints.http.html_title = \"New API\" and host.services.threats.name: \"ARTEX\""
+ },
+ {
+  "qid": "Z1",
+  "family": "Combined",
+  "variant": "High and medium families, hosts",
+  "query": "(host.services.endpoints.http.html_title =~ \"^ARTEX[ :—]\" and host.services.endpoints.http.body: \"_next/static\")\nor (host.services.endpoints.http.html_title = \"Cairn\" and host.services.endpoints.http.body: \"alpine.min.js\")\nor host.services.endpoints.http.html_title = \"CyberStrikeAI\"\nor host.services.endpoints.http.html_title = \"PentAGI\""
+ },
+ {
+  "qid": "Z2",
+  "family": "Combined",
+  "variant": "Threat-label alternative",
+  "query": "host.services.threats.name: {\"ARTEX\", \"PentAGI\", \"CyberStrikeAI\", \"HexStrike AI\", \"Cairn\"}"
+ }
+]

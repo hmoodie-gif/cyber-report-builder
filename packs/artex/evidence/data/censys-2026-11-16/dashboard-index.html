@@ -1,0 +1,495 @@
+<meta name="dash-one-writer">
+<style>
+  .cx { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .cx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .cx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .cx h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .cx p { margin: 0; max-width: 70ch; line-height: 1.5; }
+  .cx-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cx-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .cx-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .cx-bar-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; justify-content: space-between; }
+  .cx-num { font-variant-numeric: tabular-nums; }
+  .cx-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+  .cx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .cx-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; position: sticky; top: 0; background: var(--color-panel); }
+  .cx-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .cx-table tbody tr:last-child td { border-bottom: 0; }
+  .cx-q tbody tr { cursor: pointer; }
+  .cx-q tbody tr:hover td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+  .cx-q tbody tr.is-sel td { background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+  .cx-q tbody tr:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+  .cx-id { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .cx-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; color: var(--color-fg-muted); }
+  .cx-codebox { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); margin: 0; }
+  .cx-total { display: flex; align-items: center; gap: var(--cds-gap-sm); min-width: 150px; }
+  .cx-total b { font-weight: var(--cds-font-weight-medium); min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+  .cx-track { flex: 1; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); position: relative; min-width: 60px; }
+  .cx-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+  .cx-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid currentColor; }
+  .cx-pill.ok { color: var(--color-ok); } .cx-pill.warn { color: var(--color-warn); } .cx-pill.bad { color: var(--color-bad); }
+  .cx-note { min-width: 220px; max-width: 360px; line-height: 1.4; }
+  .cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+  .cx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .cx-ftable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .cx-ftable td { padding: 3px 0; vertical-align: middle; }
+  .cx-ftable td.cx-fv { padding-right: var(--cds-pad-sm); word-break: break-word; }
+  .cx-ftable td.cx-fc { text-align: right; width: 4em; font-variant-numeric: tabular-nums; padding-left: var(--cds-pad-sm); }
+  .cx-ftable td.cx-fb { width: 35%; }
+  .cx-sel-meta { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .cx-cards td { white-space: nowrap; }
+  .cx-cards td.cx-wraptext { white-space: normal; min-width: 180px; max-width: 320px; word-break: break-word; }
+  .cx details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .cx details > div { display: flex; flex-direction: column; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-sm); }
+  .cx [data-dash-source-state=refreshing] { opacity: .5; }
+  .cx-matrix td { text-align: right; font-variant-numeric: tabular-nums; min-width: 4.5em; }
+  .cx-matrix td:first-child { text-align: left; font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .cx-matrix td.cx-diag { color: var(--color-fg-muted); }
+  .cx-matrix td.cx-zero { color: var(--color-fg-muted); }
+  .cx-host td.cx-wraptext, .cx-cards td.cx-wraptext { white-space: normal; }
+  .cx-quotes { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .cx-quote { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .cx-quote blockquote { margin: 0; padding-left: var(--cds-pad-md); border-left: 2px solid var(--color-border-line); line-height: 1.5; max-width: 75ch; word-break: break-word; }
+  .cx-quote .cx-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); }
+  .cx-quote .cx-src a { color: inherit; }
+  .cx-chip { display: inline-block; padding: 0 6px; border-radius: 4px; border: 1px solid var(--color-border-line); font-size: 11px; }
+  .cx-yes { color: var(--color-ok); } .cx-no { color: var(--color-fg-muted); }
+</style>
+
+<div class="cx">
+  <header class="cx-head" id="top">
+    <h1>AI Attack Framework Exposure</h1>
+    <p id="takeaway">On 16 November 2026, <b class="cx-num" data-draw="tk-z1" data-source="queries" data-field="total" data-where="qid=Z1">—</b> hosts matched the combined fingerprint for ARTEX, Cairn, CyberStrikeAI and PentAGI in the Censys Platform. ARTEX alone accounts for <b class="cx-num" data-draw="tk-a2" data-source="queries" data-field="total" data-where="qid=A2">—</b> hosts and <b class="cx-num" data-draw="tk-a3" data-source="queries" data-field="total" data-where="qid=A3">—</b> web properties.</p>
+    <p id="takeaway-hosting">PEG Tech hosts both of the big clusters: <b class="cx-num" data-draw="tk-peg-sv" data-source="hosting_check" data-field="censys_hosts" data-where="target=AS54600">—</b> AI-framework hosts on its San Jose network (AS54600, almost all ARTEX) and <b class="cx-num" data-draw="tk-peg-la" data-source="hosting_check" data-field="censys_hosts" data-where="target=AS398823">—</b> on its Los Angeles network (AS398823, CyberStrikeAI and PentAGI). Of the <b class="cx-num" data-draw="tk-ip-named" data-source="ipsummary" data-field="value" data-where="metric=named">—</b> IP addresses that the reports name, <b class="cx-num" data-draw="tk-ip-seen" data-source="ipsummary" data-field="value" data-where="metric=seen">—</b> still answer in Censys and <b class="cx-num" data-draw="tk-ip-lab" data-source="ipsummary" data-field="value" data-where="metric=labelled">—</b> still carry a Censys threat label (an AI framework, C2, proxy or phishing kit).</p>
+    <p class="cx-muted">Each query from the ARTEX Censys notes was run in the browser and the results page captured as shown: the result count, the filter breakdowns, and the first 100 result cards. Counts are a snapshot and move by hundreds within days.</p>
+  </header>
+
+  <section class="cx-sec" id="queries">
+    <div class="cx-bar-row">
+      <h2>All queries</h2>
+      <select class="dash-select" id="fam-select" data-draw="famsel" data-source="queries" aria-label="Framework"></select>
+    </div>
+    <p class="cx-muted">Select a row to open its breakdown and result cards below. Bars use a log scale, so a framework with 3 hosts still shows next to one with 18,000.</p>
+    <div class="cx-wrap">
+      <table class="cx-table cx-q" data-source="queries" data-row-key="qid">
+        <thead><tr>
+          <th data-field="qid">ID</th>
+          <th data-field="family">Framework</th>
+          <th data-field="variant">Variant and query</th>
+          <th data-field="total">Results</th>
+          <th data-field="status">Status</th>
+          <th data-field="note">What it tells us</th>
+        </tr></thead>
+        <tbody data-draw="qrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cx-sec" id="overlap">
+    <h2>Overlap between frameworks</h2>
+    <p class="cx-muted">Each cell counts hosts that carry both Censys threat labels: the row's framework and the column's. The shaded diagonal is the framework's own host count. Darker cells are a larger share of the row's hosts.</p>
+    <div class="cx-wrap">
+      <table class="cx-table cx-matrix" data-source="overlap" data-row-key="framework">
+        <thead><tr>
+          <th data-field="framework">Framework</th>
+          <th data-field="artex">ARTEX</th>
+          <th data-field="cyberstrikeai">CyberStrikeAI</th>
+          <th data-field="pentagi">PentAGI</th>
+          <th data-field="cairn">Cairn</th>
+          <th data-field="hexstrike">HexStrike AI</th>
+          <th data-field="scope_sentry">Scope Sentry</th>
+          <th data-field="frp">FRP</th>
+          <th data-field="cobalt_strike">Cobalt Strike</th>
+        </tr></thead>
+        <tbody data-draw="matrix"></tbody>
+      </table>
+    </div>
+    <p class="cx-muted">CyberStrikeAI and PentAGI share <b class="cx-num" data-draw="mx-cs-pa" data-source="overlap" data-field="pentagi" data-where="framework=CyberStrikeAI">—</b> hosts, almost all on PEG Tech's Los Angeles network. ARTEX barely overlaps either. Scope Sentry is the recon tool by ARTEX's author, FRP is a reverse proxy, and Cobalt Strike is a C2 framework.</p>
+  </section>
+
+  <section class="cx-sec" id="hosting">
+    <h2>Networks the reports name, checked in Censys today</h2>
+    <p class="cx-muted">Every network and netblock that a report in the ARTEX corpus ties to AI-framework infrastructure, with the number of hosts on it that carry an ARTEX, CyberStrikeAI, PentAGI, Cairn or HexStrike AI label today. Select a row to read what the reports say about it.</p>
+    <div class="cx-wrap">
+      <table class="cx-table cx-q cx-host" data-source="hosting_check" data-row-key="target">
+        <thead><tr>
+          <th data-field="target">Network or netblock</th>
+          <th data-field="network">Operator in Censys</th>
+          <th data-field="reports">Reports naming it</th>
+          <th data-field="frameworks_in_reports">Framework in reports</th>
+          <th data-field="censys_hosts">AI-framework hosts now</th>
+          <th data-field="labels_now">Labels now</th>
+          <th data-field="location_now">Located</th>
+        </tr></thead>
+        <tbody data-draw="hostrows"></tbody>
+      </table>
+    </div>
+    <p class="cx-muted">Label counts in brackets are Censys's breakdown figures, which count labelled services, so one host can add more than one.</p>
+
+    <div class="cx-bar-row" id="quotes-head">
+      <h3>What the reports say about <span data-draw="tsel-name">—</span></h3>
+      <select class="dash-select" id="t-select" data-draw="tsel" data-source="hosting_check" aria-label="Network"></select>
+    </div>
+    <div class="cx-quotes" data-draw="quotes" data-source="corpus_hosting"></div>
+  </section>
+
+  <section class="cx-sec" id="ips">
+    <div class="cx-bar-row">
+      <h2>IP addresses the reports name</h2>
+      <select class="dash-select" id="ip-filter" aria-label="Show">
+        <option value="">All named IPs</option>
+        <option value="seen">Still answering in Censys</option>
+        <option value="gone">No longer in Censys</option>
+        <option value="labelled">Carrying a threat label now</option>
+      </select>
+    </div>
+    <p class="cx-muted">Every full IP address in the hosting quotes, looked up in Censys on 16 November 2026. Masked addresses and ranges are left out. An address missing from Censys may be offline, firewalled or reassigned.</p>
+    <div class="cx-wrap">
+      <table class="cx-table cx-cards" data-source="ip_check" data-row-key="ip">
+        <thead><tr>
+          <th data-field="ip">IP address</th>
+          <th data-field="reports">Reports</th>
+          <th data-field="cited_by">Cited by</th>
+          <th data-field="roles">Role in reports</th>
+          <th data-field="frameworks">Framework</th>
+          <th data-field="in_censys">In Censys now</th>
+          <th data-field="network">Network now</th>
+          <th data-field="asn">ASN</th>
+          <th data-field="location">Location</th>
+          <th data-field="labels_now">Labels now</th>
+          <th data-field="services">Services</th>
+          <th data-field="verdict">Verdict</th>
+        </tr></thead>
+        <tbody data-draw="iprows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cx-sec" id="detail">
+    <div class="cx-bar-row">
+      <h2>Breakdown for <span data-draw="selhead">—</span></h2>
+      <select class="dash-select" id="q-select" data-draw="qsel" data-source="queries" aria-label="Query"></select>
+    </div>
+    <div class="cx-sel-meta">
+      <pre class="cx-codebox" data-draw="selquery">—</pre>
+      <p class="cx-muted" data-draw="selnote">—</p>
+    </div>
+    <div class="cx-grid" id="facets">
+      <div class="cx-card" id="facet-networks"><h3>Networks (AS)</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Networks (AS)"></tbody></table></div>
+      <div class="cx-card" id="facet-locations"><h3>Locations</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Locations"></tbody></table></div>
+      <div class="cx-card" id="facet-ports"><h3>Ports</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Ports"></tbody></table></div>
+      <div class="cx-card" id="facet-threats"><h3>Co-located threat labels</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Threats"></tbody></table></div>
+      <div class="cx-card" id="facet-software"><h3>Software products</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Software Products"></tbody></table></div>
+      <div class="cx-card" id="facet-labels"><h3>Service labels</h3><table class="cx-ftable"><tbody data-draw="facet" data-facet="Service Labels"></tbody></table></div>
+    </div>
+    <p class="cx-muted">The breakdowns show the top five values Censys lists for the whole result set, not just the captured cards. Web-property queries have no network, location or port breakdown.</p>
+  </section>
+
+  <section class="cx-sec" id="cards">
+    <div class="cx-bar-row">
+      <h2>Result cards</h2>
+      <span class="cx-muted" data-draw="ccount">—</span>
+    </div>
+    <div class="cx-wrap">
+      <table class="cx-table cx-cards" data-source="cards" data-row-key="qid,pos">
+        <thead><tr>
+          <th data-field="pos">#</th>
+          <th data-field="id">Address</th>
+          <th data-field="type">Type</th>
+          <th data-field="as_name">Network</th>
+          <th data-field="asn">ASN</th>
+          <th data-field="location">Location</th>
+          <th data-field="rep">Reputation</th>
+          <th data-field="verdict">Verdict</th>
+          <th data-field="threats">Threats</th>
+          <th data-field="services">Services</th>
+          <th data-field="title">Title</th>
+          <th data-field="software">Software</th>
+        </tr></thead>
+        <tbody data-draw="crows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How this was captured, and what to watch for</summary>
+    <div>
+      <p>Queries come from the ARTEX Censys notes (artex/notes/censys-queries.md), with each tighten, loosen, threat-label and web-property variant run separately. Every query was typed into the Censys Platform search in a signed-in browser session on 16 November 2026, and only what the results page showed was kept.</p>
+      <p>The result count is exact. The asset-type and breakdown counts are rounded by Censys (for example 1.7K). Cards are the first 100 results Censys lists, so they are a sample for any query with more than 100 results.</p>
+      <p>Censys regex appears to match the whole title, which is why the ARTEX "loosen" query returns fewer hosts than the strict one. The body-regex Cairn fallback was rejected as an invalid query. Threat labels exist for ARTEX, CyberStrikeAI, PentAGI and HexStrike AI.</p>
+      <p>The overlap counts come from 26 further Censys queries, each asking for hosts that carry two threat labels at once. The network checks ask for hosts on a named ASN or netblock that carry any of the five AI-framework labels. All were run on 16 November 2026.</p>
+      <p>The hosting claims were drawn from 18 of the 40 reports in the ARTEX corpus. Every quote is copied word for word from the clipped report and was checked against it at the cited section. A report's own labels for a server (console, jump server, proxy) are kept as written, and some reports disagree on which server did what.</p>
+      <p>Hosts are not operators. Authorised red teams, lookalike pages and shared provisioning templates all inflate these counts; retitled forks and non-default ports deflate them.</p>
+    </div>
+  </details>
+</div>
+
+<script>
+  window.cx = window.cx || { fam: '', qid: 'A2' };
+  window.cxFmt = d3.format(',');
+  window.cxRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  window.cxRedraw = () => ['qrows', 'famsel', 'qsel', 'selhead', 'selquery', 'selnote', 'facet', 'crows', 'ccount'].forEach((n) => dash.draw(n));
+  window.cxPick = (qid) => { window.cx.qid = qid; window.cxRedraw(); };
+  window.cxCell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : String(text); return td; };
+
+  const tkDraw = (qid) => (el) => {
+    const q = window.cxRows('queries');
+    const r = q && q.find((x) => x.qid === qid);
+    el.textContent = r ? window.cxFmt(r.total) : '—';
+  };
+  dash.draw('tk-z1', tkDraw('Z1'));
+  dash.draw('tk-a2', tkDraw('A2'));
+  dash.draw('tk-a3', tkDraw('A3'));
+
+  dash.draw('famsel', (sel) => {
+    const q = window.cxRows('queries') || [];
+    const fams = [...new Set(q.map((r) => r.family))];
+    sel.replaceChildren(new Option('All frameworks', ''), ...fams.map((f) => new Option(f, f)));
+    sel.value = window.cx.fam;
+    sel.onchange = () => { window.cx.fam = sel.value; dash.draw('qrows'); };
+  });
+
+  dash.draw('qsel', (sel) => {
+    const q = window.cxRows('queries') || [];
+    sel.replaceChildren(...q.map((r) => new Option(r.qid + ' · ' + r.family + ' · ' + r.variant, r.qid)));
+    sel.value = window.cx.qid;
+    sel.onchange = () => window.cxPick(sel.value);
+  });
+
+  dash.draw('qrows', (tb) => {
+    const q = window.cxRows('queries');
+    if (!q) { tb.replaceChildren(); return; }
+    const rows = q.filter((r) => !window.cx.fam || r.family === window.cx.fam);
+    const max = d3.max(q, (r) => r.total) || 1;
+    const x = d3.scaleLog().domain([1, max]).range([0, 100]).clamp(true);
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.qid);
+      tr.tabIndex = 0;
+      tr.setAttribute('aria-label', 'Open ' + r.qid);
+      if (r.qid === window.cx.qid) tr.classList.add('is-sel');
+      tr.onclick = () => window.cxPick(r.qid);
+      tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.cxPick(r.qid); } };
+      tr.append(window.cxCell(r.qid, 'cx-id'), window.cxCell(r.family));
+      const v = document.createElement('td');
+      const vt = document.createElement('div'); vt.textContent = r.variant + (r.primary === 'yes' ? ' (main query)' : '');
+      const vc = document.createElement('div'); vc.className = 'cx-code'; vc.textContent = r.query;
+      v.append(vt, vc); tr.append(v);
+      const t = document.createElement('td');
+      const box = document.createElement('div'); box.className = 'cx-total';
+      const b = document.createElement('b'); b.textContent = window.cxFmt(r.total);
+      const track = document.createElement('div'); track.className = 'cx-track';
+      const fill = document.createElement('div'); fill.className = 'cx-fill';
+      fill.style.width = (r.total > 0 ? Math.max(2, x(r.total)) : 0) + '%';
+      fill.style.background = r.primary === 'yes' ? dash.colors[0] : 'var(--cds-chart-muted)';
+      track.append(fill); box.append(b, track); t.append(box); tr.append(t);
+      const s = document.createElement('td');
+      const pill = document.createElement('span');
+      pill.className = 'cx-pill ' + (r.status === 'ok' ? 'ok' : r.status === 'no results' ? 'warn' : 'bad');
+      pill.textContent = r.status === 'ok' ? 'OK' : r.status === 'invalid' ? 'Invalid query' : r.status === 'no results' ? 'No results' : 'Error';
+      s.append(pill); tr.append(s);
+      tr.append(window.cxCell(r.note, 'cx-note'));
+      return tr;
+    }));
+  });
+
+  const selRow = () => { const q = window.cxRows('queries'); return q && q.find((r) => r.qid === window.cx.qid); };
+  dash.draw('selhead', (el) => { const r = selRow(); el.textContent = r ? r.qid + ', ' + r.family + ' (' + r.variant.toLowerCase() + ')' : '—'; });
+  dash.draw('selquery', (el) => { const r = selRow(); el.textContent = r ? r.query : '—'; });
+  dash.draw('selnote', (el) => {
+    const r = selRow();
+    if (!r) { el.textContent = '—'; return; }
+    el.textContent = window.cxFmt(r.total) + ' results' + (r.status !== 'ok' ? ' (' + r.status + ')' : '') + '. Captured ' + d3.utcFormat('%-d %b %Y, %H:%M UTC')(new Date(r.captured_utc)) + '.' + (r.note ? ' ' + r.note : '');
+  });
+
+  dash.draw('facet', (tb) => {
+    const f = window.cxRows('facets');
+    if (!f) { tb.replaceChildren(window.cxRowMsg('Loading…')); return; }
+    const name = tb.dataset.facet;
+    const rows = f.filter((r) => r.qid === window.cx.qid && r.facet === name).sort((a, b) => a.rank - b.rank);
+    if (!rows.length) { tb.replaceChildren(window.cxRowMsg('No breakdown for this query')); return; }
+    const max = d3.max(rows, (r) => r.count) || 1;
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      const v = window.cxCell(r.value, 'cx-fv');
+      const bc = document.createElement('td'); bc.className = 'cx-fb';
+      const track = document.createElement('div'); track.className = 'cx-track';
+      const fill = document.createElement('div'); fill.className = 'cx-fill';
+      fill.style.width = Math.max(2, (r.count / max) * 100) + '%';
+      fill.style.background = dash.colors[0];
+      track.append(fill); bc.append(track);
+      const c = window.cxCell(r.count_text, 'cx-fc');
+      c.dataset.source = 'facets';
+      c.dataset.field = 'count_text';
+      c.dataset.where = 'qid=' + encodeURIComponent(r.qid) + '&facet=' + encodeURIComponent(r.facet) + '&value=' + encodeURIComponent(r.value);
+      tr.append(v, bc, c);
+      return tr;
+    }));
+  });
+  window.cxRowMsg = (msg) => { const tr = document.createElement('tr'); const td = window.cxCell(msg, 'cx-muted'); td.colSpan = 3; tr.append(td); return tr; };
+
+  dash.draw('ccount', (el) => {
+    const c = window.cxRows('cards'); const r = selRow();
+    if (!c || !r) { el.textContent = '—'; return; }
+    const n = c.filter((x) => x.qid === r.qid).length;
+    el.textContent = 'Showing ' + window.cxFmt(n) + ' of ' + window.cxFmt(r.total) + ' results for ' + r.qid;
+  });
+
+  dash.draw('crows', (tb) => {
+    const c = window.cxRows('cards');
+    if (!c) { tb.replaceChildren(); return; }
+    const rows = c.filter((x) => x.qid === window.cx.qid);
+    if (!rows.length) {
+      const tr = document.createElement('tr'); const td = window.cxCell('No result cards for this query.', 'cx-muted'); td.colSpan = 12; tr.append(td);
+      tb.replaceChildren(tr); return;
+    }
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.qid) + ',' + encodeURIComponent(String(r.pos));
+      tr.append(
+        window.cxCell(r.pos, 'cx-num'), window.cxCell(r.id, 'cx-id'), window.cxCell(r.type),
+        window.cxCell(r.as_name), window.cxCell(r.asn, 'cx-num'), window.cxCell(r.location),
+        window.cxCell(r.rep, 'cx-num'), window.cxCell(r.verdict), window.cxCell(r.threats, 'cx-wraptext'),
+        window.cxCell(r.services, 'cx-wraptext'), window.cxCell(r.title, 'cx-wraptext'), window.cxCell(r.software, 'cx-wraptext'));
+      return tr;
+    }));
+  });
+</script>
+
+<script>
+  window.cx2 = window.cx2 || { target: 'AS54600', ipf: '' };
+  const fmt2 = d3.format(',');
+  const rows2 = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  const cell2 = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : String(text); return td; };
+  const redraw2 = () => ['hostrows', 'tsel', 'tsel-name', 'quotes'].forEach((n) => dash.draw(n));
+  window.cxPickTarget = (t) => { window.cx2.target = t; redraw2(); };
+
+  dash.calc('ipsummary', {
+    title: 'Named IPs still in Censys',
+    description: 'Counts of the IP addresses named in the reports: all of them, those Censys still sees, and those that carry a threat label now.',
+    inputs: ['ip_check'],
+    fn: (ips) => [
+      { metric: 'named', value: ips.length },
+      { metric: 'seen', value: ips.filter((r) => r.in_censys === 'Yes').length },
+      { metric: 'labelled', value: ips.filter((r) => r.labels_now !== '').length },
+    ],
+  });
+
+  const pickDraw = (src, where, field) => (el) => {
+    const r = rows2(src); const [k, v] = where.split('=');
+    const row = r && r.find((x) => String(x[k]) === v);
+    el.textContent = row ? fmt2(row[field]) : '—';
+  };
+  dash.draw('tk-peg-sv', pickDraw('hosting_check', 'target=AS54600', 'censys_hosts'));
+  dash.draw('tk-peg-la', pickDraw('hosting_check', 'target=AS398823', 'censys_hosts'));
+  dash.draw('tk-ip-named', pickDraw('ipsummary', 'metric=named', 'value'));
+  dash.draw('tk-ip-seen', pickDraw('ipsummary', 'metric=seen', 'value'));
+  dash.draw('tk-ip-lab', pickDraw('ipsummary', 'metric=labelled', 'value'));
+  dash.draw('mx-cs-pa', pickDraw('overlap', 'framework=CyberStrikeAI', 'pentagi'));
+
+  const COLS = ['artex', 'cyberstrikeai', 'pentagi', 'cairn', 'hexstrike', 'scope_sentry', 'frp', 'cobalt_strike'];
+  const SELF = { ARTEX: 'artex', CyberStrikeAI: 'cyberstrikeai', PentAGI: 'pentagi', Cairn: 'cairn', 'HexStrike AI': 'hexstrike' };
+  dash.draw('matrix', (tb) => {
+    const m = rows2('overlap');
+    if (!m) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...m.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.framework);
+      tr.append(cell2(r.framework));
+      COLS.forEach((c) => {
+        const v = r[c];
+        const td = cell2(v == null ? '' : fmt2(v));
+        if (SELF[r.framework] === c) { td.classList.add('cx-diag'); td.style.background = 'color-mix(in srgb, var(--color-fg) 6%, transparent)'; }
+        else if (!v) td.classList.add('cx-zero');
+        else {
+          const share = Math.min(1, v / r.total);
+          td.style.background = 'color-mix(in srgb, ' + dash.colors[0] + ' ' + Math.round(8 + share * 60) + '%, transparent)';
+          td.title = Math.round(share * 1000) / 10 + '% of ' + r.framework + ' hosts';
+        }
+        tr.append(td);
+      });
+      return tr;
+    }));
+  });
+
+  dash.draw('hostrows', (tb) => {
+    const h = rows2('hosting_check');
+    if (!h) { tb.replaceChildren(); return; }
+    const max = d3.max(h, (r) => r.censys_hosts) || 1;
+    tb.replaceChildren(...h.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.target);
+      tr.tabIndex = 0;
+      if (r.target === window.cx2.target) tr.classList.add('is-sel');
+      tr.onclick = () => window.cxPickTarget(r.target);
+      tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.cxPickTarget(r.target); } };
+      const t = document.createElement('td');
+      const tt = document.createElement('div'); tt.className = 'cx-id'; tt.textContent = r.target;
+      const tk = document.createElement('div'); tk.className = 'cx-muted'; tk.textContent = r.kind;
+      t.append(tt, tk);
+      tr.append(t, cell2(r.network, 'cx-wraptext'), cell2(r.reports, 'cx-num'), cell2(r.frameworks_in_reports, 'cx-wraptext'));
+      const c = document.createElement('td');
+      const box = document.createElement('div'); box.className = 'cx-total';
+      const b = document.createElement('b'); b.textContent = fmt2(r.censys_hosts);
+      const track = document.createElement('div'); track.className = 'cx-track';
+      const fill = document.createElement('div'); fill.className = 'cx-fill';
+      fill.style.width = (r.censys_hosts ? Math.max(2, (r.censys_hosts / max) * 100) : 0) + '%';
+      fill.style.background = dash.colors[0];
+      track.append(fill); box.append(b, track); c.append(box);
+      tr.append(c, cell2(r.labels_now || 'None', 'cx-wraptext'), cell2(r.location_now, 'cx-wraptext'));
+      return tr;
+    }));
+  });
+
+  dash.draw('tsel', (sel) => {
+    const h = rows2('hosting_check') || [];
+    sel.replaceChildren(new Option('All networks', ''), ...h.map((r) => new Option(r.target + ' · ' + r.network, r.target)));
+    sel.value = window.cx2.target;
+    sel.onchange = () => window.cxPickTarget(sel.value);
+  });
+  dash.draw('tsel-name', (el) => {
+    const h = rows2('hosting_check'); const t = window.cx2.target;
+    const r = h && h.find((x) => x.target === t);
+    el.textContent = !t ? 'all networks' : r ? r.target + ' (' + r.network + ')' : t;
+  });
+
+  dash.draw('quotes', (box) => {
+    const c = rows2('corpus_hosting');
+    if (!c) { box.replaceChildren(); return; }
+    const t = window.cx2.target;
+    const rows = c.filter((r) => !t || r.targets.split(', ').includes(t));
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'cx-muted'; p.textContent = 'No quote names this network directly.'; box.replaceChildren(p); return; }
+    box.replaceChildren(...rows.map((r) => {
+      const card = document.createElement('div'); card.className = 'cx-quote';
+      const q = document.createElement('blockquote'); q.textContent = r.quote.replace(/\\([\[\]._*-])/g, '$1');
+      q.dataset.source = 'corpus_hosting'; q.dataset.field = 'quote'; q.dataset.where = 'cid=' + encodeURIComponent(r.cid);
+      const src = document.createElement('div'); src.className = 'cx-src';
+      const who = document.createElement('span');
+      who.textContent = r.publisher + (r.published ? ', ' + d3.utcFormat('%-d %b %Y')(new Date(r.published)) : '') + ' · ' + r.citekey + ', ' + r.loc;
+      src.append(who);
+      [r.framework, r.role].forEach((x) => { if (x) { const s = document.createElement('span'); s.className = 'cx-chip'; s.textContent = x; src.append(s); } });
+      if (/^https:\/\//.test(r.url)) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source'; src.append(a); }
+      card.append(q, src);
+      const named = [r.asns, r.providers, r.ips, r.countries].filter(Boolean).join(' · ');
+      if (named) { const n = document.createElement('div'); n.className = 'cx-muted'; n.textContent = 'Names: ' + named; card.append(n); }
+      if (r.note) { const n = document.createElement('div'); n.className = 'cx-muted'; n.textContent = r.note; card.append(n); }
+      return card;
+    }));
+  });
+
+  document.querySelectorAll('#ip-filter').forEach((sel) => { sel.value = window.cx2.ipf; sel.onchange = () => { window.cx2.ipf = sel.value; dash.draw('iprows'); }; });
+  dash.draw('iprows', (tb) => {
+    const ips = rows2('ip_check');
+    if (!ips) { tb.replaceChildren(); return; }
+    const f = window.cx2.ipf;
+    const rows = ips.filter((r) => !f || (f === 'seen' && r.in_censys === 'Yes') || (f === 'gone' && r.in_censys === 'No') || (f === 'labelled' && r.labels_now));
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.ip);
+      tr.append(cell2(r.ip, 'cx-id'), cell2(r.reports, 'cx-num'), cell2(r.cited_by, 'cx-wraptext'), cell2(r.roles), cell2(r.frameworks),
+        cell2(r.in_censys, r.in_censys === 'Yes' ? 'cx-yes' : 'cx-no'), cell2(r.network, 'cx-wraptext'), cell2(r.asn), cell2(r.location),
+        cell2(r.labels_now, 'cx-wraptext'), cell2(r.services, 'cx-wraptext'), cell2(r.verdict));
+      return tr;
+    }));
+  });
+</script>

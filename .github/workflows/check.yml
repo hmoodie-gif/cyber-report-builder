@@ -1,0 +1,81 @@
+# Builds every pack in this repo and runs all the tests (check_all.py), on Windows, for each pull request and push to main (#79).
+# Three jobs run side by side, one for each part of check_all.py (#193): packs (the engine unit tests and the example pack),
+# base (the base template) and apps (the MCP App tests, the plugin and the ChatGPT plugin). All three must pass.
+# It does not start for a change that touches only the files under paths-ignore: plans and notes that no build or test reads.
+# Add a file there only after checking that nothing in check_all.py reads it. Nightly (nightly.yml) runs the whole check in one job.
+# No secrets: it reads nothing outside this repo. Actions are pinned to full commit SHAs (the tag is in the comment).
+# The desktop app's self-test (desktop/, Electron, paused) is not run here: it opens the workspaces of a Research folder, which this repo does not hold.
+name: Check
+
+on:
+  pull_request:
+    paths-ignore: &notes
+      - 'PLAN*.md'
+      - 'BACKLOG.md'
+      - 'CHANGELOG.md'
+      - 'CERTIFY*.md'
+      - 'CLAUDE.md'
+      - 'CONTRIBUTING.md'
+      - 'GLOSSARY.md'
+      - 'SECURITY.md'
+      - 'SETUP-WINDOWS-*.md'
+      - 'docs/**'
+      - 'mockups/**'
+      - '.claude/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
+  push:
+    branches: [main]
+    paths-ignore: *notes
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [packs, base, apps]
+    name: check (${{ matrix.part }})
+    runs-on: windows-latest   # Windows only: no Linux release for now (Heath, 2026-12-08)
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'   # the Windows console is cp1252 otherwise
+    steps:
+      - name: Keep line endings as committed (so the plugin's bundled page compares byte for byte)
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+
+      - name: Test dependencies and Chromium
+        shell: bash
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install chromium
+      - name: The MCP App's packages
+        if: matrix.part == 'apps'
+        working-directory: mcp
+        run: npm ci
+
+      - name: Build and test this part
+        run: python -I check_all.py --part=${{ matrix.part }}
+      - name: The plugins' bundled pages and generated files are committed as built (plugin/ and openai-plugin/)
+        if: matrix.part == 'apps'
+        shell: bash
+        run: |
+          changed="$(git status --porcelain -- plugin/ openai-plugin/)"
+          [ -z "$changed" ] || { echo "$changed"; echo "plugin/ or openai-plugin/ is not what the build writes: run python -I check_all.py and commit both folders"; exit 1; }

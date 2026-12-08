@@ -1,0 +1,22 @@
+{
+ "columns": [
+  {
+   "label": "Date"
+  },
+  {
+   "label": "What"
+  }
+ ],
+ "rows": [
+  {
+   "cells": [
+    "2026-01-02",
+    {
+     "t": "Thing",
+     "link": "https://example.test/b"
+    }
+   ],
+   "open": "INC-1"
+  }
+ ]
+}

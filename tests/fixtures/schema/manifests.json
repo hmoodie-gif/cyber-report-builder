@@ -1,0 +1,1392 @@
+{
+ "$comment": "Parity fixtures (#51): each case's doc and the reason codes (code:field) the page and validate_pack.py must both give. No codes: the doc is good, and the JSON Schema (schema/) must accept it; any code: the schema must reject it, unless schemaBlind says why JSON Schema can't. Macros, expanded by the tests: {\"$repeat\": [s, n]} is s repeated n times, {\"$list\": [x, n]} a list of n copies of x, {\"$keys\": [x, n]} an object of n keys k0... with the value x.",
+ "cases": [
+  {
+   "name": "empty",
+   "doc": {},
+   "codes": []
+  },
+  {
+   "name": "every key",
+   "doc": {
+    "formatVersion": 1,
+    "title": "Water sector",
+    "pageTitle": "Water sector report",
+    "subtitle": "Evidence",
+    "unknownRefHint": "Not a card",
+    "citedByTitle": "Cited by",
+    "built": "2026-12-08",
+    "exportSlug": "water-2026",
+    "quoteCite": "card",
+    "idPattern": "\\b[A-Z]-\\d{2}\\b",
+    "frameworkExpand": "^report shape",
+    "jira": {
+     "key": "RES-9",
+     "url": "https://tickets.example.org/browse/RES-9"
+    },
+    "types": [
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C",
+      "role": "finding",
+      "glyph": "disc",
+      "tint": true
+     },
+     {
+      "k": "incident",
+      "label": "Incident",
+      "colour": "#F86F84"
+     }
+    ],
+    "filters": [
+     {
+      "id": "theme",
+      "field": "theme",
+      "label": "Theme",
+      "aria": "Filter by theme",
+      "options": [
+       {
+        "k": "edge",
+        "label": "Edge"
+       }
+      ]
+     },
+     {
+      "id": "mods",
+      "field": "mods"
+     }
+    ],
+    "tabs": [
+     {
+      "id": "inc",
+      "label": "Incidents",
+      "tables": [
+       "incidents",
+       "refs"
+      ]
+     }
+    ],
+    "storage": "ignored",
+    "id": "ignored",
+    "style": {
+     "author": "TIA",
+     "voice": "name",
+     "language": "en-AU",
+     "dateFormat": "en-AU",
+     "uncertaintyScale": "first-cti-sig",
+     "reliabilityScale": "admiralty",
+     "mark": "TIA"
+    }
+   },
+   "codes": []
+  },
+  {
+   "name": "jira left empty",
+   "doc": {
+    "jira": null
+   },
+   "codes": []
+  },
+  {
+   "name": "at every limit",
+   "doc": {
+    "title": {
+     "$repeat": [
+      "t",
+      200
+     ]
+    },
+    "exportSlug": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "idPattern": {
+     "$repeat": [
+      "a",
+      300
+     ]
+    },
+    "types": [
+     {
+      "k": "t0",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t1",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t2",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t3",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t4",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t5",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t6",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t7",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t8",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t9",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t10",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t11",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t12",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t13",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t14",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t15",
+      "label": {
+       "$repeat": [
+        "l",
+        60
+       ]
+      },
+      "colour": "#FB923C"
+     }
+    ],
+    "filters": [
+     {
+      "id": "f0",
+      "field": "x0",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     },
+     {
+      "id": "f1",
+      "field": "x1",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     },
+     {
+      "id": "f2",
+      "field": "x2",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     },
+     {
+      "id": "f3",
+      "field": "x3",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     },
+     {
+      "id": "f4",
+      "field": "x4",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     },
+     {
+      "id": "f5",
+      "field": "x5",
+      "label": {
+       "$repeat": [
+        "l",
+        80
+       ]
+      },
+      "aria": {
+       "$repeat": [
+        "a",
+        120
+       ]
+      },
+      "options": {
+       "$list": [
+        {
+         "k": {
+          "$repeat": [
+           "k",
+           200
+          ]
+         },
+         "label": {
+          "$repeat": [
+           "l",
+           200
+          ]
+         }
+        },
+        200
+       ]
+      }
+     }
+    ],
+    "tabs": [
+     {
+      "id": "t0",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t1",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t2",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t3",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t4",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t5",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t6",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     },
+     {
+      "id": "t7",
+      "label": {
+       "$repeat": [
+        "l",
+        40
+       ]
+      },
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7"
+      ]
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "not an object",
+   "doc": "x",
+   "codes": [
+    "wrong-shape:manifest"
+   ]
+  },
+  {
+   "name": "title too long",
+   "doc": {
+    "title": {
+     "$repeat": [
+      "t",
+      201
+     ]
+    }
+   },
+   "codes": [
+    "too-long:title"
+   ]
+  },
+  {
+   "name": "subtitle a number",
+   "doc": {
+    "subtitle": 5
+   },
+   "codes": [
+    "not-text:subtitle"
+   ]
+  },
+  {
+   "name": "export slug with spaces",
+   "doc": {
+    "exportSlug": "Bad Slug"
+   },
+   "codes": [
+    "manifest-slug:exportSlug"
+   ]
+  },
+  {
+   "name": "quoteCite unknown",
+   "doc": {
+    "quoteCite": "always"
+   },
+   "codes": [
+    "manifest-quote-cite:quoteCite"
+   ]
+  },
+  {
+   "name": "idPattern not a regex",
+   "doc": {
+    "idPattern": "("
+   },
+   "codes": [
+    "manifest-pattern:idPattern"
+   ]
+  },
+  {
+   "name": "frameworkExpand too long",
+   "doc": {
+    "frameworkExpand": {
+     "$repeat": [
+      "a",
+      301
+     ]
+    }
+   },
+   "codes": [
+    "manifest-pattern:frameworkExpand"
+   ]
+  },
+  {
+   "name": "jira key lower case",
+   "doc": {
+    "jira": {
+     "key": "abc-1",
+     "url": "https://t.example/abc-1"
+    }
+   },
+   "codes": [
+    "manifest-jira:jira"
+   ]
+  },
+  {
+   "name": "jira over http",
+   "doc": {
+    "jira": {
+     "key": "RES-9",
+     "url": "http://t.example/RES-9"
+    }
+   },
+   "codes": [
+    "manifest-jira:jira"
+   ]
+  },
+  {
+   "name": "jira link to another key",
+   "doc": {
+    "jira": {
+     "key": "RES-9",
+     "url": "https://t.example/RES-10"
+    }
+   },
+   "codes": [
+    "manifest-jira:jira"
+   ],
+   "schemaBlind": "JSON Schema can't check that the link ends in the key"
+  },
+  {
+   "name": "jira as text",
+   "doc": {
+    "jira": "RES-9"
+   },
+   "codes": [
+    "manifest-jira:jira"
+   ]
+  },
+  {
+   "name": "from a newer builder",
+   "doc": {
+    "formatVersion": 2
+   },
+   "codes": [
+    "manifest-newer:formatVersion"
+   ]
+  },
+  {
+   "name": "formatVersion as text",
+   "doc": {
+    "formatVersion": "1"
+   },
+   "codes": [
+    "bad-version:formatVersion"
+   ]
+  },
+  {
+   "name": "types not a list",
+   "doc": {
+    "types": {
+     "k": "finding"
+    }
+   },
+   "codes": [
+    "wrong-shape:types"
+   ]
+  },
+  {
+   "name": "a type as text",
+   "doc": {
+    "types": [
+     "finding"
+    ]
+   },
+   "codes": [
+    "bad-entry:types"
+   ]
+  },
+  {
+   "name": "type key note",
+   "doc": {
+    "types": [
+     {
+      "k": "note",
+      "label": "Note",
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "type-key:types"
+   ]
+  },
+  {
+   "name": "type key that breaks CSS",
+   "doc": {
+    "types": [
+     {
+      "k": "x}body{display:none",
+      "label": "X}Body{Display:None",
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "type-key:types"
+   ]
+  },
+  {
+   "name": "type key a list",
+   "doc": {
+    "types": [
+     {
+      "k": [
+       "abc"
+      ],
+      "label": "A",
+      "colour": "#000000"
+     }
+    ]
+   },
+   "codes": [
+    "type-key:types"
+   ]
+  },
+  {
+   "name": "type key used twice",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "dup-key:types"
+   ],
+   "schemaBlind": "JSON Schema can't say each type key is used once"
+  },
+  {
+   "name": "type colour by name",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "red"
+     }
+    ]
+   },
+   "codes": [
+    "type-colour:types"
+   ]
+  },
+  {
+   "name": "type without a label",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": "  ",
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "type-label:types"
+   ]
+  },
+  {
+   "name": "type label too long",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": {
+       "$repeat": [
+        "l",
+        61
+       ]
+      },
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "too-long:types"
+   ]
+  },
+  {
+   "name": "type role unknown",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C",
+      "role": "nope"
+     }
+    ]
+   },
+   "codes": [
+    "type-role:types"
+   ]
+  },
+  {
+   "name": "type glyph unknown",
+   "doc": {
+    "types": [
+     {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C",
+      "glyph": "star"
+     }
+    ]
+   },
+   "codes": [
+    "type-glyph:types"
+   ]
+  },
+  {
+   "name": "17 types",
+   "doc": {
+    "types": [
+     {
+      "k": "t0",
+      "label": "T0",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t1",
+      "label": "T1",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t2",
+      "label": "T2",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t3",
+      "label": "T3",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t4",
+      "label": "T4",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t5",
+      "label": "T5",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t6",
+      "label": "T6",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t7",
+      "label": "T7",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t8",
+      "label": "T8",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t9",
+      "label": "T9",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t10",
+      "label": "T10",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t11",
+      "label": "T11",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t12",
+      "label": "T12",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t13",
+      "label": "T13",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t14",
+      "label": "T14",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t15",
+      "label": "T15",
+      "colour": "#FB923C"
+     },
+     {
+      "k": "t16",
+      "label": "T16",
+      "colour": "#FB923C"
+     }
+    ]
+   },
+   "codes": [
+    "too-many:types"
+   ]
+  },
+  {
+   "name": "filter on a card field",
+   "doc": {
+    "filters": [
+     {
+      "id": "src",
+      "field": "source"
+     }
+    ]
+   },
+   "codes": [
+    "manifest-filter:filters"
+   ]
+  },
+  {
+   "name": "filter without a field",
+   "doc": {
+    "filters": [
+     {
+      "id": "theme"
+     }
+    ]
+   },
+   "codes": [
+    "manifest-filter:filters"
+   ]
+  },
+  {
+   "name": "filter id used twice",
+   "doc": {
+    "filters": [
+     {
+      "id": "f",
+      "field": "a"
+     },
+     {
+      "id": "f",
+      "field": "b"
+     }
+    ]
+   },
+   "codes": [
+    "dup-key:filters"
+   ],
+   "schemaBlind": "JSON Schema can't say each filter id is used once"
+  },
+  {
+   "name": "7 filters",
+   "doc": {
+    "filters": [
+     {
+      "id": "f0",
+      "field": "x0"
+     },
+     {
+      "id": "f1",
+      "field": "x1"
+     },
+     {
+      "id": "f2",
+      "field": "x2"
+     },
+     {
+      "id": "f3",
+      "field": "x3"
+     },
+     {
+      "id": "f4",
+      "field": "x4"
+     },
+     {
+      "id": "f5",
+      "field": "x5"
+     },
+     {
+      "id": "f6",
+      "field": "x6"
+     }
+    ]
+   },
+   "codes": [
+    "too-many:filters"
+   ]
+  },
+  {
+   "name": "201 filter options",
+   "doc": {
+    "filters": [
+     {
+      "id": "f",
+      "field": "x",
+      "options": {
+       "$list": [
+        {
+         "k": "a"
+        },
+        201
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-many:filters"
+   ]
+  },
+  {
+   "name": "filter options not a list",
+   "doc": {
+    "filters": [
+     {
+      "id": "f",
+      "field": "x",
+      "options": "a"
+     }
+    ]
+   },
+   "codes": [
+    "wrong-shape:filters"
+   ]
+  },
+  {
+   "name": "tab named build",
+   "doc": {
+    "tabs": [
+     {
+      "id": "build",
+      "tables": []
+     }
+    ]
+   },
+   "codes": [
+    "manifest-tab:tabs"
+   ]
+  },
+  {
+   "name": "tab id used twice",
+   "doc": {
+    "tabs": [
+     {
+      "id": "a"
+     },
+     {
+      "id": "a"
+     }
+    ]
+   },
+   "codes": [
+    "dup-key:tabs"
+   ],
+   "schemaBlind": "JSON Schema can't say each tab id is used once"
+  },
+  {
+   "name": "9 tabs",
+   "doc": {
+    "tabs": [
+     {
+      "id": "t0"
+     },
+     {
+      "id": "t1"
+     },
+     {
+      "id": "t2"
+     },
+     {
+      "id": "t3"
+     },
+     {
+      "id": "t4"
+     },
+     {
+      "id": "t5"
+     },
+     {
+      "id": "t6"
+     },
+     {
+      "id": "t7"
+     },
+     {
+      "id": "t8"
+     }
+    ]
+   },
+   "codes": [
+    "too-many:tabs"
+   ]
+  },
+  {
+   "name": "tab label too long",
+   "doc": {
+    "tabs": [
+     {
+      "id": "t",
+      "label": {
+       "$repeat": [
+        "l",
+        41
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-long:tabs"
+   ]
+  },
+  {
+   "name": "tab with 9 tables",
+   "doc": {
+    "tabs": [
+     {
+      "id": "t",
+      "tables": [
+       "n0",
+       "n1",
+       "n2",
+       "n3",
+       "n4",
+       "n5",
+       "n6",
+       "n7",
+       "n8"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-many:tabs"
+   ]
+  },
+  {
+   "name": "tab table name unsafe",
+   "doc": {
+    "tabs": [
+     {
+      "id": "t",
+      "tables": [
+       "a b"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:tabs"
+   ]
+  },
+  {
+   "name": "style empty",
+   "doc": {
+    "style": {}
+   },
+   "codes": []
+  },
+  {
+   "name": "style not an object",
+   "doc": {
+    "style": "we"
+   },
+   "codes": [
+    "wrong-shape:style"
+   ]
+  },
+  {
+   "name": "style voice unknown",
+   "doc": {
+    "style": {
+     "voice": "I"
+    }
+   },
+   "codes": [
+    "style-value:style"
+   ]
+  },
+  {
+   "name": "style author not text",
+   "doc": {
+    "style": {
+     "author": 5
+    }
+   },
+   "codes": [
+    "style-value:style"
+   ]
+  },
+  {
+   "name": "style date format not a locale",
+   "doc": {
+    "style": {
+     "dateFormat": "Australian"
+    }
+   },
+   "codes": [
+    "style-value:style"
+   ]
+  },
+  {
+   "name": "style field unknown",
+   "doc": {
+    "style": {
+     "colour": "red"
+    }
+   },
+   "codes": [
+    "style-field:style"
+   ]
+  },
+  {
+   "name": "style mark too long",
+   "doc": {
+    "style": {
+     "mark": {
+      "$repeat": [
+       "M",
+       25
+      ]
+     }
+    }
+   },
+   "codes": [
+    "too-long:style"
+   ]
+  },
+  {
+   "name": "tab named howto",
+   "doc": {
+    "tabs": [
+     {
+      "id": "howto"
+     }
+    ]
+   },
+   "codes": [
+    "manifest-tab:tabs"
+   ]
+  },
+  {
+   "name": "filter on the cites field",
+   "doc": {
+    "filters": [
+     {
+      "id": "f",
+      "field": "cites"
+     }
+    ]
+   },
+   "codes": [
+    "manifest-filter:filters"
+   ]
+  }
+ ]
+}

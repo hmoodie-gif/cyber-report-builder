@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tia-report-builder",
+  "version": "1.0.0",
+  "description": "An evidence-first report builder for CTI analysts: open a report's builder in the ChatGPT desktop app, with drafts, evidence cards and framework saved in the report's own folder.",
+  "author": {
+    "name": "Report Builder contributors",
+    "url": "https://github.com/hmoodie-gif/report-builder"
+  },
+  "homepage": "https://github.com/hmoodie-gif/report-builder",
+  "repository": "https://github.com/hmoodie-gif/report-builder",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cti",
+    "threat-intelligence",
+    "report",
+    "writing",
+    "evidence",
+    "mcp-app"
+  ],
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "Report Builder",
+        "shortDescription": "Build evidence-first CTI reports from your own folder.",
+        "longDescription": "Open your reports from the Report Builder icon in the sidebar, full screen: Build, Framework, Canvas and Output, saved in each report's folder on your PC. ChatGPT can list and read drafts, load sources as evidence cards with every quote checked word for word, sharpen the plan, coach a section, and suggest edits you accept or dismiss in the builder (or make them directly, with a Snapshot first, once you switch a report to Edit directly on this settings page). Includes a worked example, the AI Attack Framework report. Desktop only: the server runs on your Windows PC with Node.js 20 or later.",
+        "developerName": "Report Builder contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/hmoodie-gif/report-builder",
+        "privacyPolicyURL": "https://github.com/hmoodie-gif/report-builder/blob/main/PRIVACY.md",
+        "defaultPrompt": "Open my reports in the report builder",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

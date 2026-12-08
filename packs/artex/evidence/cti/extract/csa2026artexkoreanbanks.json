@@ -1,0 +1,218 @@
+{
+  "file_md": "csa2026artexkoreanbanks.md",
+  "file_pdf": "",
+  "citekey": "csa2026artexkoreanbanks",
+  "short_name": "CSA research note: ARTEX and Korean banks (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-agentic-pentest-tool-korean-banks-20/",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-10",
+  "title": "ARTEX: Open-Source Agentic Pentest Tool Turned on Korean Banks",
+  "publisher": "Cloud Security Alliance (CSA Labs)",
+  "authors": ["Cloud Security Alliance AI Safety Initiative"],
+  "published": "2026-10-10",
+  "published_page": "0",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "CSA's secondary analysis of CrowdStrike and press reporting says an unattributed, likely Chinese-speaking, financially motivated operator used the open-source agentic pentest tool ARTEX with several LLMs against South Korean financial firms, but intrusion method, degree of autonomy and victim counts remain unverified.",
+  "summary": "Bottom line: a publicly available, LLM-driven pentest framework (ARTEX) was reportedly used by a single operator or small team against South Korean financial organisations from late September to early October 2026, with data exfiltration, which shows how far the cost of entry for AI-assisted intrusion has fallen. CSA builds its note on CrowdStrike's 7 October 2026 report and press coverage; it does not present its own telemetry. The infrastructure picture is the firmest part: open directories on a Hong Kong IP exposed Claude Code session histories, Claude memory files and ARTEX configuration; a second server hosted ARTEX; DeepSeek, GLM and Grok models were reached through a likely LLM API reseller. CrowdStrike assesses with moderate confidence that the operator is Chinese-speaking. CSA stresses that initial access, the share of work ARTEX did autonomously, and victim numbers come mostly from press reporting and are not verified, and that South Korean officials treat AI involvement as a possibility under investigation. It recommends inventorying exposed partner and employee apps, monitoring egress to LLM API endpoints and resellers, testing perimeters with agentic tools under written scope, and expecting less from source-code withdrawal.",
+  "period_covered": "late September to early October 2026 campaign; note dated 10 October 2026",
+  "sectors": ["financial services", "banking", "secondary financial sector (savings banks)"],
+  "regions": ["South Korea", "China (tool origin and suspected operator language)", "Hong Kong (infrastructure)"],
+  "threat_actors": [
+    {"name": "Unknown/unattributed operator (suspected Chinese-speaking)", "aliases_in_report": ["the ARTEX operator", "the operator"], "sections": ["2", "3.2", "5", "9"]},
+    {"name": "GTG-1002", "aliases_in_report": [], "sections": ["5", "14"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3.1", "5", "8"]},
+    {"name": "Claude Code", "sections": ["3.1", "5"]},
+    {"name": "DeepSeek v4.1-flash", "sections": ["3.1"]},
+    {"name": "Z.ai GLM-5.3", "sections": ["3.1"]},
+    {"name": "Grok 4.6", "sections": ["3.1"]},
+    {"name": "xcai[.]pro (likely LLM API proxy or reseller)", "sections": ["3.1"]}
+  ],
+  "vulnerabilities": [
+    {"id": "not stated (exposed loan progress inquiry service and employee mobile work-support system; no specific weakness identified)", "sections": ["6"]}
+  ],
+  "protocols_technologies": ["LLM APIs", "LLM API resellers/proxies", "multi-agent planner/worker framework", "shell commands", "HTTP requests", "port scans", "Claude Code", "Telegram", "AGPL-3.0 fork on GitHub"],
+  "attack_techniques": [
+    {"id": "T1583.003", "name": "acquire VPS infrastructure", "sections": ["3.1"]},
+    {"id": "T1588.007", "name": "obtain AI tooling", "sections": ["3.1"]},
+    {"id": "T1090", "name": "proxy", "sections": ["3.1"]}
+  ],
+  "section_map": [
+    {"pages": "0", "section": "Lead"},
+    {"pages": "1", "section": "ARTEX: Open-Source Agentic Pentest Tool Turned on Korean Banks"},
+    {"pages": "2", "section": "Key Takeaways"},
+    {"pages": "3.1", "section": "Background"},
+    {"pages": "3.2", "section": "Background (part 2)"},
+    {"pages": "4", "section": "Security Analysis"},
+    {"pages": "5", "section": "What the campaign does and does not show"},
+    {"pages": "6", "section": "Exposed internal tools"},
+    {"pages": "7", "section": "Infrastructure patterns that defenders can use"},
+    {"pages": "8", "section": "Dual-use tooling and the limits of closing the source"},
+    {"pages": "9", "section": "Open questions"},
+    {"pages": "10", "section": "Recommendations"},
+    {"pages": "11", "section": "Immediate Actions"},
+    {"pages": "12", "section": "Short-Term Mitigations"},
+    {"pages": "13", "section": "Strategic Considerations"},
+    {"pages": "14", "section": "CSA Resource Alignment"},
+    {"pages": "15", "section": "References"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Citing CrowdStrike, CSA reports that a late September to early October 2026 campaign against South Korean financial organisations combined the open-source, China-developed agentic pentest tool ARTEX with several large language models and resulted in data exfiltration.",
+      "detail": "CrowdStrike found the campaign through open directories on a Hong Kong-based IP address that exposed Claude Code session histories, Claude memory files and ARTEX configuration files. CSA relays this; it does not present its own primary evidence.",
+      "section": "Key Takeaways; Background",
+      "sections": ["2", "3.1"],
+      "report_confidence": "not stated (CSA relays CrowdStrike's reporting; 'apparently gave an individual operator machine-speed reconnaissance')",
+      "supporting": [
+        {"quote": "CrowdStrike Intelligence reported on October 7, 2026 that a campaign against South Korean financial organizations, active from late September to early October 2026, combined ARTEX, a recently released open-source agentic penetration testing tool developed in China, with several large language models...", "section": "2", "why": "Core campaign claim, sourced to CrowdStrike, with dates and tool"},
+        {"quote": "CrowdStrike identified the campaign through open directories on a Hong Kong-based IP address. The directories exposed Claude Code session histories, Claude memory files, and ARTEX configuration files", "section": "3.1", "why": "How the campaign was discovered and what evidence was exposed"}
+      ],
+      "contradicting": [
+        {"quote": "CrowdStrike’s infrastructure findings are specific and largely corroborated, while the accounts of intrusion method, autonomy, and victim impact are thinner and come mostly from press reporting.", "section": "4", "why": "CSA says only infrastructure is firm; method and impact rest on press"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "agentic-ai", "financial-sector", "south-korea", "exfiltration", "secondary-source"]
+    },
+    {
+      "id": "F2",
+      "finding": "The operator is unattributed; CrowdStrike assesses with moderate confidence that the operator is Chinese-speaking, and the evidence points to a single actor or small team motivated by financial gain rather than a state-directed program.",
+      "detail": "The language judgement rests on the Chinese-developed tool and Chinese-language prompts; the financial motive rests on session logs where the operator asked an AI assistant where Korean breach data is sold. A Telegram persona could not be tied to the operator and its owner reportedly denied involvement.",
+      "section": "Key Takeaways; Background (part 2)",
+      "sections": ["2", "3.2", "9"],
+      "report_confidence": "CrowdStrike 'assesses with moderate confidence that the operator is Chinese-speaking'; CSA: 'The attribution picture is deliberately cautious'",
+      "supporting": [
+        {"quote": "The operator is unattributed. CrowdStrike assesses with moderate confidence that the operator is Chinese-speaking, and the evidence points to a single actor or small team motivated by financial gain rather than a state-directed program", "section": "2", "why": "States attribution judgement and confidence level"},
+        {"quote": "The attribution picture is deliberately cautious. CrowdStrike links the activity to a suspected Chinese-speaking operator on the strength of the Chinese-developed tool and Chinese-language prompts", "section": "3.2", "why": "Gives the basis for the Chinese-speaking assessment"},
+        {"quote": "The same sessions show the operator asking an AI assistant where threat actors typically sell Korean breach data, which supports a financial motive and may indicate an operator unfamiliar with that market", "section": "3.2", "why": "Session evidence behind the financial-motive judgement"}
+      ],
+      "contradicting": [
+        {"quote": "...notes that persona details found in the sessions, including a Telegram handle, cannot be definitively tied to the operator. The person using that handle has reportedly denied involvement", "section": "3.2", "why": "Persona evidence is weak and contested"},
+        {"quote": "The affected-customer counts have not been reconciled. The operator’s identity is unknown, and the persona evidence is thin.", "section": "9", "why": "CSA confirms identity is unknown and persona evidence thin"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "financial-motive", "confidence-language", "chinese-speaking"]
+    },
+    {
+      "id": "F3",
+      "finding": "The operator's infrastructure, which is the best-corroborated part of the record, hosted ARTEX on a separate server and used DeepSeek v4.1-flash as the primary model backend, supplemented by GLM-5.3 and Grok 4.6, with traffic routed through a likely LLM API proxy or reseller (xcai[.]pro).",
+      "detail": "A second server at 38.244.50[.]120 hosted ARTEX on port 18899. CrowdStrike published indicators for proxy IPs and the attack server and mapped the activity to T1583.003, T1588.007 and T1090, all infrastructure and tooling techniques; no execution or impact techniques are listed.",
+      "section": "Background; Infrastructure patterns that defenders can use",
+      "sections": ["3.1", "2", "7"],
+      "report_confidence": "'likely LLM API proxy or reseller' (CrowdStrike, as relayed); CSA: infrastructure findings 'specific and largely corroborated'",
+      "supporting": [
+        {"quote": "The configuration used DeepSeek v4.1-flash as its primary model backend and supplemented it with Z.ai’s GLM-5.3 and a Grok 4.6 model, with traffic routed through a domain, xcai[.]pro, that CrowdStrike identifies as a likely LLM API proxy or reseller", "section": "3.1", "why": "Names model backends and reseller domain"},
+        {"quote": "CrowdStrike published indicators covering proxy IP addresses and the attack server, and mapped the activity to three ATT&CK techniques, all relating to infrastructure and tooling", "section": "3.1", "why": "Indicators published; ATT&CK mapping limited to infrastructure"},
+        {"quote": "The campaign used multiple model providers through an API reseller, and the attack server was hosting a framework that continuously calls out to external LLM endpoints", "section": "7", "why": "Describes the attack server's continuous LLM call-outs"}
+      ],
+      "contradicting": [
+        {"quote": "...recognizing that the indicators are infrastructure addresses that the operator can replace easily", "section": "11", "why": "Indicators have short shelf life"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["infrastructure", "llm-api-reseller", "iocs", "attack-mapping", "deepseek"]
+    },
+    {
+      "id": "F4",
+      "finding": "Public evidence does not establish how access was obtained or what share of the operation ARTEX performed autonomously; claims that AI 'planned and carried out' the attacks remain expert opinion, not forensic findings.",
+      "detail": "CrowdStrike names a loan progress inquiry service at one bank and an employee mobile work-support system at another as compromised, but neither it nor trade press explains the access method. CSA contrasts ARTEX with GTG-1002 (state-sponsored, frontier-model orchestration) and notes the operator's own Claude Code sessions appear to have supplemented manual work.",
+      "section": "What the campaign does and does not show; Exposed internal tools",
+      "sections": ["5", "6", "2", "9"],
+      "report_confidence": "'plausible but remain expert opinion, not forensic findings'; 'appear to have supplemented manual work'",
+      "supporting": [
+        {"quote": "The evidence in public reporting does not establish what share of the operation ARTEX performed autonomously, and CrowdStrike’s published analysis gives no step-by-step account of how access was obtained", "section": "5", "why": "States the autonomy and access gaps directly"},
+        {"quote": "Claims that AI “planned and carried out” the attacks, including one academic comment that humans would need weeks or months for comparable work, are plausible but remain expert opinion, not forensic findings", "section": "5", "why": "Classes AI-autonomy claims as opinion"},
+        {"quote": "The ARTEX operator used a packaged, purpose-built offensive framework with commodity and low-cost model backends, and the operator’s own Claude Code sessions appear to have supplemented manual work", "section": "5", "why": "Shows mixed human and tool-driven operation"},
+        {"quote": "Neither source establishes how access was obtained, and this note does not assume a particular authentication weakness.", "section": "6", "why": "No access vector established for named systems"}
+      ],
+      "contradicting": [
+        {"quote": "In this case, a publicly available pentest framework apparently gave an individual operator machine-speed reconnaissance and attack-path planning against internet-facing financial applications", "section": "2", "why": "CSA's own summary leans toward a tool-driven account"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["autonomy", "initial-access", "evidence-gaps", "gtg-1002", "hype-check"]
+    },
+    {
+      "id": "F5",
+      "finding": "Victim names and counts are press-reported, drawn from different counting bases and unreconciled; CrowdStrike itself states the number of affected organisations is unconfirmed and gives no exfiltration volumes.",
+      "detail": "Press names Shinhan, KB Kookmin, Hana, BNK Busan and Yegaram Savings Bank as affected, with Woori and NH NongHyup detecting attempts. Shinhan reported about 25,000 affected customers; other reporting cites seven firms and 40,000 individuals in the secondary financial sector, and a government probe ordered on 6 October 2026.",
+      "section": "Background",
+      "sections": ["3.1", "9"],
+      "report_confidence": "'should be read as press-reported, not verified totals'",
+      "supporting": [
+        {"quote": "Shinhan reported roughly 25,000 affected customers, with exposed fields including names, phone numbers, annual income, and loan limits, while KB Kookmin and Hana reported 119 and 89 customers respectively", "section": "3.1", "why": "Per-bank customer counts and exposed data fields"},
+        {"quote": "CrowdStrike itself states that the number of affected organizations is unconfirmed and gives no exfiltration volumes", "section": "3.1", "why": "Primary vendor does not confirm victim scope"}
+      ],
+      "contradicting": [
+        {"quote": "These figures come from different counting bases and should be read as press-reported, not verified totals.", "section": "3.1", "why": "Figures are not verified or comparable"},
+        {"quote": "...whether all seven firms were compromised by the same actor, since press reports suggest that more than one cause may be at play and officials have said that AI involvement is only suspected in some cases", "section": "9", "why": "Not all incidents may belong to this campaign"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["victimology", "impact", "data-exposure", "banking", "unverified"]
+    },
+    {
+      "id": "F6",
+      "finding": "The campaign's significance is a lowered barrier to entry: a packaged, openly released agentic framework lets a single operator run machine-speed reconnaissance and testing against many targets, and the developer closing the source has limited protective value once copies exist.",
+      "detail": "ARTEX uses a planner agent that splits a target into tasks and worker agents that run real tooling. A Korean-language AGPL-3.0 fork reportedly appeared on GitHub on 8 October 2026, but CSA has not verified its provenance or functionality.",
+      "section": "What the campaign does and does not show; Dual-use tooling and the limits of closing the source",
+      "sections": ["2", "3.1", "5", "8"],
+      "report_confidence": "not stated (CSA judgement; fork 'reportedly appeared' and 'not verified here')",
+      "supporting": [
+        {"quote": "ARTEX packages comparable planning and execution into a deployable framework that a single operator can run against many targets in parallel.", "section": "5", "why": "States the scaling effect for a lone operator"},
+        {"quote": "In the design reported by the press, a planner agent decomposes a target into tasks, and worker agents execute them with real tooling such as shell commands, HTTP requests, and port scans...", "section": "3.1", "why": "Describes ARTEX architecture, as reported by press"},
+        {"quote": "The developer’s decision to stop releasing and closing the repository reflects a pattern that other offensive security projects have faced, but it has limited protective value once copies exist.", "section": "8", "why": "Argues source withdrawal does not recall capability"}
+      ],
+      "contradicting": [
+        {"quote": "This report comes from a secondary source and the fork’s provenance and functionality are not verified here.", "section": "8", "why": "The fork evidence is unverified"},
+        {"quote": "The campaign matters less for its technical novelty than for what it shows about the cost of entry.", "section": "2", "why": "Concedes there is little technical novelty"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["dual-use", "open-source-offensive-tools", "barrier-to-entry", "agentic-ai"]
+    },
+    {
+      "id": "F7",
+      "finding": "The operator's reliance on LLM APIs and resellers creates detection opportunities, chiefly egress alerting on unexpected calls to LLM API endpoints or proxies, but victim-side traffic signatures are untested hypotheses.",
+      "detail": "CSA suggests agentic traffic (rapid systematic enumeration, uniform pacing, adaptive probing) may look different from scanners and humans, and recommends egress monitoring, log review for evenly paced enumeration, and agentic pentesting under written scope with logging.",
+      "section": "Infrastructure patterns that defenders can use; Recommendations",
+      "sections": ["7", "11", "12"],
+      "report_confidence": "'may differ'; 'treat them as hypotheses to validate against their own telemetry'",
+      "supporting": [
+        {"quote": "Egress traffic from a network segment that suddenly generates sustained, structured calls to unfamiliar LLM API endpoints or proxy services is an anomaly worth alerting on, particularly from servers that have no legitimate reason to call such services.", "section": "7", "why": "Concrete egress detection idea"},
+        {"quote": "...the traffic the tool generates against a target, such as rapid systematic enumeration, uniform request pacing, and probing sequences that adapt to responses, may differ from both conventional scanners and human testers", "section": "7", "why": "Proposed victim-side behavioural indicators"},
+        {"quote": "Penetration testing programs should add agentic tools to their own assessments, so that internal teams learn what an agent finds on their perimeter before an adversary does...", "section": "12", "why": "Recommends defensive use of agentic testing"}
+      ],
+      "contradicting": [
+        {"quote": "Published reporting does not describe signatures for these patterns, so organizations should treat them as hypotheses to validate against their own telemetry.", "section": "7", "why": "Traffic patterns are unvalidated hypotheses"},
+        {"quote": "CSA has documented how stolen or resold AI compute supports offensive tooling, and a reseller front end hides which accounts and models an operator actually uses", "section": "7", "why": "Reseller layer hinders visibility and attribution"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["detection", "egress-monitoring", "llm-api", "recommendations", "range-testing"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Shinhan affected customers; KB Kookmin and Hana counts", "value": "roughly 25,000; 119; 89", "quote": "Shinhan reported roughly 25,000 affected customers, with exposed fields including names, phone numbers, annual income, and loan limits, while KB Kookmin and Hana reported 119 and 89 customers respectively", "section": "3.1"},
+    {"statistic": "Affected firms and individuals (secondary financial sector), press-reported", "value": "seven firms; 40,000 individuals", "quote": "Reporting that cites Yonhap and Seoul Economic Daily puts the number of affected firms at seven and the number of individuals in the secondary financial sector at 40,000", "section": "3.1"},
+    {"statistic": "ARTEX attack server port", "value": "18899", "quote": "A second server, at 38.244.50[.]120, hosted the ARTEX instance on port 18899", "section": "3.1"},
+    {"statistic": "ATT&CK techniques mapped by CrowdStrike", "value": "three (T1583.003, T1588.007, T1090)", "quote": "CrowdStrike published indicators covering proxy IP addresses and the attack server, and mapped the activity to three ATT&CK techniques, all relating to infrastructure and tooling", "section": "3.1"},
+    {"statistic": "GTG-1002 autonomous share of tactical operations (comparison case)", "value": "80 to 90 percent; roughly thirty organisations", "quote": "It is tempting to read ARTEX as the next step after the GTG-1002 campaign, in which an AI-orchestrated operation reportedly executed 80 to 90 percent of tactical operations autonomously against roughly thirty organizations", "section": "5"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Public reporting does not describe the initial access techniques in detail.", "section": "2"},
+    {"quote": "Third, officials in South Korea describe AI involvement as a possibility under investigation, not a completed attribution", "section": "2"},
+    {"quote": "...even though some media coverage has described the attacks as AI-driven more definitively than the public evidence allows", "section": "2"},
+    {"quote": "That pattern reflects the authors’ general experience and has not been shown for these specific applications.", "section": "6"},
+    {"quote": "Readers should treat any claim of state sponsorship, or of full autonomy, as unsupported by the public record as of the date of this note.", "section": "9"},
+    {"quote": "Because the public record on intrusion method is limited, the guidance favors broad hygiene over controls tuned to a single reported technique.", "section": "10"}
+  ],
+  "analyst_notes": "My judgement: this is secondary analysis with no CSA telemetry; every technical fact traces to CrowdStrike [1] or press (The Hacker News, The Korea Times, The Paypers, Let's Data Science, Security Point Break, Hermes AI), so it should be cited for its evidence-grading rather than as a primary source, and the CrowdStrike blog should be read directly. CSA explicitly flags as unverified or press-only: initial access method, the share of work ARTEX did autonomously, victim names and counts (different counting bases, unreconciled), the Telegram persona, the Korean-language fork, AI 'planned and carried out' claims, and the applicability of its exposed-internal-app pattern; it also notes Korean officials treat AI involvement as suspected in only some cases, so not all seven firms may belong to one campaign. The only confidence language is CrowdStrike's 'moderate confidence' on a Chinese-speaking operator; the ATT&CK mapping covers infrastructure and tooling only, so execution and exfiltration techniques for the grouping assessment must come from other seeds. For the TWIN range work, the useful, testable hypotheses are CSA's: sustained structured egress to LLM APIs/resellers, and victim-side traffic with rapid systematic enumeration, uniform pacing and adaptive probing that may differ from scanners and humans; CSA admits no published signatures exist, so the range can validate or refute these, and its planner/worker architecture description (press-sourced) gives a starting model for emulation. Also note the dateline gap: the note is dated 10 October 2026, three days after CrowdStrike, so later corrections are not reflected.",
+  "quotes_worth_keeping": [
+    {"quote": "The campaign matters less for its technical novelty than for what it shows about the cost of entry.", "section": "2"},
+    {"quote": "First, tools built for authorized testing and released openly can be used for intrusion with no modification, and although the developer later closed the source, a reported Korean-language fork suggests that the change may not have recalled copies already distributed", "section": "2"},
+    {"quote": "For defenders, the practical consequence is that the time between the exposure of a weakly protected service and its exploitation may shrink, because automated tools reduce the marginal effort of testing each internet-facing asset.", "section": "5"},
+    {"quote": "Controls therefore need to assume that capable offensive agents are available to attackers and focus on the exposure those agents find.", "section": "8"},
+    {"quote": "At a strategic level, the campaign supports planning on the assumption that the cost of discovering weaknesses will keep falling, and that remediation speed may become a more meaningful metric.", "section": "13"},
+    {"quote": "After the campaign became public, the developer reportedly took the project closed-source, stating that ARTEX “was originally designed for the purpose of learning and research” and that no further releases or maintenance would follow", "section": "3.1"}
+  ]
+}

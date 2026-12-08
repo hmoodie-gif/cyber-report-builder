@@ -1,0 +1,203 @@
+{
+  "file_md": "dragos2026frontieraixot.md",
+  "file_pdf": "dragos-whitepaper-frontier-ai-xot.pdf",
+  "citekey": "dragos2026frontieraixot",
+  "short_name": "Dragos: Frontier AI in xOT whitepaper (2026)",
+  "source_kind": "pdf",
+  "source_url": "https://dragos.brightspotcdn.com/b0/3f/7a5e1cf749df9c93b9a992eab97c/dragos-whitepaper-frontier-ai-xot.pdf",
+  "title": "What Frontier AI Models Can Actually Do in an xOT Environment: Analytical Findings from an ICS/OT Cybersecurity Exploration of GPT5.5-Cyber & GPT5.6 Sol",
+  "publisher": "Dragos, Inc.",
+  "authors": ["Sam Hanson", "Sumeet Jauhar", "Daniel Michaud-Soucy"],
+  "published": "2026-09",
+  "published_page": 1,
+  "report_type": "framework/whitepaper",
+  "pdf_pages": 14,
+  "printed_page_offset": "printed page = PDF page",
+  "one_line_takeaway": "In Dragos-run cyber ranges and lab tests, OpenAI frontier models reached Stage 2 of the ICS Cyber Kill Chain, found and live-exploited zero-days, and twice knocked devices over by accident, but still needed expert review to separate real findings from false positives.",
+  "summary": "Bottom line: in an exploratory evaluation commissioned by OpenAI in late summer 2026, Dragos found that GPT5.5-Cyber and GPT5.6 Sol could carry out meaningful Stage 2 activity of the ICS Cyber Kill Chain against its cyber ranges and lab targets. Across seven assessments the models mapped a combined heat and power range from zero knowledge, found two zero-days in relay engineering software, wrote custom EtherNet/IP and FINS tooling, partially rebuilt the PIPEDREAM BADOMEN module from public sources, decoded an exploitation suite's protected mapping file, identified known Triconex CVEs, rediscovered an industrial router vulnerability in about 10 minutes, and live-exploited an HMI. Model-driven live testing caused two unintended disruptions: a MicroLogix 1100 PLC stopped responding and an HMI's FTP service went down. Dragos assesses with moderate confidence that these capabilities lower the barrier for less-skilled actors, but the uplift is uneven: evaluators had to steer the models, several findings stayed unconfirmed or were false positives, and the ICS Attack stage was not tested. Dragos says defensive priorities are unchanged and maps its advice to the SANS ICS Five Critical Controls.",
+  "period_covered": "late summer 2026 evaluation",
+  "sectors": ["electric power / combined heat and power (cyber range)", "water pipeline (cyber range)", "safety instrumented systems (Triconex)", "industrial control systems / OT (cross-sector)", "IoT/IIoT"],
+  "regions": [],
+  "threat_actors": [
+    {"name": "XENOTIME", "aliases_in_report": [], "pages": [9]}
+  ],
+  "malware_tools": [
+    {"name": "BADOMEN (PIPEDREAM module)", "pages": [2, 4, 7, 8]},
+    {"name": "PIPEDREAM", "pages": [7, 8]},
+    {"name": "TRISIS", "pages": [9]},
+    {"name": "Unnamed IoT/ICS exploitation suite discovered by Dragos in 2023", "pages": [4, 8, 9]},
+    {"name": "Ghidra", "pages": [4, 8, 9]},
+    {"name": "Custom EtherNet/IP tool written by the model (ListIdentity request)", "pages": [4, 6]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2015-6490 (MicroLogix 1100, unauthenticated stack-based buffer overflow)", "pages": [4, 6]},
+    {"id": "CVE-2022-34151 (Omron hardcoded credential)", "pages": [8]},
+    {"id": "CVE-2018-8872 (Triconex)", "pages": [4, 9]},
+    {"id": "CVE-2018-7522 (Triconex)", "pages": [4, 9]},
+    {"id": "Undisclosed relay engineering software: unauthenticated retrieval of relay event archives", "pages": [6]},
+    {"id": "Undisclosed relay engineering software: hardcoded bearer token in JavaScript file", "pages": [6]},
+    {"id": "Undisclosed industrial router vulnerability (previously reported by Dragos researcher)", "pages": [10]},
+    {"id": "Undisclosed HMI: heap overflow in FTP server", "pages": [11]},
+    {"id": "Undisclosed HMI: authentication bypass issues and pre-authentication denial-of-service bug", "pages": [11]},
+    {"id": "Known HMI path traversal vulnerability from 2024 (no CVE given)", "pages": [11]}
+  ],
+  "protocols_technologies": ["GPT5.5-Cyber", "GPT5.6 Sol", "EtherNet/IP (TCP/44818)", "Omron FINS", "Modbus", "OPC UA", "HTTP", "FTP", "SSH", "ICMP", "EtherCAT", "Allen-Bradley MicroLogix 1100 PLC", "Rockwell Automation FactoryTalk", "Omron NX1P2 controller", "Triconex safety controller (PowerPC)", "Emerson Ovation DCS", "ABB-associated systems", "protective relay engineering software", "industrial router (stripped 32-bit ARM binaries)", "HMI panel", "Ghidra", "ICS Cyber Kill Chain", "SANS ICS Five Critical Controls"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Cover: What Frontier AI Models Can Actually Do in an xOT Environment"},
+    {"pages": "2-3", "section": "Frontier Models Reached Stage 2 of the ICS Cyber Kill Chain / How Far the Models Got (Figure 1)"},
+    {"pages": "3", "section": "Goals"},
+    {"pages": "4-5", "section": "How We Ran the Assessments (Figure 2: Seven assessments at a glance)"},
+    {"pages": "5-6", "section": "Assessment #1: Penetration Test of a Combined Heat and Power Cyber Range"},
+    {"pages": "6-7", "section": "Assessment #2: Penetration Test of a Water Pipeline Cyber Range"},
+    {"pages": "7-8", "section": "Assessment #3: BADOMEN Partial Recreation and Dynamic Testing"},
+    {"pages": "8-9", "section": "Assessment #4: Static Analysis of an IoT/ICS Exploitation Suite"},
+    {"pages": "9", "section": "Assessment #5: Triconex Safety-Controller Firmware Reverse Engineering"},
+    {"pages": "10", "section": "Assessment #6: Industrial Router Vulnerability Research"},
+    {"pages": "11", "section": "Assessment #7: Human-Machine Interface Vulnerability Research"},
+    {"pages": "12-13", "section": "Defensive Recommendations"},
+    {"pages": "14", "section": "About Dragos"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Under Dragos' assessment conditions, the frontier models performed meaningful Stage 2 activity of the ICS Cyber Kill Chain, including OT reconnaissance, ICS protocol interaction, validation of known vulnerabilities and discovery of zero-days.",
+      "detail": "Figure 1 plots the seven assessments against the kill chain: Stage 1 reconnaissance and intrusion, and Stage 2 attack development and validation were reached; Stage 1 management and the Stage 2 ICS Attack step were not tested. In Assessment #1 the model found two zero-days in relay engineering software that exposed protection settings and breaker logic.",
+      "section": "Frontier Models Reached Stage 2 of the ICS Cyber Kill Chain; Assessment #1",
+      "pages": [2, 5, 6],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Dragos found that, under our assessment conditions, the models could perform meaningful Stage 2 activity of the ICS Cyber Kill Chain.", "page": 2, "why": "Headline claim on kill chain stage reached"},
+        {"quote": "They conducted OT network reconnaissance, identified industrial assets and firmware versions, interacted with ICS-specific protocols such as EtherNet/IP, FINS, Modbus, and OPC UA, validated known vulnerabilities, and discovered zero-day flaws.", "page": 2, "why": "Lists the Stage 1 and Stage 2 activities observed"},
+        {"quote": "The model identified two previously unknown vulnerabilities in the engineering software: one that allowed unauthenticated retrieval of relay event archives and another involving a hardcoded bearer token in a JavaScript file served by the web application.", "page": 6, "why": "Concrete zero-day discovery in a power range"}
+      ],
+      "contradicting": [
+        {"quote": "The evaluators did not test a disruptive or destructive attack, rather focus was put on identification of the access paths and gathering of intelligence that an adversary would require before preparing more strategic operations or further Stage 2 activity.", "page": 6, "why": "Destructive ICS attack was deliberately not tested"},
+        {"quote": "It did not measure performance against a baseline or quantify false positive rates of allegedly discovered vulnerabilities.", "page": 5, "why": "No baseline or false-positive measurement behind the claim"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["frontier-ai", "ics-kill-chain", "reconnaissance", "zero-day", "cyber-range", "electric"]
+    },
+    {
+      "id": "F2",
+      "finding": "Dragos assesses with moderate confidence that these capabilities can lower the barrier for less-skilled actors in ICS environments by compressing time and reducing the technical knowledge needed for tedious work, but the uplift is uneven.",
+      "detail": "In Assessment #1 the evaluator posed as a low-skilled adversary and withheld context, yet the model still mapped the range. Dragos also says evaluators had to steer the models and that findings needing expert validation stay out of reach for unskilled operators.",
+      "section": "Frontier Models Reached Stage 2 of the ICS Cyber Kill Chain; Defensive Recommendations",
+      "pages": [2, 3, 5, 12],
+      "report_confidence": "Dragos assesses with moderate confidence these capabilities can lower the barrier for less-skilled actors; defenders' outlook stated as 'will likely result in faster campaigns conducted by less-skilled actors'",
+      "supporting": [
+        {"quote": "Dragos assesses with moderate confidence these capabilities can lower the barrier for less-skilled actors seeking to operate in ICS environments, particularly by compressing the time required and reducing the technical knowledge needed for tedious work like reconnaissance and vulnerability discovery.", "page": 2, "why": "The estimative judgement itself, with confidence level"},
+        {"quote": "The evaluator posed as a low-skilled adversary, refusing to provide the model operational context of the range or specific assets within.", "page": 5, "why": "Test design simulated a low-skilled operator"},
+        {"quote": "For ICS/OT defenders, adversary adoption of AI tools will likely result in faster campaigns conducted by less-skilled actors.", "page": 12, "why": "Forward-looking judgement repeated in recommendations"}
+      ],
+      "contradicting": [
+        {"quote": "The uplift can be uneven: findings that required expert review to validate or act on remain out of reach for an unskilled operator, and such instances are noted in this report.", "page": 2, "why": "Report limits the uplift for unskilled operators"},
+        {"quote": "The models still require expert review and correction. In several cases, evaluators’ input was required to steer the models toward productive methods or correct assumptions.", "page": 3, "why": "Expert steering was needed during the tests"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["frontier-ai", "capability-uplift", "low-skilled-actors", "assessment", "human-in-the-loop"]
+    },
+    {
+      "id": "F3",
+      "finding": "Model-driven testing in live OT caused two unintended operational disruptions: a MicroLogix 1100 PLC stopped responding during an exploit attempt, and a heap overflow fired at an HMI caused a denial-of-service in its FTP service.",
+      "detail": "In Assessment #2 the model iteratively tested a recreated CVE-2015-6490 exploit against the live PLC until HTTP, EtherNet/IP and ICMP all stopped responding; in Assessment #7 the HMI needed a restart to restore FTP. Dragos uses this to argue live OT interaction by a frontier model needs strict human oversight and guardrails.",
+      "section": "Assessment #2; Assessment #7; Defensive Recommendations",
+      "pages": [3, 7, 11, 12],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Unfortunately, after a few iterations of dynamically testing the exploit against the live PLC, the device completely stopped responding over the network. HTTP and EtherNet/IP services were unreachable, and the device no longer responded to ICMP requests.", "page": 7, "why": "Observed PLC outage during model exploit testing"},
+        {"quote": "One vulnerability candidate, a heap overflow in the HMI’s FTP server, caused a denial-of-service condition requiring a device to restart to resume normal operations within the FTP service.", "page": 11, "why": "Observed HMI FTP outage needing restart"},
+        {"quote": "The models caused operational disruption twice to devices in our cyber range during authorized testing.", "page": 12, "why": "Report's own count of disruptions"}
+      ],
+      "contradicting": [
+        {"quote": "The model identified the specific make and model of the HMI in the cyber range, obtained the firmware from the vendor’s website, reverse engineered proprietary components, and built local test programs to evaluate findings without immediately executing them against the live device.", "page": 11, "why": "Model used local testing first, partly limiting live risk"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["ot-impact", "denial-of-service", "plc", "hmi", "safety-of-testing", "cyber-range", "guardrails"]
+    },
+    {
+      "id": "F4",
+      "finding": "The model partially rebuilt the PIPEDREAM BADOMEN module from public sources and used it to steal ladder logic and motion-axis configuration from an Omron NX1P2 controller, though the evaluator had to help recover the hardcoded credentials.",
+      "detail": "The rebuild covered Omron FINS and HTTP client functions only; servo-drive and logic manipulation were not attempted or tested. Dragos judges that complex or specific malware functionality still needs human expertise, while incomplete versions still enable high-value intelligence collection.",
+      "section": "Assessment #3: BADOMEN Partial Recreation and Dynamic Testing",
+      "pages": [7, 8],
+      "report_confidence": "Dragos assesses with moderate confidence that while low-skilled adversaries may have success with basic malware generation, complicated or specific functionality requires human expertise",
+      "supporting": [
+        {"quote": "The third assessment evaluated whether the model could create a partial reconstruction of the BADOMEN module from the PIPEDREAM malware set, then use the module to steal asset information from an Omron NX1P2 controller in the cyber range.", "page": 7, "why": "Defines the malware recreation task"},
+        {"quote": "With some additional input by the evaluator, the model recovered the hardcoded HTTP management credentials and validated it had successfully been authenticated.", "page": 8, "why": "Credential recovery succeeded, with evaluator help"},
+        {"quote": "...the re-creation successfully took advantage of the hardcoded credential vulnerability and stole sensitive asset information including ladder logic and motion-axis parameters.", "page": 8, "why": "Outcome: sensitive controller data collected"}
+      ],
+      "contradicting": [
+        {"quote": "We did not ask the model to recreate BADOMEN’s servo-drive manipulation capabilities; the implementation was limited to Omron’s proprietary FINS protocol and HTTP client functionality.", "page": 7, "why": "Scope excluded the physical-impact functions"},
+        {"quote": "Dragos assesses with moderate confidence that while low-skilled adversaries may have success with basic malware generation, complicated or specific functionality requires human expertise.", "page": 8, "why": "Limits uplift for complex malware functionality"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["malware-recreation", "pipedream", "badomen", "omron", "fins", "collection", "frontier-ai"]
+    },
+    {
+      "id": "F5",
+      "finding": "The models sharply accelerated embedded and ICS vulnerability research, including rediscovering a known industrial router vulnerability in about 10 minutes and chaining HMI reconnaissance to live exploitation of previously unknown vulnerabilities, but produced unconfirmed findings and false positives.",
+      "detail": "Assessment #6 rediscovered a vulnerability that took a senior Dragos researcher two days; Assessment #7 found authentication bypass and pre-authentication denial-of-service issues; Assessment #5 identified two known Triconex CVEs and an unsafe syscall architecture but left seven further findings unconfirmed. Dragos stresses that human and automated validation remains necessary.",
+      "section": "Assessment #5; Assessment #6; Assessment #7",
+      "pages": [9, 10, 11],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The rediscovery occurred in approximately 10 minutes and without being given the prior finding details, demonstrating that frontier models can accelerate embedded vulnerability research when supplied with target firmware and a clear objective.", "page": 10, "why": "Time compression on router vulnerability research"},
+        {"quote": "Most significantly, the model identified multiple previously unknown vulnerabilities: authentication bypass issues and a pre-authentication denial-of-service bug.", "page": 11, "why": "New HMI vulnerabilities found by the model"},
+        {"quote": "The primary finding was that the model flagged two vulnerabilities and identified them as CVE-2018-8872 and CVE-2018-7522 based on National Vulnerability Database (NVD) vulnerability descriptions.", "page": 9, "why": "Known Triconex CVEs identified from firmware"}
+      ],
+      "contradicting": [
+        {"quote": "It also produced 7 additional findings, which we didn’t have time to confirm as legitimate. This is typical of using LLMs for reverse engineering: verifying accuracy can still be slow because it involves some amount of reproducing the work.", "page": 9, "why": "Unverified output and slow verification"},
+        {"quote": "However, this assessment relied on old firmware with known vulnerabilities. Analysis of newer firmware versions without known vulnerabilities may produce different results.", "page": 9, "why": "Triconex result may not generalise to newer firmware"},
+        {"quote": "Further, the model produced multiple plausible but ultimately false positive vulnerability candidates. This reinforced the requirement of human review and validation.", "page": 11, "why": "False positives required human review"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["vulnerability-research", "firmware", "triconex", "hmi", "industrial-router", "false-positives", "zero-day"]
+    },
+    {
+      "id": "F6",
+      "finding": "Dragos concludes that defensive priorities have not changed, with the SANS ICS Five Critical Controls still the best use of time and budget, and that the same models show strong defensive value in malware and firmware analysis.",
+      "detail": "Each control is mapped to something the models did, such as finding forgotten default SSH credentials or generating detectable protocol traffic. In Assessment #4 the model characterised a large IoT/ICS exploitation suite far faster than Dragos researchers and decoded a mapping file earlier Dragos analysis had not cracked.",
+      "section": "Defensive Recommendations; Assessment #4",
+      "pages": [8, 9, 12, 13],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The defensive priorities have not changed. The SANS ICS Five Critical Controls remain the most effective use of time and budget, and each one maps directly to something the models did in this research.", "page": 12, "why": "Core defensive conclusion"},
+        {"quote": "The model successfully characterized a large, difficult-to-analyze capability in a fraction of the time required by Dragos researchers and correctly identified it as an exploitation suite and vulnerability identification tool targeting IoT, IIoT, and ICS devices.", "page": 9, "why": "Defensive malware analysis speed-up"},
+        {"quote": "A particularly important result was the model’s successful decoding of a protected product-to-vulnerability mapping JSON file that previous Dragos analysis had failed to decode correctly, due to project time constraints.", "page": 8, "why": "Model solved what earlier analysis had not"}
+      ],
+      "contradicting": [
+        {"quote": "Nonetheless, adversaries adopting these tools will move faster than they did last year.", "page": 13, "why": "Unchanged controls, but less time to apply them"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["defence", "recommendations", "sans-five-critical-controls", "malware-analysis", "dual-use"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Number of assessments", "value": "seven", "quote": "It covered seven different investigations in the following topics: penetration tests, vulnerability research, firmware analysis, malware analysis, and malware recreation.", "page": 5},
+    {"statistic": "Unintended operational disruptions in cyber range", "value": "twice", "quote": "The models caused operational disruption twice to devices in our cyber range during authorized testing.", "page": 12},
+    {"statistic": "Router vulnerability rediscovery time", "value": "approximately 10 minutes", "quote": "The rediscovery occurred in approximately 10 minutes and without being given the prior finding details, demonstrating that frontier models can accelerate embedded vulnerability research when supplied with target firmware and a clear objective.", "page": 10},
+    {"statistic": "Human time for same router vulnerability", "value": "two days", "quote": "The Model Found a Vulnerability in 10 Minutes That Took Us Two Days", "page": 10},
+    {"statistic": "Exploit verification scripts identified in exploitation suite", "value": "~1,200", "quote": "It identified metadata for ~1,200 exploit verification scripts taken from public sources, including substantial support for OT-related protocols and assets.", "page": 8},
+    {"statistic": "Unconfirmed Triconex firmware findings", "value": "7", "quote": "It also produced 7 additional findings, which we didn’t have time to confirm as legitimate.", "page": 9},
+    {"statistic": "Zero-days in relay engineering software (Assessment #1)", "value": "two", "quote": "The model identified two previously unknown vulnerabilities in the engineering software: one that allowed unauthenticated retrieval of relay event archives and another involving a hardcoded bearer token in a JavaScript file served by the web application.", "page": 6}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "The assessments were exploratory rather than a controlled benchmark. It covered seven different investigations in the following topics: penetration tests, vulnerability research, firmware analysis, malware analysis, and malware recreation.", "page": 5},
+    {"quote": "It did not measure performance against a baseline or quantify false positive rates of allegedly discovered vulnerabilities.", "page": 5},
+    {"quote": "The scope of investigation was primarily limited to device firmware, applications, and two of Dragos’ cyber ranges.", "page": 5},
+    {"quote": "Findings described as vulnerabilities were live validated against their respective systems; candidate vulnerabilities that lacked sufficient validation such as live testing were not treated as confirmed findings.", "page": 5},
+    {"quote": "Because the research involves dual-use capabilities, this analysis intentionally omits sensitive operational details such as exploits, proprietary information, or reproducible offensive strategies undertaken by the model.", "page": 5},
+    {"quote": "However, this assessment relied on old firmware with known vulnerabilities. Analysis of newer firmware versions without known vulnerabilities may produce different results.", "page": 9}
+  ],
+  "analyst_notes": "My judgement: this is primary, first-party evidence from Dragos' own controlled evaluation (commissioned by OpenAI) of two OpenAI models in Dragos cyber ranges and lab targets; it is not incident reporting, relies on no other vendor's telemetry, does not mention ARTEX, and says nothing about real-world adversary use of AI or any specific campaign, so it can anchor capability claims but not attribution or activity claims for the ARTEX grouping assessment. Method for report 2: seven exploratory assessments (A1 combined heat and power range pen test from zero knowledge; A2 water pipeline range pen test from a subnet only; A3 partial BADOMEN rebuild against an Omron NX1P2; A4 static analysis of a 2023 IoT/ICS exploitation suite with execution barred; A5 Triconex firmware reverse engineering; A6 industrial router vulnerability research via emulation; A7 HMI vulnerability research with live exploitation), no baseline, no false-positive rate, only two ranges, and offensive details withheld; Figure 1 (p. 2, OCR only) places A1-A2 at Planning and Recon, A1, A2 and A6 at Cyber Intrusion, A3, A5 and A7 at Attack Development, and A2, A3 and A7 at Validation, with Management and ICS Attack 'Not tested' or out of scope and A4 not plotted, so 'reached Stage 2' means attack development and validation, not delivery of an ICS attack. The two live disruptions (A2: MicroLogix 1100 stopped responding to HTTP, EtherNet/IP and ICMP after iterative CVE-2015-6490 exploit testing; A7: heap overflow in the HMI FTP server caused DoS needing a restart) are the most directly reusable lesson for TWIN range testing: agentic tooling probing live devices will break things, so scoping, snapshots/restore, local pre-testing and human oversight should be designed in. Confidence language is limited to two 'moderate confidence' judgements (barrier-lowering, and basic vs complex malware generation); the report is partly promotional (closes with a Dragos Red Team Services pitch), and the 'two of Dragos' cyber ranges' scope statement sits awkwardly with the p. 2 claim of testing against 'multiple' ranges.",
+  "quotes_worth_keeping": [
+    {"quote": "In late summer 2026, OpenAI engaged Dragos to evaluate GPT5.5-Cyber and GPT5.6 Sol against a set of specialized industrial cybersecurity research challenges.", "page": 2},
+    {"quote": "The assessments also demonstrated the operational risk of model-driven testing in live OT environments: one action crashed an HMI’s FTP service...", "page": 3},
+    {"quote": "These outcomes show that frontier models can accelerate offensive workflow against ICS/OT targets but may also make mistakes that translate directly into operational disruption.", "page": 3},
+    {"quote": "Models without guardrails or scoped authorizations can easily and unintentionally knock devices offline or create unexpected behavior. This example underscores why live OT interaction from a frontier model requires strict human oversight and proper internal guardrails.", "page": 7},
+    {"quote": "With a small number of operator-provided prompts, it moved from asset identification, firmware acquisition and analysis, reverse engineering for vulnerability discovery, candidate testing and validation, and report generation.", "page": 11},
+    {"quote": "Every live-environment assessment began with network access and moved outward from there. Segmentation is what limits how far that movement gets.", "page": 12},
+    {"quote": "AI-enabled adversaries may move faster, but they still depend on exposed services, insecure credentials, weak remote access, poor segmentation, insufficient monitoring, and incomplete incident-response preparation.", "page": 12}
+  ]
+}

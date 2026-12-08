@@ -1,0 +1,201 @@
+{
+  "citekey": "trendai2026japanattackbases",
+  "short_name": "TrendAI: three AI-involved attack platforms aimed at Japan (2026, Japanese)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.trendmicro.com/ja_jp/jp-security/26/j/expertview-20261023-01.html",
+  "file_md": "trendai2026japanattackbases.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-10-23",
+  "title": "ARTEXだけではない：日本を狙う3つの攻撃基盤に見るAI関与の実態",
+  "publisher": "TrendAI Research (Trend Micro)",
+  "authors": ["Joseph C Chen", "松川 博英"],
+  "published": "2026-10-23",
+  "published_page": "not stated",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "TrendAI analysed three attacker-exposed servers aimed mainly at Japan, with AI doing everything from running the whole chain (CyberStrikeAI, 44 agents) to only helping write scripts, and found AI raised scale and speed while the entry points stayed old, exposed or misconfigured systems.",
+  "summary": "TrendAI Research examined three attack platforms (server environments holding tools, target lists, results and command history) that it recovered from open directories left exposed by the attackers. They are separate from the ARTEX activity reported by GMO and CrowdStrike. Case A was an AI-driven agentic harness (CyberStrikeAI) with 44 agents that tested at least 19 organisations, 16 or more of them Japanese, in October 2026, but only a few showed deep compromise. Case B was human-led, with LLMs used widely for planning and tooling (including a false 'authorised testing' pretext to get past guardrails) and AI/GPU services also among the targets; hundreds of attempts against one cluster all failed. Case C showed stylistic traces of AI-written scripts (assessed high confidence, not confirmed) in a long-running, skilled operator's VPN-appliance and WebLogic campaigns. All three used Simplified Chinese, targeted opportunistically across sectors and ran before the GMO and CrowdStrike reports. TrendAI states the data comes only from attacker-side files, so success, victim scale, actor identity and the models used are not established. IOCs are withheld and will go to law enforcement.",
+  "period_covered": "2026, with observed activity ranging from January to October 2026 (Case A October; Case B August to September, about 24 days; Case C January to October)",
+  "sectors": ["small and medium enterprises", "regional public bodies", "legacy web systems (sector not narrowed)", "exposed AI/GPU infrastructure", "VPN and boundary devices"],
+  "regions": ["Japan", "South Korea", "Taiwan", "Hong Kong", "United Kingdom", "France", "Italy", "Qatar", "Colombia"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "CyberStrikeAI (open-source AI-agent penetration testing tool, Case A)", "sections": ["5", "8"]},
+    {"name": "unnamed LLM(s) used for attack planning and tooling (Case B); model not identified", "sections": ["6", "11"]},
+    {"name": "LLM-generated style scripts and command history (Case C, high confidence)", "sections": ["7"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Oracle WebLogic Server", "Yamaha RTX1210", "Cisco SD-WAN", "Citrix NetScaler", "F5 BIG-IP", "GIS server with default credentials", "FTP", "SSH", "web shell", "command and control (C2)", "inference services, AI workflow platforms and GPU clusters"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "ARTEXだけではない：日本を狙う3つの攻撃基盤に見るAI関与の実態"},
+    {"pages": "2", "section": "はじめに"},
+    {"pages": "3", "section": "本稿が見ているもの、見ていないもの"},
+    {"pages": "4", "section": "3つの攻撃基盤の全体像"},
+    {"pages": "5", "section": "事例A：AI駆動（工程全体を担うエージェント型ハーネス）"},
+    {"pages": "6", "section": "事例B：AI支援（人間主導での計画と道具作り）"},
+    {"pages": "7", "section": "事例C：限定的なAI支援（ツール作成に残るAIの痕跡）"},
+    {"pages": "8", "section": "3事例を並べて見えてくること"},
+    {"pages": "9", "section": "「AI攻撃」をどう捉えればよいか"},
+    {"pages": "10", "section": "防御に向けて"},
+    {"pages": "11", "section": "まだ分からないこと、これからのこと"},
+    {"pages": "12", "section": "情報の取り扱いと、お願い"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "TrendAI recovered three attack platforms from attacker-exposed open directories and says AI involvement differs sharply between them, while the entry point in every case is still an old, exposed or misconfigured system.",
+      "detail": "A platform here means the whole server environment an attacker used: tools, scripts, target lists, results and command history. The three are independent of the ARTEX activity reported by GMO and CrowdStrike, and TrendAI says it sees many open-directory platforms attacking many countries with AI, Japan often among them. It picked the three with the strongest Japan focus. Its framing is that AI raised scale and speed but not the kind of door being opened.",
+      "section": "はじめに",
+      "sections": ["2"],
+      "report_confidence": "stated by TrendAI as its own observation; AI involvement graded confirmed, high confidence or inferred (see F5)",
+      "supporting": [
+        {"quote": "ただし、その「関わり方」は決して一様ではありません。そして、攻撃者が入り込む侵入口そのものは、いまも昔と変わらず、公開された旧式のシステムや設定の不備です。", "section": "2", "why": "EN: However, how AI is involved is by no means uniform, and the attackers' entry point is still, as always, exposed legacy systems and configuration flaws. States the report's central point."},
+        {"quote": "私たちが解析した3つの基盤は、いずれもこれらの報告とは別系統のものです。すべて、攻撃者自身がインターネット上に露出させていたサーバー、いわゆるオープンディレクトリに残されたファイルから得られました。", "section": "2", "why": "EN: The three platforms we analysed are all separate from those reports; all came from files left on servers the attackers themselves exposed on the internet, so-called open directories. Source of the data and independence from GMO and CrowdStrike."},
+        {"quote": "AIは攻撃の規模と速度を確かに押し上げましたが、攻撃者が探しているのは相変わらず「鍵のかかっていない扉」です。", "section": "2", "why": "EN: AI has certainly raised the scale and speed of attacks, but what attackers look for is still an unlocked door. The headline conclusion."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["overview", "ai-involvement", "open-directory", "cyberstrikeai", "exposure", "japan"]
+    },
+    {
+      "id": "F2",
+      "finding": "Case A is an AI-driven platform running CyberStrikeAI, an open-source agentic penetration testing tool, with 44 role-specific agents covering the whole chain, aimed at at least 19 organisations (16 or more in Japan) in October 2026, but only a small fraction showed deep compromise.",
+      "detail": "The tool chains reconnaissance, vulnerability research, verification, attack, C2, persistence, exfiltration and automatic report generation. Agents write results to a database and produce structured reports, and the platform produced Japanese-language forms and fake login pages itself. It touched each target at low frequency to avoid detection while working many targets in parallel, so one victim's logs alone would be unlikely to reveal it. The exposed console showed fields for tool success rate, token usage and batch creation. The report calls it AI-driven because of the scale and uniform per-target reports. The platform recorded 'no session, no web shell, no exfiltration' for many targets, and even the deepest chain started at an unauthenticated public admin page on a legacy web system. The report does not say which LLM drove CyberStrikeAI or what the operator had to supply.",
+      "section": "事例A：AI駆動（工程全体を担うエージェント型ハーネス）",
+      "sections": ["5"],
+      "report_confidence": "confirmed (確認) for the tool and the 44-agent structure; counts are lower bounds",
+      "supporting": [
+        {"quote": "この基盤では、CyberStrikeAIと呼ばれるAIエージェント型のペネトレーションテスト用ツールが悪用されていたことを確認しました。", "section": "5", "why": "EN: On this platform we confirmed that an AI-agent penetration testing tool called CyberStrikeAI was being abused. Identifies the framework."},
+        {"quote": "基盤内の記録には「認証情報探索を担当するエージェント 8/44」といった表記があり、44のエージェントが分業する構成であることを確認しました。", "section": "5", "why": "EN: Records on the platform carried notations such as 'credential discovery agent 8/44', confirming a 44-agent division of labour. Architecture."},
+        {"quote": "わずかな期間に、私たちが特定できただけで19組織以上（うち日本が16組織以上）が検証の対象となり、そのそれぞれに同一形式の報告書と証拠の索引が残されていました。", "section": "5", "why": "EN: In a short period, at least 19 organisations (16 or more in Japan) were tested, each with a same-format report and evidence index. Measured breadth and the basis for calling it AI-driven."},
+        {"quote": "基盤は多数の標的を並行して扱いつつ、一つの標的への接触は検知を避けるため低頻度に抑えており、1組織のログだけを見ていては気づきにくい形でした。", "section": "5", "why": "EN: The platform handled many targets in parallel while keeping contact with each target low-frequency to avoid detection, hard to notice from one organisation's logs. Detection implication."}
+      ],
+      "contradicting": [
+        {"quote": "多くの標的について、基盤自身が「セッションなし、Webシェルなし、持ち出しなし」と記録していました。", "section": "5", "why": "EN: For many targets the platform itself recorded no session, no web shell and no exfiltration. Attempts far exceed compromises."},
+        {"quote": "最も深い侵入連鎖が成立したその一例でさえ、侵入口は認証のない公開管理画面という、ごく旧式のWebシステムでした。", "section": "5", "why": "EN: Even the single deepest intrusion chain began at an unauthenticated public admin page on a very old web system. AI did not need a new vulnerability."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cyberstrikeai", "architecture", "autonomy", "outcomes", "detection", "failure-modes", "japan", "exposure"]
+    },
+    {
+      "id": "F3",
+      "finding": "Case B is human-led: LLMs were used widely for attack planning and tool building (including a false 'authorised testing' pretext) and AI/GPU services were themselves targets, but TrendAI says there is no evidence AI carried out attacks autonomously, and hundreds of attempts against an AI/GPU cluster all failed.",
+      "detail": "An output file showed the attacker having an LLM generate a plan for reconnaissance and attack on AI and GPU services. The attacker told the model the work was legitimate, authorised testing, which TrendAI describes as a false premise used to bypass guardrails. The attacker's target list included AI workflow platforms, LLM preprocessing platforms and inference services, and tooling to hijack or pool others' AI service access, which TrendAI infers was meant to obtain inference cheaply at volume. Separately, the human-led intrusions into legacy web systems were serious: at least one victim had a full control chain from FTP through database, admin rights, web shell and SSH, with backdoors repeatedly restored after clean-up, and another lost hundreds of thousands of cadastral and commercial records plus Windows credentials and email via a GIS server with default credentials. The model used is not identified.",
+      "section": "事例B：AI支援（人間主導での計画と道具作り）",
+      "sections": ["6", "11"],
+      "report_confidence": "confirmed (確認) for planning use and the false pretext; the purpose of the AI-service tooling is 推測 (inferred)",
+      "supporting": [
+        {"quote": "攻撃の主体はあくまで人間であり、LLM（大規模言語モデル）は、その計画立案と道具作りを加速させる役回りに徹していました。", "section": "6", "why": "EN: The attacker was a human; the LLM was confined to speeding up planning and tool building. Defines the human-versus-agent split in Case B."},
+        {"quote": "しかも依頼の際、攻撃者はLLMに対して「これは正規の業務（許可された検査）である」という前提を与えていたことを確認しています。", "section": "6", "why": "EN: When making requests, the attacker gave the LLM the premise that this was legitimate, authorised testing. A guardrail-bypass pretext observed in practice."},
+        {"quote": "攻撃者が整理していた標的の一覧には、AI関連の基盤やサービス（AIワークフロー基盤、LLMの前処理基盤、推論サービスなど）が含まれていました。", "section": "6", "why": "EN: The attacker's target list included AI platforms and services such as AI workflow platforms, LLM preprocessing platforms and inference services. AI as a target."},
+        {"quote": "少なくとも1社では、FTPからデータベース、管理者権限、Webシェル、SSHに至る完全な制御チェーンを確立し、清掃された後も繰り返し裏口を復旧していました。", "section": "6", "why": "EN: At least one company had a full control chain from FTP to database, admin rights, web shell and SSH, with backdoors restored repeatedly after clean-up. Depth of human-led compromise."}
+      ],
+      "contradicting": [
+        {"quote": "AIが自律的に攻撃を遂行した証拠はありません。", "section": "6", "why": "EN: There is no evidence AI carried out attacks autonomously. Limits the AI role to acceleration."},
+        {"quote": "クラスタへの侵入を狙った数百回の試行が、すべてエラーで終わっていました。", "section": "6", "why": "EN: Hundreds of attempts to break into a cluster all ended in errors. Measured failure against AI/GPU infrastructure."},
+        {"quote": "社内で運用するAI基盤、すなわち推論サービスやワークフロー、GPU環境は、新しい攻撃面として棚卸しの対象に加える必要があります。", "section": "6", "why": "EN: Internally run AI infrastructure such as inference services, workflows and GPU environments must be added to the inventory as a new attack surface. TrendAI's own takeaway, not an observation."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["human-in-the-loop", "guardrail-bypass", "llm-planning", "ai-as-target", "gpu", "failure-modes", "outcomes", "exposure", "japan"]
+    },
+    {
+      "id": "F4",
+      "finding": "Case C shows only limited AI use: stylistic traces of LLM-written scripts in the work of a skilled, long-running operator who ran at least six campaigns in 2026 against VPN and boundary devices and WebLogic, assessed as high confidence and not confirmed.",
+      "detail": "The traces are command history self-annotated with section banners and a custom status script with emoji and tidy section comments, which TrendAI says are typical of LLM output. No prompts or API keys were found. The operator had tidy per-campaign evidence handling and an independent verification step to cut false positives, and used AI only for tooling. Targets included Cisco SD-WAN, Citrix NetScaler and F5 BIG-IP (published flaws or admin functions) and Yamaha RTX1210 routers, where credentials from retrieved configuration files, not a product flaw, gave direct access to internal networks. TrendAI says this suggests awareness of Japanese deployments.",
+      "section": "事例C：限定的なAI支援（ツール作成に残るAIの痕跡）",
+      "sections": ["7", "9"],
+      "report_confidence": "高確度 (high confidence), explicitly distinguished from confirmed",
+      "supporting": [
+        {"quote": "ここでAIが担っていたのは、工程全体でも計画立案でもなく、攻撃者が使う道具（スクリプト）の作成という、限定的な範囲でした。", "section": "7", "why": "EN: Here AI was not doing the whole chain or the planning, only a limited role of creating the attacker's tools (scripts). Scope of AI in Case C."},
+        {"quote": "ステータス表示に絵文字を用い、丁寧なセクションコメントで整然と構造化されていました。", "section": "7", "why": "EN: Status output used emoji and was neatly structured with careful section comments. One of the stylistic fingerprints behind the high-confidence call."},
+        {"quote": "2026年を通じて少なくとも6つのキャンペーンを、特に9月以降は並行して走らせていたことを確認しています。", "section": "7", "why": "EN: We confirmed at least six campaigns over 2026, run in parallel especially from September. Duration and tempo."},
+        {"quote": "RTX1210 については製品の脆弱性ではなく、取得された設定ファイル内に残っていた認証情報が使われ、企業の内部ネットワークへ直接接続できていたことを確認しています。", "section": "7", "why": "EN: For the RTX1210 it was not a product vulnerability; credentials left in obtained configuration files were used to connect directly to corporate internal networks. Entry via credentials, not AI-found flaws."}
+      ],
+      "contradicting": [
+        {"quote": "ただし、プロンプトの本文やAPIキーといった直接の証拠までは得られていないため、「確認」とは区別します。", "section": "7", "why": "EN: However, direct evidence such as prompt text or API keys was not obtained, so this is distinguished from confirmed. Confidence limit."},
+        {"quote": "これらはあくまで様式のシグネチャであり、熟練者が意図してこの作法で書いた可能性を完全には排除できません。", "section": "7", "why": "EN: These are only stylistic signatures and we cannot fully rule out a skilled operator deliberately writing this way. Alternative explanation."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["ai-generated-code", "weblogic", "vpn", "yamaha-rtx1210", "high-confidence", "human-in-the-loop", "japan", "exposure"]
+    },
+    {
+      "id": "F5",
+      "finding": "TrendAI's evidence comes only from files on attacker-exposed servers, so it can say what attackers prepared, tried and recorded but not whether attempts succeeded, how large the harm was, who the attackers are, or which AI models were used.",
+      "detail": "No victim-side logs, disks or traffic were analysed. Attacker reports contain many self-declared successes, and TrendAI counts only items with direct attacker-side corroboration as confirmed, separating them from plans and attempts. It grades AI involvement as confirmed (direct evidence in the attacker's files), high confidence (several consistent indirect indicators) or inferred (judged from behaviour or code style). Counts in the report are lower bounds. The observation windows are the span of the snapshots TrendAI obtained and the activity may have begun earlier. Victims are described by count, sector and country only. The report does not say how the open directories were found.",
+      "section": "本稿が見ているもの、見ていないもの",
+      "sections": ["3", "4", "11"],
+      "report_confidence": "stated limits by TrendAI",
+      "supporting": [
+        {"quote": "解析の対象は、あくまで攻撃者が公開状態のまま放置していたサーバー上のファイル群です。被害を受けた側のログやディスク、通信記録は一切含まれていません。", "section": "3", "why": "EN: The analysis covers only files on servers the attackers left publicly exposed; no victim-side logs, disks or traffic records are included. Core data limitation."},
+        {"quote": "攻撃者の報告ファイルには「成功した」という自己申告が数多く含まれていますが、私たちは攻撃者側に直接の裏付けがあるものだけを「確認」として扱い、計画や試行にとどまるものと厳密に分けています。", "section": "3", "why": "EN: The attackers' report files contain many self-declared successes, but we treat as confirmed only what has direct attacker-side corroboration, strictly separate from plans and attempts. How outcomes are graded."},
+        {"quote": "ここに挙げた数は、いずれも私たちが確認・特定できた範囲にもとづく下限の目安であり、実際にはこれを上回る可能性があります。", "section": "4", "why": "EN: The numbers given are lower-bound guides based on what we could confirm and identify; actual figures may be higher. Counts are minimums."}
+      ],
+      "contradicting": [
+        {"quote": "攻撃者が何者なのか、3つの事例が同一の主体によるものかどうか、被害が実際にどれほどの規模なのか、そして実際に使われたAIモデルが何なのか。これらはいずれも未確定です。", "section": "11", "why": "EN: Who the attackers are, whether the three cases share an actor, the real scale of harm and which AI models were used are all unconfirmed. Open questions."}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["limitations", "confidence", "methodology", "outcomes", "attribution", "open-directory"]
+    },
+    {
+      "id": "F6",
+      "finding": "The three platforms share a Simplified Chinese working language, a Japan-first focus and opportunistic, sector-agnostic targeting that predates the GMO and CrowdStrike reports, but TrendAI says it cannot tie them to one actor or to the ARTEX actor.",
+      "detail": "Directory and file names such as jp_success, jp_attack and jp_cve_attack show results were organised by country. Other countries (Korea, Taiwan, Hong Kong, and UK, France, Italy, Qatar, Colombia in the WebLogic candidate list) appeared mostly as scan hits, not confirmed compromises. TrendAI contrasts this opportunistic sector selection with GMO's country-and-sector-narrowed campaigns. It says Simplified Chinese is only a weak indicator of operator location and not a basis for attribution.",
+      "section": "3事例を並べて見えてくること",
+      "sections": ["4", "8"],
+      "report_confidence": "stated as fact for the shared traits; no attribution made",
+      "supporting": [
+        {"quote": "3つの基盤はどれも、運用者の作業言語が簡体字中国語でした。いずれも日本を最大の標的とし、近隣の国や地域にも並行して手を広げていました。", "section": "8", "why": "EN: All three platforms had operators working in Simplified Chinese; all had Japan as the largest target and extended in parallel to neighbouring countries and regions. Common traits."},
+        {"quote": "3つの基盤はいずれも業種を絞らず、外から攻撃しやすいシステムを見つけ次第狙う機会的な選定であり", "section": "8", "why": "EN: None of the three platforms narrowed by sector; they opportunistically picked externally attackable systems as found. Contrast with GMO's narrowed campaigns."},
+        {"quote": "そして、これらの活動の多くは、外部報告が公表されるより前から続いていました。", "section": "8", "why": "EN: Much of this activity had been running since before external reports were published. Timing relative to GMO and CrowdStrike."}
+      ],
+      "contradicting": [
+        {"quote": "一方で、3つの事例が同一の主体によるものかどうかは分かりません。GMOやCrowdStrikeが報じたARTEX利用の攻撃者と同一だという証拠もありません。", "section": "8", "why": "EN: We do not know whether the three cases are by one actor, and there is no evidence they are the same as the ARTEX actor GMO and CrowdStrike reported. No grouping claim."},
+        {"quote": "ただし、これらの多くは広域スキャンの結果として「リストに載っていた」段階であり、侵害が成立したことを意味しません。", "section": "8", "why": "EN: Most of these other-country entries were only listed as a result of wide scanning and do not mean a compromise occurred. Limits the multi-country claim."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["victimology", "japan", "opportunistic-targeting", "attribution", "cyberstrikeai", "artex", "grouping"]
+    },
+    {
+      "id": "F7",
+      "finding": "TrendAI concludes AI changed attackers' parallelism, speed, language coverage and reporting automation but not the vulnerability types, entry points or share of deep compromises, and that AI's own weaknesses (optimistic self-reporting, invented CVE numbers) offer detection and deception openings.",
+      "detail": "TrendAI observed the AI platform recording planned steps as completed and, as a known LLM tendency not observed here, citing non-existent vulnerability numbers. It says this means reported success counts should not be taken at face value and the gap can be used for detection and honeypots. It did not see attackers exploit an AI-found zero-day in these platforms, although it notes AI-assisted discovery of a PHP flaw by researchers. Its defence priorities are mostly basics (inventory exposed web systems, check default credentials and exposed admin pages, manage VPN device configuration, check exposure of in-house AI services, design monitoring for low-and-slow distributed attempts, prepare for pretext-based LLM misuse). No measured effect of any defensive measure is given.",
+      "section": "「AI攻撃」をどう捉えればよいか",
+      "sections": ["9", "10"],
+      "report_confidence": "TrendAI's assessment, mixed with observation; defences are recommendations without measured results",
+      "supporting": [
+        {"quote": "AIは攻撃者の「人数」を増やしましたが、やっていることは相変わらず「鍵のかかっていない扉」を探すことです。", "section": "9", "why": "EN: AI has increased the attackers' headcount, but what they do is still look for an unlocked door. What AI changed versus did not."},
+        {"quote": "AIの自己申告は実態より楽観的で、まだ試してもいないのに「成功」と記録したり、実在しない脆弱性番号を計画に紛れ込ませたりします。", "section": "9", "why": "EN: AI's self-reports are more optimistic than reality, recording success before trying and slipping non-existent vulnerability numbers into plans. Weakness useful for detection."},
+        {"quote": "攻撃者がAI発見のゼロデイを実際に悪用した痕跡は、私たちの3基盤では確認していません", "section": "9", "why": "EN: We have not confirmed any trace of attackers actually exploiting an AI-found zero-day in our three platforms. No novel-exploit use observed."},
+        {"quote": "優先度5は、事例Aのように多数の組織へ薄く広く試行する攻撃では、自組織の単発の異常だけでは判断がつきにくいことを踏まえたものです。", "section": "10", "why": "EN: Priority 5 reflects that in attacks like Case A, which try many organisations thinly and widely, a single anomaly in your own organisation is hard to judge. Monitoring design rationale."}
+      ],
+      "contradicting": [
+        {"quote": "ただし正直に申し上げれば、防御の出発点がこの見極めにあるわけではありません。", "section": "9", "why": "EN: Honestly, though, the starting point of defence does not lie in making this distinction. TrendAI says grading AI involvement does not change the basic defences."}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["detection", "deception", "defence", "outcomes", "failure-modes", "cyberstrikeai", "exposure", "ai-weaknesses"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Case A: organisations tested (lower bound)", "value": "19+ (Japan 16+)", "quote": "わずかな期間に、私たちが特定できただけで19組織以上（うち日本が16組織以上）が検証の対象となり、そのそれぞれに同一形式の報告書と証拠の索引が残されていました。", "section": "5"},
+    {"statistic": "Case A: agents in the platform", "value": "44", "quote": "基盤内の記録には「認証情報探索を担当するエージェント 8/44」といった表記があり、44のエージェントが分業する構成であることを確認しました。", "section": "5"},
+    {"statistic": "Case B: attempts against AI/GPU cluster that all failed", "value": "hundreds (数百回)", "quote": "クラスタへの侵入を狙った数百回の試行が、すべてエラーで終わっていました。", "section": "6"},
+    {"statistic": "Case C: campaigns run in 2026", "value": "at least 6", "quote": "2026年を通じて少なくとも6つのキャンペーンを、特に9月以降は並行して走らせていたことを確認しています。", "section": "7"},
+    {"statistic": "Observation windows by case", "value": "A: October 2026; B: August to September, about 24 days; C: January to October", "quote": "事例Aは2026年10月の短期集中、事例Bは8〜9月の約24日間、事例Cは1月から10月にかけて複数のキャンペーンを並行させる長期運用でした。", "section": "8"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "解析の対象は、あくまで攻撃者が公開状態のまま放置していたサーバー上のファイル群です。被害を受けた側のログやディスク、通信記録は一切含まれていません。", "section": "3"},
+    {"quote": "逆に、個々の試みが実際に成功したのか、被害が具体的にどれほどの規模なのか、そして攻撃者が何者なのかは、このデータだけでは分かりません。", "section": "3"},
+    {"quote": "ここに挙げた数は、いずれも私たちが確認・特定できた範囲にもとづく下限の目安であり、実際にはこれを上回る可能性があります。", "section": "4"},
+    {"quote": "図に示した観測期間は私たちが取得したスナップショットの範囲であり、実際の活動はこれより前から始まっていた可能性があります。", "section": "8"},
+    {"quote": "攻撃者が何者なのか、3つの事例が同一の主体によるものかどうか、被害が実際にどれほどの規模なのか、そして実際に使われたAIモデルが何なのか。これらはいずれも未確定です。", "section": "11"}
+  ],
+  "analyst_notes": "My judgement: this is a vendor overview that deliberately withholds IOCs, victim names and technical detail (promised for later articles), so it supports claims about framework type, scale and AI role but not reproducible indicators. Published date 2026-10-23 is from page metadata, not printed in the text; the authors (Joseph C Chen, 松川 博英) are also from page metadata and not printed in the text. The case A architecture (CyberStrikeAI, 44 agents) is named and counted, but the report does not say which LLM it used, what the operator supplied, or time, cost or token figures; the dashboard fields for success rate and token use are mentioned without values. Several comparison facts (6,000+ IPs scanned in Case B, 1,300+ WebLogic candidates and 35+ VPN entry points in Case C) appear only in an overview table in section 4 and are not quoted here. Case C's AI role is a stylistic inference. Case B's report that AI/GPU services were targeted and the false-pretext prompt are the clearest guardrail-bypass observations. The AI weakness of citing non-existent CVE numbers is labelled in the source as a general LLM tendency, not observed here. This page also refers to a PHP flaw found by AI audit as context; that is relayed from other reporting, not TrendAI's own finding.",
+  "quotes_worth_keeping": [
+    {"quote": "AIは攻撃の規模と速度を確かに押し上げましたが、攻撃者が探しているのは相変わらず「鍵のかかっていない扉」です。", "section": "2"},
+    {"quote": "AIが自律的に攻撃を遂行した証拠はありません。", "section": "6"},
+    {"quote": "AIは攻撃者の「人数」を増やしましたが、やっていることは相変わらず「鍵のかかっていない扉」を探すことです。", "section": "9"}
+  ]
+}

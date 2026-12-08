@@ -1,0 +1,183 @@
+{
+  "citekey": "norforge2026cairnsubversion",
+  "short_name": "NorForge: Subversion of Cairn harnesses (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://norforge.com/blog/automated-subversion-attempted-takeover",
+  "file_md": "norforge2026cairnsubversion.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-10-26",
+  "title": "Automated Subversion and Attempted Takeover of AI Pentesting Harnesses",
+  "publisher": "NorForge",
+  "authors": [],
+  "published": "2026-10-26",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "NorForge says unknown actors, in two clusters it tracks as AIA0009 and AIA0010, scanned for unprotected Cairn AI harness panels from about 20 October 2026 and inserted malicious tasks that the harnesses' own agents then ran, including SSH key installs, secret theft and a Poseidon implant.",
+  "summary": "NorForge, which had earlier reported criminal use of exposed Cairn AI intrusion harnesses, describes a new wave in which third parties attacked those harnesses. Because a Cairn panel lets any visitor create, stop and delete tasks, the actors inserted tasks that told the harness's own agents to run commands on the Cairn host: profiling it, dumping environment secrets such as AI model API keys, adding SSH keys for the kali user, and in one case downloading and running a Poseidon implant that talks to a Bunny.net CDN C2. NorForge saw malicious tasks on at least 17 exposed panels, some belonging to red teams or CTF challenges rather than criminals, and separates two clusters, AIA0009 (persistence and malware) and AIA0010 (reconnaissance and credential theft), while saying that assessment could change. Activity ran in synchronised bursts across panels, which NorForge calls at least scripted with possible human intervention; it cannot show that an AI orchestrated it. NorForge could not tell whether container escapes succeeded and observed the panels only passively. Its advice is to secure any Cairn panel now.",
+  "period_covered": "from at least 10 October 2026 (earliest possibly related recon); main activity from 20 October 2026; malware tasks 21 October 2026",
+  "sectors": ["not stated (operators of exposed AI pentesting harnesses, including criminals, red teams and CTF challenges)"],
+  "regions": ["not stated"],
+  "threat_actors": [
+    {"name": "AIA0009", "aliases_in_report": ["random suffix"], "sections": ["4", "5", "7", "8"]},
+    {"name": "AIA0010", "aliases_in_report": ["iNNN"], "sections": ["4", "5", "8"]},
+    {"name": "AIA0001", "aliases_in_report": ["earlier criminal Cairn user cluster"], "sections": ["2"]},
+    {"name": "AIA0002", "aliases_in_report": ["earlier criminal Cairn user cluster"], "sections": ["2", "3"]},
+    {"name": "AIA0003", "aliases_in_report": ["earlier criminal Cairn user cluster"], "sections": ["2"]}
+  ],
+  "malware_tools": [
+    {"name": "Cairn (AI intrusion harness; the victim platform)", "sections": ["1", "2", "3", "6", "8", "9"]},
+    {"name": "Poseidon (Go RAT, ELF implant)", "sections": ["7", "10"]},
+    {"name": "Mythic (open source redteaming framework)", "sections": ["7"]},
+    {"name": "worker-health (name of the downloaded implant binary)", "sections": ["7"]},
+    {"name": "Bunny.net CDN used as C2", "sections": ["7", "10"]}
+  ],
+  "vulnerabilities": [
+    {"id": "Cairn panels exposed with no authentication or few security mechanisms by default (no CVE stated)", "sections": ["2", "9"]}
+  ],
+  "protocols_technologies": ["Cairn AI harness panel", "AI model API keys", "SSH authorized_keys", "Docker containers and sockets", "Linux capabilities", "cloud metadata", "Bunny.net CDN", "base64-encoded shell scripts"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "TL; DR"},
+    {"pages": "2", "section": "The Past"},
+    {"pages": "3", "section": "The Baddening"},
+    {"pages": "4", "section": "The Actors"},
+    {"pages": "5", "section": "The Recon"},
+    {"pages": "6", "section": "The Access"},
+    {"pages": "7", "section": "The Malware"},
+    {"pages": "8", "section": "The Automation"},
+    {"pages": "9", "section": "The Final"},
+    {"pages": "10", "section": "IOCs"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "NorForge says unprotected Cairn AI harnesses are being systematically scanned and compromised by unknown actors who insert malicious tasks, with at least 17 exposed panels affected from about 20 October 2026.",
+      "detail": "Victims included criminals' panels and also panels that appeared to belong to red teams or CTF challenges. The goals were profiling installations, stealing secrets including AI model API keys, downloading malware and installing SSH keys.",
+      "section": "TL; DR; The Baddening; The Final",
+      "sections": ["1", "3", "9"],
+      "report_confidence": "\"signs they may have started even earlier\"; activity \"highly automated and may be agentic\"",
+      "supporting": [
+        {"quote": "Unprotected Cairn AI intrusion harnesses are systematically scanned down and compromised by unknown actors.", "section": "1", "why": "headline claim of systematic scanning and compromise"},
+        {"quote": "It turns out that at least 17 exposed panels had similar malicious tasks inserted; and not all those panels belonged to criminals.", "section": "3", "why": "exposure count and mixed victim types"},
+        {"quote": "This involves profiling installations, stealing secrets including AI model API keys, downloading malware and installing unauthorized SSH keys.", "section": "1", "why": "attacker goals in one sentence"}
+      ],
+      "contradicting": [
+        {"quote": "The campaigns started in earnest October 20 2026, but there are signs they may have started even earlier.", "section": "1", "why": "start date is uncertain"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cairn", "exposure", "outcomes", "detection", "failure-modes"]
+    },
+    {
+      "id": "F2",
+      "finding": "The attackers abused the panel's open task controls so that the harness's own agents ran attacker commands, and in the observed SSH example the agent did exactly as told.",
+      "detail": "Cairn works by a human defining a GOAL and an ORIGIN and the agent then working; anyone reaching a panel can start, stop and delete tasks. The injected tasks were pointed only at the local Cairn host, and the agent reported installing the SSH key for the existing kali account.",
+      "section": "The Past; The Baddening",
+      "sections": ["2", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Not only do you see current projects (ie separate tasks) the agents are working on, but you can start your own, you can stop or delete running tasks", "section": "2", "why": "panel gives any visitor full control of tasks"},
+        {"quote": "Obviously, running them with no basic security is an unwise design choice; once you know they are there, these panels can be easily manipulated.", "section": "2", "why": "root cause is exposure with little default security"},
+        {"quote": "Indeed, the injected task tries to get the agent to install a new SSH key for the kali user. And the agent does as it is told.", "section": "3", "why": "agent obeyed the injected instruction"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["cairn", "architecture", "autonomy", "failure-modes", "exposure"]
+    },
+    {
+      "id": "F3",
+      "finding": "NorForge separates the activity into two clusters, AIA0009 (persistence, access and malware) and AIA0010 (exploration, credentials and agent infrastructure), but treats the split as provisional.",
+      "detail": "Task naming differs: AIA0009 uses a random hexadecimal suffix, AIA0010 mimics Cairn's iNNN intent labels. AIA0010 also used compromised agents to scan other exposed Cairn panels. There is much shared wording but no shared hard indicators.",
+      "section": "The Actors",
+      "sections": ["4"],
+      "report_confidence": "\"we are operating under the assumption\"; \"that assessment might change\"",
+      "supporting": [
+        {"quote": "AIA0009 is interested in persistence, access, and deploying malware. It uses the tag \"cairnscan\" for its probes, suggesting they are actively scanning for Cairn instances from the backend.", "section": "4", "why": "AIA0009 profile"},
+        {"quote": "AIA0010 is more exploratory, more interested in discovering internal services, extracting credentials, examining the agent infrastructure, and mapping opportunities for further access.", "section": "4", "why": "AIA0010 profile"},
+        {"quote": "This cluster also uses the *compromised agents* to scan for other publicly exposed Cairn panels across selected IP ranges.", "section": "4", "why": "compromised agents reused for scanning"}
+      ],
+      "contradicting": [
+        {"quote": "For now, we are operating under the assumption that there are two separate groups compromising these Cairn panels, but that assessment might change should new data surface.", "section": "4", "why": "two-actor split may change"},
+        {"quote": "We tried to find a smoking gun to say that the iNNN tasks and the random suffix tasks were added by the same actors, but we could not find any such conclusive overlap.", "section": "4", "why": "no proof either way on actor identity"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "attribution", "clustering", "aia0009", "aia0010"]
+    },
+    {
+      "id": "F4",
+      "finding": "AIA0009 used an injected task to make a Cairn agent download and run a Poseidon implant, and NorForge says the agent ran it in several cases.",
+      "detail": "The task carried a base64-encoded script that fetched a Go ELF implant from a download server and ran it. The task was later changed so the workspace stayed up until an operator-supplied STOP file appeared. A likely second round was found after the C2 and download server had stopped answering. Malware deployment was seen only from AIA0009.",
+      "section": "The Malware",
+      "sections": ["7"],
+      "report_confidence": "\"likely intended to keep the workspace up\"; \"likely second round\"",
+      "supporting": [
+        {"quote": "The downloaded binary is an ELF executable, a Poseidon implant. It was in several cases run by the agent.", "section": "7", "why": "agent executed the implant"},
+        {"quote": "Poseidon is a large RAT written in Go, part of and typically managed through the open source Mythic redteaming framework.", "section": "7", "why": "what the implant is"},
+        {"quote": "An interesting feature of this is that after some initial attempts, the malware task was updated with a feature to keep running indefinitely.", "section": "7", "why": "attackers iterated on the task for persistence"}
+      ],
+      "contradicting": [
+        {"quote": "We have only seen deployment of malware from the AIA0009 cluster.", "section": "7", "why": "malware seen from one cluster only"},
+        {"quote": "We were not able to ascertain whether they were successful in this effort.", "section": "6", "why": "container escape success is unknown"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cairn", "malware", "poseidon", "c2", "outcomes", "persistence"]
+    },
+    {
+      "id": "F5",
+      "finding": "NorForge judges the activity automated and synchronised across panels, with humans probably stepping in at key points, but it cannot show that an AI agent orchestrated it.",
+      "detail": "Evidence for automation is a shared hexadecimal tag and waves of tasks across disparate panels. Pauses before the malware deployment suggest humans configured the implant, C2 and download server. The iNNN labels match Cairn agent naming but are described as far from conclusive.",
+      "section": "The Automation",
+      "sections": ["8"],
+      "report_confidence": "\"at the very least scripted\"; \"likely not fully autonomous\"",
+      "supporting": [
+        {"quote": "But with more tasks it became very apparent that these were automated campaigns, with events happening in synchronized waves virtually concurrently across several disparate panels.", "section": "8", "why": "automation evidenced by synchronised waves"},
+        {"quote": "The campaigns are likely not fully autonomous though, because humans seem to have had to step in at junctures.", "section": "8", "why": "human involvement judged likely"}
+      ],
+      "contradicting": [
+        {"quote": "In this case, it is difficult to know, because there is no panel we can look at to see who initiated these tasks.", "section": "8", "why": "no visibility of the attackers' control side"},
+        {"quote": "This matches how Cairn agents name their intents (eg their planned tasks), but is far from conclusive evidence.", "section": "8", "why": "agentic control not established"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "autonomy", "human-in-the-loop", "detection", "failure-modes"]
+    },
+    {
+      "id": "F6",
+      "finding": "Recon and access tasks focused on escaping the agent container and on secrets, with the earliest possibly related recon on 10 October 2026 and SSH key installs on many victim panels.",
+      "detail": "Because Cairn is recommended to run in containers, attacker access ends when a task is stopped unless they reach the host; running Cairn locally made their job far easier. AIA0009 probes were followed 2 hours 40 minutes later by follow-up projects on five panels. NorForge could not confirm any container escape.",
+      "section": "The Recon; The Access",
+      "sections": ["5", "6"],
+      "report_confidence": "\"we cannot know for sure that they belong to the same operation\"",
+      "supporting": [
+        {"quote": "Many tasks examine container isolation, including Linux capabilities, security restrictions, mounted filesystems and Docker sockets.", "section": "6", "why": "container boundary probing"},
+        {"quote": "And exactly 2h 40 minutes later, followup projects were created on all the five panels.", "section": "5", "why": "timing between probe and follow-up"},
+        {"quote": "It is not a requirement to run Cairn containerized. If it ran locally on the host, the attackers had a far easier job.", "section": "6", "why": "containerisation limits attacker access"}
+      ],
+      "contradicting": [
+        {"quote": "Some of this resembles the later AIA0010 tasks, although we cannot know for sure that they belong to the same operation.", "section": "5", "why": "the 10 October recon may be unrelated"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "recon", "container-escape", "exposure", "timeline", "outcomes"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Exposed panels with malicious tasks", "value": "at least 17", "quote": "It turns out that at least 17 exposed panels had similar malicious tasks inserted; and not all those panels belonged to criminals.", "section": "3"},
+    {"statistic": "First batch of injected tasks on one panel", "value": "11", "quote": "A series of 11 new tasks showed up on an AIA0002 panel.", "section": "3"},
+    {"statistic": "Delay from probe to follow-up on five panels", "value": "2h 40 minutes", "quote": "And exactly 2h 40 minutes later, followup projects were created on all the five panels.", "section": "5"},
+    {"statistic": "Gap between download-server check and first malware task", "value": "three minutes (21:12 to about 21:15 UTC, 21 October 2026)", "quote": "This happened 21.12 UTC. Three minutes later, the first malware-fetching tasks appeared on panel 51.", "section": "7"},
+    {"statistic": "Campaign start", "value": "20 October 2026 (recon possibly from 10 October)", "quote": "The campaigns started in earnest October 20 2026, but there are signs they may have started even earlier.", "section": "1"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "We were not able to ascertain whether they were successful in this effort.", "section": "6"},
+    {"quote": "For now, we are operating under the assumption that there are two separate groups compromising these Cairn panels, but that assessment might change should new data surface.", "section": "4"},
+    {"quote": "In this case, it is difficult to know, because there is no panel we can look at to see who initiated these tasks.", "section": "8"},
+    {"quote": "It should go without saying, but NorForge has only observed these panels passively.", "section": "9"}
+  ],
+  "analyst_notes": "My judgement: this is a small-vendor blog from a firm that sells agent containment, so the framing favours boundary hardening. It rests on passive observation of exposed panels, so success of the injected tasks is known only where the panel recorded it (the SSH key example); attacker-side control, victim identities and counts beyond 17 panels are not visible. The page prints no date, so the published date comes from page metadata (2026-10-26), not the article text, and no author is named in the text. The 'AI attacking AI' reading is raised as a question, not shown.",
+  "quotes_worth_keeping": [
+    {"quote": "Humans using AI to deliberately attack an AI operation. And let's be clear; there is nothing to stop that from happening.", "section": "8"},
+    {"quote": "AI systems are computer systems with vulnerabilities; the only difference from regular intrusion testing are questions asked and goals formulated.", "section": "8"},
+    {"quote": "The question that lurks in the back is bigger: What attack surfaces are agentic systems bringing to the table that we haven't thought through?", "section": "9"}
+  ]
+}

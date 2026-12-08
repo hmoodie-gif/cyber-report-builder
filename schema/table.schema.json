@@ -1,0 +1,183 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/hmoodie-gif/report-builder/main/schema/table.schema.json",
+ "title": "Report Builder table",
+ "description": "A reference table: in a pack's extracted data, an imported pack file, or a runtime builder's tables/<name> document (PACK-SPEC.md, \"Tables\"). Every row has as many cells as there are columns (JSON Schema can't say this; the page leaves a row of the wrong width out). This file is the published contract (schema/, #51). The page's own readers (rtCard, rtTable, rtManifest, sanitize in engine/template.html) and validate_pack.py follow the same rules, and tests/test_schema.py holds all three to the same answers on tests/fixtures/schema/. Where the page can read a document that breaks a rule here, it drops or shortens the part named and says why with a reason code (schema/reasons.json). Lengths count characters as JavaScript does (UTF-16 code units).",
+ "type": "object",
+ "required": [
+  "columns",
+  "rows"
+ ],
+ "properties": {
+  "v": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1,
+   "description": "Format version of tables/*; missing means 1. A table from a newer builder is not shown."
+  },
+  "columns": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 300
+     }
+    }
+   }
+  },
+  "rows": {
+   "type": "array",
+   "maxItems": 3000,
+   "items": {
+    "type": "object",
+    "required": [
+     "cells"
+    ],
+    "properties": {
+     "cells": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 4000
+        },
+        {
+         "type": "object",
+         "properties": {
+          "t": {
+           "type": "string",
+           "maxLength": 4000
+          },
+          "sub": {
+           "type": "string",
+           "maxLength": 2000
+          },
+          "cls": {
+           "type": "string",
+           "pattern": "^[a-z][a-z-]{0,15}$"
+          },
+          "pill": {
+           "enum": [
+            "ok",
+            "mid",
+            "no"
+           ]
+          },
+          "title": {
+           "type": "string",
+           "maxLength": 300
+          },
+          "link": {
+           "type": "string",
+           "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\s\\\"'<>]+$",
+           "maxLength": 2000,
+           "description": "An http or https link. Any other link is left out when the page reads it."
+          }
+         },
+         "description": "q, strong and faint style the cell when true."
+        }
+       ]
+      }
+     },
+     "open": {
+      "type": "string",
+      "pattern": "^(?=.{1,64}$)[A-Za-z0-9](?:[A-Za-z0-9._:-]| (?=[A-Za-z0-9._:-]))*$",
+      "description": "The card a row opens."
+     },
+     "search": {
+      "type": "string",
+      "maxLength": 4000
+     },
+     "tags": {
+      "type": "object",
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "enum": [
+          null,
+          "",
+          false,
+          0
+         ]
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "array",
+         "maxItems": 60,
+         "items": {
+          "type": "string"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "filters": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$"
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "options": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "required": [
+        "k"
+       ],
+       "properties": {
+        "k": {
+         "type": "string",
+         "maxLength": 200,
+         "minLength": 1
+        },
+        "label": {
+         "type": "string",
+         "maxLength": 200
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "intro": {
+   "type": "string",
+   "maxLength": 400
+  },
+  "search": {
+   "type": "string",
+   "maxLength": 120
+  },
+  "cls": {
+   "type": "string",
+   "pattern": "^[a-z][a-z-]{0,15}$"
+  }
+ },
+ "additionalProperties": true
+}

@@ -1,0 +1,68 @@
+{
+ "frame": {
+  "x": 10,
+  "y": 20
+ },
+ "items": [
+  {
+   "uid": "c1",
+   "kind": "card",
+   "ref": "INC-1",
+   "x": -320,
+   "y": 380,
+   "text": "Loose card text"
+  },
+  {
+   "uid": "c2",
+   "kind": "sticky",
+   "text": "Maybe lead with this?",
+   "colour": "blue",
+   "w": 240,
+   "x": -560,
+   "y": 200
+  },
+  {
+   "uid": "c3",
+   "kind": "title",
+   "text": "A title idea",
+   "x": -560,
+   "y": -40
+  },
+  {
+   "uid": "c4",
+   "kind": "visual",
+   "title": "Map",
+   "goal": "Where",
+   "instructions": "A map",
+   "x": 0,
+   "y": 900
+  }
+ ],
+ "groups": [
+  {
+   "id": "g-1",
+   "label": "Access vectors",
+   "colour": "purple",
+   "x": -1120,
+   "y": -40,
+   "w": 1040,
+   "h": 430
+  }
+ ],
+ "sections": [
+  {
+   "id": "k9",
+   "title": "Alternative opening",
+   "x": -1500,
+   "y": 500,
+   "elements": [
+    {
+     "uid": "e1",
+     "kind": "note",
+     "text": "Lead with the plant"
+    }
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-08T06:05:52.156Z"
+}

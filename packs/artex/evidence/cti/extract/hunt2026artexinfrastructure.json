@@ -1,0 +1,266 @@
+{
+  "citekey": "hunt2026artexinfrastructure",
+  "short_name": "Hunt.io: ARTEX infrastructure behind Korean bank breaches (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://hunt.io/blog/artex-south-korea-bank-infrastructure",
+  "file_md": "hunt2026artexinfrastructure.md",
+  "file_pdf": "n/a (web clipping)",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-11-04",
+  "title": "ARTEX Exposed: Mapping the Infrastructure Behind the South Korean Bank Breaches",
+  "publisher": "Hunt.io",
+  "authors": [],
+  "published": "2026-11-04",
+  "published_page": "n/a (date from clipper metadata; the clipped text shows 'Published on' with no date)",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Hunt.io found a second, exposed Hong Kong jump server tied by credentials and scripts to the published ARTEX console host, showing Claude Code routed to DeepSeek, GLM and Grok backends, 19 custom agent skills, proxy and exploitation tooling, and hunting pivots that surface more than 1,300 ARTEX-tagged IPs.",
+  "summary": "Hunt.io extends CrowdStrike's public ARTEX indicators with a second host, 23.248.226[.]250, a Hong Kong jump server whose exposed open directory holds a credentials file naming the ARTEX console host 38.244.50[.]120 as its jump host, plus three SSH tunnel and sync scripts pointing at it. The exposed files show the operator ran Claude Code, not talking to Anthropic, but routed through local shims and Claude Code Router to DeepSeek via the xcai[.]pro reseller, with GLM and Grok also configured. Nineteen custom agent skills cover recon, web injection, WAF bypass, authentication testing, payment-logic (IDOR-style) testing and cloud-phone and APK work. The same infrastructure held a FOFA client, a rotating proxy service also named by other vendors, a staged JNDI/LDAP remote code execution rig with DNSLog callbacks, and cryptocurrency, Linux exploit and mobile artefacts whose link to the Korean breaches Hunt.io says is unconfirmed. Hunt.io then shows three hunting pivots (certificate issuer, malware classification, console title) and AttackCapture searches that return 19 to 1,303 candidate ARTEX hosts, and closes by saying independent validation is still needed.",
+  "period_covered": "Infrastructure observations from August to October 2026, tied to breaches between late September and early October 2026",
+  "sectors": ["financial services (South Korean banks, loan and inquiry services)", "cryptocurrency exchanges (recovered artefacts only)"],
+  "regions": ["South Korea", "Hong Kong", "United States", "China"],
+  "threat_actors": [
+    {"name": "unknown, financially motivated threat actor (as reported by CrowdStrike)", "aliases_in_report": ["single Chinese-speaking individual"], "sections": ["1", "3"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "12", "13", "14", "15", "16", "17", "18.1", "18.2", "22"]},
+    {"name": "Claude Code", "sections": ["2", "6", "7"]},
+    {"name": "Claude Code Router (CCR)", "sections": ["6"]},
+    {"name": "ds-models-shim.py", "sections": ["6"]},
+    {"name": "xcai-effort-shim.py", "sections": ["6"]},
+    {"name": "Gemini2API", "sections": ["4"]},
+    {"name": "Tinyproxy", "sections": ["4"]},
+    {"name": "local-boot.sh, tunnel-watchdog.sh, sync-memory.sh", "sections": ["5"]},
+    {"name": "sshpass", "sections": ["5"]},
+    {"name": "sing-box", "sections": ["5"]},
+    {"name": "Dufs", "sections": ["5"]},
+    {"name": "fofa2.py (FOFA client)", "sections": ["9"]},
+    {"name": "proxypool.py, proxypool_enum.py", "sections": ["9"]},
+    {"name": "LDAPRefServer.java, LDAP2.java, Exploit.class (UnboundID LDAP SDK)", "sections": ["10"]},
+    {"name": "mux.py", "sections": ["10"]},
+    {"name": "x.js, x.sh, relay.py, server.py, tg.py, recv.py", "sections": ["11"]},
+    {"name": "les.sh (Linux exploit suggester)", "sections": ["11"]},
+    {"name": "Android KernelPatch tools", "sections": ["11"]},
+    {"name": "payload-dumper-go.exe", "sections": ["11"]},
+    {"name": "Impacket", "sections": ["18.1", "18.2"]},
+    {"name": "smbls.py, splenum.py, winregread.py, winrm_ntlm.py, wtest.py", "sections": ["18.1"]},
+    {"name": "Godzilla webshell generator", "sections": ["18.2"]},
+    {"name": "Chisel", "sections": ["18.2"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2022-2588", "sections": ["11"]},
+    {"id": "CVE-2025-5054", "sections": ["11"]},
+    {"id": "cve3493 (binary name; CVE association unconfirmed by the report)", "sections": ["11"]},
+    {"id": "iOS proof-of-concept identifier 65343 (use-after-free related source)", "sections": ["11"]},
+    {"id": "insecure direct object reference (IDOR) in payment/cash-in logic", "sections": ["7"]},
+    {"id": "JNDI/LDAP remote code execution chain (no CVE named)", "sections": ["10"]}
+  ],
+  "protocols_technologies": ["Claude Code", "Claude Code Router", "DeepSeek API", "Zhipu AI GLM", "Grok", "Gemini2API", "OpenAI-compatible relay", "SSH reverse tunnels", "sing-box", "Tinyproxy", "Webshare proxies", "FOFA", "JNDI/LDAP", "UnboundID LDAP SDK", "DNSLog", "TLS certificates", "SMB", "WinRM", "Telegram bots", "Android ADB and cloud phones", "EDL firmware", "Backblaze B2", "Hunt.io AttackCapture and HuntSQL"],
+  "attack_techniques": [
+    {"id": "T1595", "name": "Active Scanning", "sections": ["20"]},
+    {"id": "T1190", "name": "Exploit Public-Facing Application", "sections": ["18.2", "20"]},
+    {"id": "T1059", "name": "Command and Scripting Interpreter", "sections": ["18.2", "20"]},
+    {"id": "T1053", "name": "Scheduled Task/Job", "sections": ["18.2", "20"]},
+    {"id": "T1552.001", "name": "Unsecured Credentials: Credentials in Files", "sections": ["20"]},
+    {"id": "T1021.004", "name": "Remote Services: SSH", "sections": ["20"]},
+    {"id": "T1090", "name": "Proxy", "sections": ["18.2", "20"]},
+    {"id": "T1105", "name": "Ingress Tool Transfer", "sections": ["18.2", "20"]},
+    {"id": "T1005", "name": "Data from Local System", "sections": ["20"]},
+    {"id": "T1567", "name": "Exfiltration Over Web Service", "sections": ["20"]},
+    {"id": "T1068", "name": "Exploitation for Privilege Escalation", "sections": ["20"]},
+    {"id": "T1078", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1027", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1505.003", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1046", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1550.002", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1021.002", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1572", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1110", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1021.003", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1059.006", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1041", "name": "not printed (ID only, in host table)", "sections": ["18.2"]},
+    {"id": "T1098", "name": "not printed (ID only, in host table)", "sections": ["18.2"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "ARTEX Exposed: Mapping the Infrastructure Behind the South Korean Bank Breaches"},
+    {"pages": "2", "section": "Key Takeaways"},
+    {"pages": "3", "section": "Background and Campaign Overview"},
+    {"pages": "4", "section": "Infrastructure Discovery and Initial Pivoting"},
+    {"pages": "5", "section": "Evidence Linking the Exposed Infrastructure to ARTEX"},
+    {"pages": "6", "section": "AI Model Routing and Runtime Configuration"},
+    {"pages": "7", "section": "Custom Agent Skills and Operational Workflows"},
+    {"pages": "8", "section": "Reconnaissance Tooling and Staged RCE Exploitation"},
+    {"pages": "9", "section": "FOFA Access Through a Third-Party API"},
+    {"pages": "10", "section": "JNDI/LDAP Exploitation Infrastructure"},
+    {"pages": "11", "section": "Recovered Tooling and Payloads: Exchange Access and Mobile Device Operations"},
+    {"pages": "12", "section": "Hunting ARTEX Infrastructure with Hunt.io"},
+    {"pages": "13", "section": "Certificate-Based Infrastructure Hunting"},
+    {"pages": "14", "section": "Hunting ARTEX Through Malware Classification"},
+    {"pages": "15", "section": "Geographic Distribution of ARTEX-Tagged IP Addresses"},
+    {"pages": "16", "section": "Expanding the Search to Localized Title Variants"},
+    {"pages": "17", "section": "Hunting ARTEX Open Directories via AttackCapture"},
+    {"pages": "18.1", "section": "Validating an Individual Result"},
+    {"pages": "18.2", "section": "Validating an Individual Result (part 2)"},
+    {"pages": "19", "section": "Mitigation and Defensive Recommendations"},
+    {"pages": "20", "section": "MITRE ATT&CK Matrix"},
+    {"pages": "21", "section": "Indicator of Compromise (IOC) table"},
+    {"pages": "22", "section": "Conclusion"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "A second exposed open directory at 23.248.226[.]250 acts as a Hong Kong-based jump server for the published ARTEX console host 38.244.50[.]120.",
+      "detail": "Hunt.io found it by searching AttackCapture for the CrowdStrike IOC; a .secrets file on 23.248.226[.]250:18099 sets JUMPHOST=38.244.50.120 with root credentials, and three SSH tunnel and sync scripts on the same host point at it. This extends the public IOC set beyond CrowdStrike's console host, nine proxies and xcai[.]pro.",
+      "section": "Evidence Linking the Exposed Infrastructure to ARTEX",
+      "sections": ["1", "2", "4", "5"],
+      "report_confidence": "not stated as a confidence level; Hunt.io calls the jump-host configuration 'the most direct link' and says the credential-file evidence 'is corroborated by three shell scripts'",
+      "supporting": [
+        {"quote": "The most direct link between 23.248.226[.]250 and the published ARTEX IOC is the jump-host configuration recovered from the exposed directory at 23.248.226[.]250:18099.", "section": "5", "why": "Names the credential configuration as the core link"},
+        {"quote": "All three reference 38.244.50[.]120 and use sshpass to supply a password for SSH-based operations targeting the remote root account.", "section": "5", "why": "Scripts on the jump host connect to the console host"},
+        {"quote": "The code search returned 13 matching results, including configuration files containing hardcoded credential references, scripts suggesting remote file synchronization, and commands designed to download and execute remote scripts.", "section": "4", "why": "Search for the CrowdStrike IP surfaced the second host's files"}
+      ],
+      "contradicting": [
+        {"quote": "Further validation against independent telemetry and threat intelligence will be necessary to establish the full scope of the infrastructure and its relationship to the reported activity.", "section": "22", "why": "Report says its link to the breaches still needs validation"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["infrastructure", "jump-server", "ioc-extension", "open-directory", "attribution"]
+    },
+    {
+      "id": "F2",
+      "finding": "The operator's agent harness was Claude Code itself, routed away from Anthropic's API through local shims and Claude Code Router to DeepSeek via xcai[.]pro, with Zhipu GLM and Grok also configured.",
+      "detail": ".claude.json shows Claude Code 2.1.221 with 510 startups since 4 August 2026; ds-models-shim.py fakes the /v1/models list for DeepSeek and xcai-effort-shim.py injects a reasoning_effort field. Hunt.io says this multi-model setup is consistent with, and a plausible explanation for, CrowdStrike's observation of several LLM backends.",
+      "section": "AI Model Routing and Runtime Configuration",
+      "sections": ["2", "5", "6"],
+      "report_confidence": "'providing evidence of a multi-model setup consistent with the reported use of alternative AI services'; 'offers a plausible explanation for CrowdStrike's observation'",
+      "supporting": [
+        {"quote": "A state file named .claude.json confirms that the harness is Claude Code itself, running base version 2.1.221, with 510 recorded startups since August 4, 2026.", "section": "6", "why": "Identifies the agent harness and its usage level"},
+        {"quote": "The Gemini user path is Claude Code to CCR on port 3456, then to xcai at direct[.]xcai[.]pro, and finally to DeepSeek.", "section": "6", "why": "Operator's own routing description via the reseller domain"},
+        {"quote": "A ZAI_KEY entry in the available file provides access to Zhipu AI's GLM models, while a tunnel defined in local-boot.sh is explicitly named grok2api.", "section": "5", "why": "Shows GLM and Grok backends configured on the same host"}
+      ],
+      "contradicting": [
+        {"quote": "This architecture offers a plausible explanation for CrowdStrike's observation that multiple LLM backends were active within the same campaign.", "section": "5", "why": "Link to CrowdStrike's observation framed as plausible, not confirmed"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["llm-routing", "claude-code", "deepseek", "glm", "grok", "ai-tooling"]
+    },
+    {
+      "id": "F3",
+      "finding": "The operator wrote 19 custom Claude Code skills covering recon, web injection, WAF bypass, authentication testing, payment-logic testing, APK work and cloud-phone operations.",
+      "detail": "A payment-logic skill sat beside a file of three self-registered accounts with JWTs for a cash-in deposit API, which Hunt.io says is consistent with testing for IDOR flaws, a technique Genians and CrowdStrike described in attacks on Korean loan and inquiry services.",
+      "section": "Custom Agent Skills and Operational Workflows",
+      "sections": ["2", "7"],
+      "report_confidence": "'This setup is consistent with an approach to testing for insecure direct object reference (IDOR) vulnerabilities'",
+      "supporting": [
+        {"quote": "The same .claude.json file records usage counts for 19 custom Claude Code skills, which are reusable instruction sets written by the operator for the agent.", "section": "7", "why": "Source and count of the custom skills"},
+        {"quote": "The payment-logic skill is particularly notable because a file named .secrets-cashin-test-accounts was found alongside it.", "section": "7", "why": "Ties payment-testing skill to recovered test accounts"},
+        {"quote": "Genians and CrowdStrike have described similar techniques in connection with attacks against Korean loan and inquiry services.", "section": "7", "why": "Links technique to Korean finance attacks via other vendors"}
+      ],
+      "contradicting": [
+        {"quote": "A source comment describes the accounts as part of an authorized, self-built test dated September 12, 2026.", "section": "7", "why": "Operator's own comment frames it as authorised testing"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["agent-skills", "payment-logic", "idor", "mobile", "financial-sector"]
+    },
+    {
+      "id": "F4",
+      "finding": "Recon tooling on the jump host included a FOFA client using a third-party API and scripts that enumerate a rotating proxy service at 154.201.79[.]246:443, an address other vendors also list as proxy infrastructure.",
+      "detail": "fofa2.py queried fofoapi.com after the operator's paid FOFA membership lapsed; proxypool scripts test Default.customerNNN identities and found 79 unique exit IPs in the first 100 identities. CrowdStrike, ThreatBook and Cybersecurity News also name 154.201.79[.]246.",
+      "section": "Reconnaissance Tooling and Staged RCE Exploitation",
+      "sections": ["2", "8", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The scripts proxypool.py and proxypool_enum.py manage and enumerate a rotating proxy service exposed at 154.201.79[.]246:443.", "section": "9", "why": "Identifies the proxy service and the scripts"},
+        {"quote": "The initial sample reportedly contained 79 unique exit IP addresses among the first 100 identities tested.", "section": "9", "why": "Quantifies the exit IP pool behind one endpoint"},
+        {"quote": "The address 154.201.79[.]246 is also identified as a proxy-related indicator in reporting by CrowdStrike, ThreatBook, and Cybersecurity News.", "section": "9", "why": "Overlap with other vendors' campaign indicators"}
+      ],
+      "contradicting": [
+        {"quote": "This suggests that the operator had previously relied on a paid FOFA membership and had switched to an alternative access method.", "section": "9", "why": "FOFA history is inferred from a code comment"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["reconnaissance", "fofa", "proxy", "ioc-overlap"]
+    },
+    {
+      "id": "F5",
+      "finding": "A second open directory on the jump host, port 8001, held a staged JNDI/LDAP remote code execution rig that confirms execution through DNSLog callbacks.",
+      "detail": "LDAPRefServer.java and LDAP2.java serve javaNamingReference objects pointing to an Exploit.class that runs id, hostname and uname -a and leaks output to u6ud2s.dnslog.cn; mux.py shares one port between HTTP and LDAP. Logs show the chain staged and retrieved on 5 October 2026 at 03:42 UTC.",
+      "section": "JNDI/LDAP Exploitation Infrastructure",
+      "sections": ["2", "10"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "According to the associated logs, the chain was staged and retrieved on October 5, 2026, at 03:42 UTC.", "section": "10", "why": "Dates the staging and retrieval of the chain"},
+        {"quote": "Its static initializer invokes system commands, including id, hostname, and uname -a, and also attempts to read /etc/hostname.", "section": "10", "why": "Shows what the payload executes on a target"},
+        {"quote": "This mechanism is designed to confirm command execution through an out-of-band DNS interaction.", "section": "10", "why": "Explains the DNSLog callback purpose"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["exploitation", "jndi", "ldap", "rce", "out-of-band"]
+    },
+    {
+      "id": "F6",
+      "finding": "Cryptocurrency-exchange, Linux exploitation and mobile-device artefacts were also recovered from the two hosts, but Hunt.io says their direct link to the South Korean breaches is unconfirmed.",
+      "detail": "Artefacts include YIIMP admin-session and withdrawal scripts, BlocPalX files, CVE-2022-2588 and CVE-2025-5054 exploit builds, iOS probe sources, Android firmware utilities and cloud-phone keys from 38.244.50[.]120:8000 and 23.248.226[.]250:8907.",
+      "section": "Recovered Tooling and Payloads: Exchange Access and Mobile Device Operations",
+      "sections": ["2", "11"],
+      "report_confidence": "'their direct relationship to the reported South Korean breaches remains unconfirmed'",
+      "supporting": [
+        {"quote": "The files recovered from 38.244.50[.]120:8000 and from 23.248.226[.]250:8907 contained a diverse collection of scripts, binaries, source files, and configuration artifacts associated with cryptocurrency-exchange access, Linux exploitation, and mobile-device operations.", "section": "11", "why": "Locates and categorises the recovered artefacts"},
+        {"quote": "The second concerns Linux exploitation and mobile-device research, including kernel exploit builds, iOS proof-of-concept source files, Android firmware utilities, and cloud-phone tooling.", "section": "11", "why": "Describes the exploitation and mobile artefact group"}
+      ],
+      "contradicting": [
+        {"quote": "Cryptocurrency, Linux exploitation, and mobile-device artifacts were also recovered, but their direct relationship to the reported South Korean breaches remains unconfirmed.", "section": "2", "why": "Report does not tie these artefacts to the breaches"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cryptocurrency", "privilege-escalation", "mobile", "unconfirmed-link"]
+    },
+    {
+      "id": "F7",
+      "finding": "Hunt.io's certificate, malware-classification and HTTP-title pivots return 19 to about 1,303 candidate ARTEX hosts across 30 countries, and AttackCapture searches surface exposed ARTEX operator toolkits.",
+      "detail": "The ARTEX-issuer certificate returns 19 IPs, the ARTEX malware tag 1,303 and the console title about 1,300; title variants exist in seven languages including Korean. Example hosts in Seoul and Hong Kong expose an ARTEX panel beside SMB, webshell and CAPTCHA-bypass toolkits, one writing artex_probe_11876.txt.",
+      "section": "Hunting ARTEX Infrastructure with Hunt.io",
+      "sections": ["2", "12", "13", "14", "15", "16", "17", "18.1", "18.2", "22"],
+      "report_confidence": "candidates only: 'expanded the set of candidates for ARTEX infrastructure'; 'complementary methods for identifying potentially related hosts'",
+      "supporting": [
+        {"quote": "The malware classification query returned 1,303 distinct IP addresses, while certificate and title searches offered complementary methods for identifying potentially related hosts.", "section": "22", "why": "Headline hunt result and framing as potential relations"},
+        {"quote": "The returned titles include English, Chinese, Korean, Japanese, Russian, Portuguese, and Vietnamese variants.", "section": "16", "why": "Shows localised console variants in circulation"},
+        {"quote": "The artex_probe_11876.txt filename provides an additional, direct textual association with ARTEX.", "section": "18.2", "why": "Direct textual ARTEX link in an exposed toolkit"}
+      ],
+      "contradicting": [
+        {"quote": "This method is precise but limited to hosts that expose a matching certificate. Systems using a different certificate will not appear in these results.", "section": "13", "why": "Certificate pivot misses hosts with other certificates"},
+        {"quote": "These figures describe the country attribution of the observed IP addresses, not necessarily the physical location of the operator.", "section": "15", "why": "Country counts do not locate the operator"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["threat-hunting", "pivoting", "certificates", "http-title", "open-directory"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Victims of the Korean breaches (secondary, from linked reporting)", "value": "approximately 66,000 to 67,000 individuals and around 2,200 corporations", "quote": "...experienced data breaches involving internet-facing peripheral systems. Approximately 66,000 to 67,000 individuals and around 2,200 corporations", "section": "3"},
+    {"statistic": "Open ports on ARTEX console host 38.244.50[.]120", "value": "15", "quote": "Our solution lists 15 open ports, including SSH on ports 22 and 8443, HTTPS on port 443, and several HTTP services on nonstandard ports.", "section": "4"},
+    {"statistic": "Files in open directory on 38.244.50[.]120:8000", "value": "23 files, 6.69 MB", "quote": "...platform reports 23 files totaling 6.69 MB, with no subdirectories.", "section": "4"},
+    {"statistic": "Files in jump-host open directory 23.248.226[.]250:18099", "value": "42 files, 2 subdirectories, 105 MB", "quote": "...exposes a directory containing 42 files across 2 subdirectories, with a total reported size of 105 MB.", "section": "4"},
+    {"statistic": "Claude Code startups recorded", "value": "510 since 4 August 2026", "quote": "A state file named .claude.json confirms that the harness is Claude Code itself, running base version 2.1.221, with 510 recorded startups since August 4, 2026.", "section": "6"},
+    {"statistic": "Custom Claude Code skills", "value": "19", "quote": "The same .claude.json file records usage counts for 19 custom Claude Code skills, which are reusable instruction sets written by the operator for the agent.", "section": "7"},
+    {"statistic": "Unique proxy exit IPs", "value": "79 in first 100 identities", "quote": "The initial sample reportedly contained 79 unique exit IP addresses among the first 100 identities tested.", "section": "9"},
+    {"statistic": "IPs with ARTEX-issued TLS certificate", "value": "19", "quote": "...returned 19 distinct IP addresses, including 38.244.50[.]120. This method is precise but limited to hosts that expose a matching certificate.", "section": "13"},
+    {"statistic": "IPs tagged ARTEX by malware classification", "value": "1,303", "quote": "...returned 1,303 distinct IP addresses. The difference demonstrates the broader coverage of Hunt.io's ARTEX classification compared with a single certificate attribute.", "section": "14"},
+    {"statistic": "Countries with ARTEX-tagged IPs", "value": "30 (US, then China and Hong Kong)", "quote": "...shows 30 different countries having ARTEX infrastructure. The United States accounts for the largest number of IP addresses, followed by China and Hong Kong.", "section": "15"},
+    {"statistic": "IPs matching ARTEX console title", "value": "approximately 1,300", "quote": "...returned approximately 1,300 unique IP addresses. It suggests that the title-based search has broad coverage in the observed dataset.", "section": "15"},
+    {"statistic": "ARTEX console title variants", "value": "21 strings, 19 potentially relevant", "quote": "...returned 21 distinct title strings, of which 19 were identified as potentially relevant ARTEX console variants during the analysis.", "section": "16"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Cryptocurrency, Linux exploitation, and mobile-device artifacts were also recovered, but their direct relationship to the reported South Korean breaches remains unconfirmed.", "section": "2"},
+    {"quote": "This method is precise but limited to hosts that expose a matching certificate. Systems using a different certificate will not appear in these results.", "section": "13"},
+    {"quote": "These figures describe the country attribution of the observed IP addresses, not necessarily the physical location of the operator.", "section": "15"},
+    {"quote": "Further validation against independent telemetry and threat intelligence will be necessary to establish the full scope of the infrastructure and its relationship to the reported activity.", "section": "22"},
+    {"quote": "Hunt.io notified the relevant national CERT prior to publication. No personal records or credentials from the affected systems appear in this report.", "section": "1"}
+  ],
+  "analyst_notes": "My judgement: this is primary evidence only for what sat in exposed directories on 38.244.50[.]120 and 23.248.226[.]250 (Hunt.io's own AttackCapture collection); everything about the victims, the actor (CrowdStrike's moderate-confidence single Chinese-speaking financially motivated individual), the model line-up, the GitHub takedown and the 154.201.79[.]246 proxy overlap is relayed from CrowdStrike, Genians, ThreatBook and press, often with 'reportedly'. The link from the second host to the campaign rests on one credentials file and three scripts naming the console IP, which is strong for co-operation of the two hosts but says nothing direct about the breaches; Hunt.io itself flags the crypto, Linux and mobile artefacts as unconfirmed and closes by calling for independent validation. For grouping, the 1,303 ARTEX-tagged IPs and title hits are deployments of an open-source tool, not one actor's footprint, so they should not be counted as campaign infrastructure; also note the recovered harness is Claude Code plus custom skills routed to DeepSeek/GLM/Grok, which sits alongside, not inside, the ARTEX console. For TWIN range testing, the source gives a concrete, reproducible operator stack (Claude Code via CCR and model shims, 19 skills, reverse SSH tunnels, rotating proxies, JNDI/LDAP rig with DNS callback) and defender-side fingerprints (ARTEX certificate issuer, console titles, ports 8787/8090/443) that could be emulated and detected, though the skill contents themselves are not published.",
+  "quotes_worth_keeping": [
+    {"quote": "CrowdStrike assessed with moderate confidence that the operator was a single Chinese-speaking individual motivated by financial gain rather than an established threat group.", "section": "3"},
+    {"quote": "Both reports attributed the activity to ARTEX, an open-source autonomous penetration testing framework developed in China and licensed under the GNU Affero General Public License version 3.0 (AGPL-3.0).", "section": "3"},
+    {"quote": "GSC also reported that the original ARTEX GitHub repository and Docker image were removed on October 11, although forks and mirrors remained available.", "section": "3"},
+    {"quote": "However, the installation is not communicating directly with Anthropic's API.", "section": "6"},
+    {"quote": "The shim intercepts that specific request and returns a locally defined model list containing deepseek-v4-pro and deepseek-flash. All other requests are forwarded to api.deepseek.com/anthropic.", "section": "6"},
+    {"quote": "When an attacker misconfigures a staging server, the exposure can reveal far more than the final payload.", "section": "1"}
+  ]
+}

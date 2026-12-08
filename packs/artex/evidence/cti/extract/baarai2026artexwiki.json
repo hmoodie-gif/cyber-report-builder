@@ -1,0 +1,160 @@
+{
+  "citekey": "baarai2026artexwiki",
+  "short_name": "BaaRai/ARTEX wiki (English translation fork)",
+  "source_kind": "web-clipping",
+  "source_url": "https://github.com/BaaRai/ARTEX/wiki",
+  "file_md": "baarai2026artexwiki.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "not stated",
+  "title": "BaaRai/ARTEX wiki (English translation fork of ARTEX)",
+  "publisher": "BaaRai (GitHub repository BaaRai/ARTEX)",
+  "authors": ["BaaRai"],
+  "published": "not stated",
+  "published_page": 1,
+  "report_type": "tool documentation",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers",
+  "one_line_takeaway": "The wiki of an English-translation fork of Autumn-27's ARTEX documents a Go/PostgreSQL multi-agent LLM pentest system (planner plus N workers, default 3) that runs an event-driven loop to complete multi-step attack chains, works with Anthropic, OpenAI or keyless local Ollama models, and is built and run locally because no published image remains.",
+  "summary": "This is tool documentation, not threat reporting: it says nothing about who used ARTEX, victims or incidents. The wiki belongs to BaaRai's public English-translation fork of ARTEX by Autumn-27, released under AGPL-3.0. It describes ARTEX as an LLM multi-agent autonomous penetration testing system: a Go backend with an embedded Next.js frontend and PostgreSQL, with agent functions supplied by Autumn-27's norma SDK. A 'dual-graph' design separates a shared asset graph from a per-task exploration graph. A planner hands out intents, and N workers (default 3 per task) each claim one intent, run real tools (Kali, Bash, HTTP) through a recording MITM proxy and write the results back. A shared todolist lets the planner push a dependent chain (injection point, credentials, lateral movement, privilege escalation) forward step by step. Supported LLM providers are Anthropic, OpenAI, OpenAI Responses and keyless local Ollama. The web UI binds to 127.0.0.1:8787 by default, with a traffic proxy on 8788. Release builds target Linux, macOS and Windows (version 0.3.3 in the build example). No published container image remains, because the old default pointed at a third-party namespace that no longer hosts the project.",
+  "period_covered": "n/a (tool documentation; undated)",
+  "sectors": [],
+  "regions": [],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX (upstream, by Autumn-27)", "sections": ["1.1", "1.7", "1.10", "1.11"]},
+    {"name": "ARTEX (BaaRai/ARTEX English translation fork)", "sections": ["1.1", "1.2", "1.3", "1.4"]},
+    {"name": "norma SDK (Autumn-27/norma)", "sections": ["1.7"]},
+    {"name": "ScopeSentry (Autumn-27/ScopeSentry)", "sections": ["1.1"]},
+    {"name": "ARTEX browser extension (extension/)", "sections": ["1.1"]},
+    {"name": "AegisHook (approval details component referenced)", "sections": ["1.1"]},
+    {"name": "nmap", "sections": ["1.2"]},
+    {"name": "Kali", "sections": ["1.9"]},
+    {"name": "Cairn (oritera/Cairn, bare link with no context)", "sections": ["1.10"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": [
+    "Go", "Next.js", "PostgreSQL", "SQLite", "Docker / Docker Compose", "WSL", "JWT", "SSE", "MCP (Streamable HTTP and legacy SSE)",
+    "MITM traffic recording proxy", "Nginx reverse proxy", "UPX", "Chrome/Edge browser extension",
+    "Anthropic API", "OpenAI API", "OpenAI Responses API", "Ollama", "ripgrep", "curl", "npm"
+  ],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1.1", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX)"},
+    {"pages": "1.2", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 2)"},
+    {"pages": "1.3", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 3)"},
+    {"pages": "1.4", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 4)"},
+    {"pages": "1.5", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 5)"},
+    {"pages": "1.6", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 6)"},
+    {"pages": "1.7", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 7)"},
+    {"pages": "1.8", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 8)"},
+    {"pages": "1.9", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 9)"},
+    {"pages": "1.10", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 10)"},
+    {"pages": "1.11", "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 11)"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "BaaRai/ARTEX is a public AGPL-3.0 fork and English translation of the Chinese-language ARTEX by Autumn-27, and it must be built locally because the old default image pointed at a third-party namespace that no longer hosts the project.",
+      "detail": "The fork ships release zips (version 0.3.3 in the build example) and rewrote its git history to remove a personal email address from commit metadata. The removed image namespace is not named, and the date of the history rewrite is missing from the clipping.",
+      "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX)",
+      "sections": ["1.1", "1.2", "1.3", "1.4"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Fork of ARTEX by Autumn-27 · English translation of the Chinese source · maintained publicly under AGPL-3.0", "section": "1.1", "why": "Names the fork's upstream developer, the source language and the licence"},
+        {"quote": "The image is built locally. There is no published image to pull: the previous default pointed at a third-party namespace that no longer hosts this project.", "section": "1.2", "why": "Upstream image location no longer hosts ARTEX, so users must build locally"},
+        {"quote": "The repository history was rewritten that day to drop a personal email address from the commit metadata. A clone made before then cannot fast-forward, and ./update.sh now stops instead of silently rebuilding stale code.", "section": "1.4", "why": "Fork scrubbed a personal email from its git history"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tool-facts", "fork", "provenance", "takedown", "licence"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX is described as an LLM multi-agent autonomous penetration testing system: a Go monolithic backend with an embedded Next.js frontend and PostgreSQL, with agent capabilities from Autumn-27's norma SDK.",
+      "detail": "The agents are goals (goal decomposition and scope extraction), a planner that is the only source of intents, N workers that each claim one intent and run real tools, and a human-in-the-loop mainagent. Each task runs three work agents by default, and this is configurable.",
+      "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 7)",
+      "sections": ["1.5", "1.7", "1.8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an LLM multi-agent-driven autonomous penetration testing system: a Go monolithic backend (with embedded Next.js frontend) + PostgreSQL; agent capabilities are provided by the norma SDK (agentcore / tool / permission / harness / memory / transcript).", "section": "1.7", "why": "Core architecture statement and the norma SDK dependency"},
+        {"quote": "Division of labor: the planner reads the exploration graph's situation, judges goals, and dispatches intents into the frontier only when there are uncovered new directions; a worker claims one intent, executes with real tools, writes new assets/facts/vulnerabilities back into both graphs, then stops.", "section": "1.8", "why": "How the planner and worker roles split the work"},
+        {"quote": "Concurrency: the number of work agents per task is configured in \"System Settings\" (default 3).", "section": "1.5", "why": "Default worker concurrency per task"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tool-facts", "architecture", "multi-agent", "norma"]
+    },
+    {
+      "id": "F3",
+      "finding": "The wiki says an event-driven closed loop, workers searching each other's execution traces, and a planner todolist kept across wake-ups let ARTEX complete multi-step exploitation chains on its own.",
+      "detail": "Its example chain is injection point, then credentials, then lateral movement, then privilege escalation. The same documentation also describes approval gates, interception approvals and a human-in-the-loop chat, so the degree of autonomy in practice depends on configuration.",
+      "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (parts 9-10)",
+      "sections": ["1.1", "1.9", "1.10"],
+      "report_confidence": "not stated (design claim by the maintainers)",
+      "supporting": [
+        {"quote": "The engine is an event-driven closed loop: any graph change wakes the planner, the planner dispatches intents, workers claim and execute intents and write back, and the write-back triggers the next round, until the goal is proven (prove_goal).", "section": "1.9", "why": "Engine loop runs until the goal is proven"},
+        {"quote": "Real attack chains are usually multi-step sequences with dependencies (e.g.: find an injection point → obtain credentials → move laterally → escalate privileges); dispatching them all in parallel at once would only cause chaos.", "section": "1.9", "why": "Gives an intrusion-style chain as the design target"},
+        {"quote": "Thus, even in an \"event-driven + stateless session\" environment, the attack chain still advances steadily, without repetition or reordering: this is the key to ARTEX autonomously completing multi-step exploitation chains.", "section": "1.10", "why": "Maintainers' claim of autonomous multi-step exploitation"}
+      ],
+      "contradicting": [
+        {"quote": "The global \"Approval Records\", the in-task \"Interception Approvals\", and the approval cards in conversations all support expanding to view details.", "section": "1.1", "why": "Human approval gates exist, which limits how autonomous runs are"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["tool-facts", "autonomy", "attack-chain", "human-in-the-loop"]
+    },
+    {
+      "id": "F4",
+      "finding": "Exploration requires an LLM. The fork supports Anthropic, OpenAI, OpenAI Responses and keyless local Ollama providers, set by environment variable or in the UI, and each agent can bind its own LLM.",
+      "detail": "The wiki names no specific models. The local Ollama option lets the tool run with no hosted API key. It does not mention Claude Code or any other harness.",
+      "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (part 4)",
+      "sections": ["1.2", "1.4", "1.6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Requires a PostgreSQL database; exploration requires an LLM (ANTHROPIC_API_KEY or OPENAI_API_KEY, which can also be configured in the UI).", "section": "1.2", "why": "Anthropic or OpenAI key required for exploration"},
+        {"quote": "...you can also fill it in on the UI's \"LLM Configuration\" page — which can add a local Ollama server as a keyless provider (format \"Ollama\", base URL default http://127.0.0.1:11434/v1, models loaded from the server).", "section": "1.4", "why": "Keyless local Ollama provider supported"},
+        {"quote": "It uses its bound LLM by default, or the global active configuration when unbound.", "section": "1.6", "why": "Agents can be bound to different LLMs"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tool-facts", "llm-providers", "anthropic", "openai", "ollama"]
+    },
+    {
+      "id": "F5",
+      "finding": "By default ARTEX serves its UI and API on 127.0.0.1:8787 with a traffic-recording proxy on 8788. It can capture an operator's authenticated browsing (including captcha, OTP and 2FA logins) through a bundled extension and import assets from Autumn-27's ScopeSentry.",
+      "detail": "Release zips target Linux, macOS and Windows. The Docker image bundles tools such as nmap, and UPX packing is optional and off by default. The wiki suggests exposing only 443 through a reverse proxy.",
+      "section": "BaaRai/ARTEX wiki (English translation fork of ARTEX) (parts 1-5)",
+      "sections": ["1.1", "1.2", "1.3", "1.5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The bundled browser extension (extension/) turns your own browsing into agent-visible evidence: log into an authenticated target once (captchas, email OTP and 2FA included), and the captured requests/responses land in ARTEX's traffic store like proxy-recorded traffic, ready to search and bind to findings", "section": "1.1", "why": "Extension feeds authenticated sessions to the agents"},
+        {"quote": "Common flags: ./start.sh -addr :8787 -proxy :8788 (-addr frontend+API, -proxy traffic recording proxy). The startup script passes arguments through to artex verbatim.", "section": "1.5", "why": "Default ports for the UI/API and the recording proxy"},
+        {"quote": "build.sh first builds and embeds the frontend, then strips debug info via the Go linker, and compresses the release files into zips. Release mode generates zips for Linux amd64/arm64, macOS amd64/arm64, and Windows amd64 by default:", "section": "1.3", "why": "Release platforms and stripped binaries"}
+      ],
+      "contradicting": [
+        {"quote": "The web UI is published on 127.0.0.1 by default. To reach it from another machine, or from Windows when ARTEX runs inside WSL, set ARTEX_BIND_ADDR=0.0.0.0 in .env (the setup token still protects the first-run claim)...", "section": "1.2", "why": "Loopback by default, so exposed instances are a deliberate change"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["tool-facts", "deployment", "infrastructure", "defaults", "scopesentry"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Default work agents per task", "value": "3", "quote": "Concurrency: the number of work agents per task is configured in \"System Settings\" (default 3).", "section": "1.5"},
+    {"statistic": "Release version in build example", "value": "0.3.3", "quote": "Release mode generates zips for Linux amd64/arm64, macOS amd64/arm64, and Windows amd64 by default: ./build.sh --release # output: dist/artex-0.3.3-*.zip", "section": "1.3"},
+    {"statistic": "Default ports (UI/API, traffic proxy)", "value": "8787, 8788", "quote": "Common flags: ./start.sh -addr :8787 -proxy :8788 (-addr frontend+API, -proxy traffic recording proxy).", "section": "1.5"},
+    {"statistic": "Browser extension capture limits", "value": "256 KiB body truncation; 50 entries per batch", "quote": "Binary bodies (images, fonts) are skipped, bodies are truncated at 256 KiB, batches are capped at 50 entries", "section": "1.1"},
+    {"statistic": "Login rate limit", "value": "10 attempts per minute per client IP; lockout up to 15 minutes", "quote": "Login rate limit behind a proxy: login allows 10 attempts per minute per client IP.", "section": "1.5"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "In this version, history is viewed via vulnerability details and sessions; it is not yet included in vulnerability report exports or task archive packages, and is not automatically linked to traffic captures.", "section": "1.7"},
+    {"quote": "UPX self-extracting binaries may be incompatible with some Linux kernels, virtualization environments, or security policies, so they are disabled by default.", "section": "1.3"},
+    {"quote": "Demo mode only generates clearly labeled simulated records and never requests real targets.", "section": "1.7"}
+  ],
+  "analyst_notes": "My judgement: Everything here is primary self-documentation by the fork maintainer. The wiki contains no threat actor, victim, timeline or incident content and does not overlap with any vendor cluster, so it is useful only for tool facts (architecture, defaults, providers, build targets). It documents the fork's own version, so features such as retesting, the browser extension and Ollama support may not have existed in the upstream Autumn-27 builds seen in August–October 2026 intrusions, and the wiki does not separate fork additions from upstream features. The 'third-party namespace that no longer hosts this project' line is consistent with the upstream image being removed, but the wiki does not call it a takedown or name the namespace.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX is an offensive-security tool. Use it only against systems you own, or that you are explicitly authorized to test (your own lab, your organization's assets, or a bug bounty / vulnerability disclosure program's targets within its published scope and rules of engagement).", "section": "1.11"},
+    {"quote": "This way, even before a corresponding fact exists on the exploration graph, later workers can reuse observations from others' processes: information flows between workers at \"execution process\" granularity...", "section": "1.9"},
+    {"quote": "One-click import, merged by company asset scope, straight into ARTEX's asset graph for agents to explore.", "section": "1.1"},
+    {"quote": "The image already includes common tools (ripgrep/curl/vim/npm/nmap…); ./skills and ./data are persisted via bind mounts.", "section": "1.2"}
+  ]
+}

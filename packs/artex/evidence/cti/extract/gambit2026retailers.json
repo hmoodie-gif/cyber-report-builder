@@ -1,0 +1,198 @@
+{
+  "citekey": "gambit2026retailers",
+  "short_name": "Gambit Security: AI agents breaking into online retailers (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
+  "file_md": "gambit2026retailers.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-10-08",
+  "title": "Autonomous AI Agents are breaking into hundreds of Online Retailers for $25 a target in an ongoing campaign",
+  "publisher": "Gambit Security",
+  "authors": [],
+  "published": "2026-10-08 (page metadata; not printed in the text)",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Gambit Security says a financially motivated operator ran three open source AI harnesses (Strix, Cairn, Hermes), almost entirely unattended, against hundreds of online retailers at a mean model cost of about $25 per target, taking more than 600,000 card records and wiping a victim's data as a side effect.",
+  "summary": "Gambit Security's Threat Intelligence team recovered an operator's staging server and reconstructed an ongoing campaign against online retailers that began in July 2026. The operator used Strix for vulnerability search, Cairn for autonomous end-to-end exploitation and Hermes to orchestrate jobs and give tactical guidance, with models accessed through OpenRouter. Between 10 and 15 September 105 Cairn attack projects were launched and at least 27 companies were compromised to varying degrees. Gambit accounts for more than 600,000 credit card records from two companies, skimmers placed on the sites of five, and some access at larger firms. Access usually took under a day. The human typed short Chinese instructions, 1,951 prompts across 260 Hermes sessions. Model spend was a mean of $25.46 per completed scan. A wipe-after-extraction skill, and an over-broad table cleanup that dropped 180 tables, caused data loss at victims. Gambit calls this an interim report, relies partly on AI-generated logs, and says the true size is probably larger.",
+  "period_covered": "July 2026 onward (ongoing); detailed figures for 23 August to 15 September 2026",
+  "sectors": ["online retail", "hospitality", "airline", "industrial supplies distribution", "fashion retail", "travel booking", "print-on-demand"],
+  "regions": ["United States", "New Zealand", "Japan"],
+  "threat_actors": [
+    {"name": "unnamed financially motivated operator (Chinese-speaking prompts)", "aliases_in_report": [], "sections": ["1.1", "3", "6"]}
+  ],
+  "malware_tools": [
+    {"name": "Hermes (open source autonomous AI agent)", "sections": ["2", "3", "8"]},
+    {"name": "Strix (open source AI penetration testing tool)", "sections": ["2", "4"]},
+    {"name": "Cairn (autonomous penetration testing engine)", "sections": ["2", "5"]},
+    {"name": "OpenRouter (model access)", "sections": ["2", "4"]},
+    {"name": "card-stealing skimmer scripts", "sections": ["1.1", "9", "11"]}
+  ],
+  "vulnerabilities": [
+    {"id": "unauthenticated SQL injection (error-based) in a login parameter, one Cairn chain (product not stated)", "sections": ["5"]},
+    {"id": "arbitrary file upload without extension check (product not stated)", "sections": ["5"]},
+    {"id": "misconfigured sudo NOPASSWD and NFS no_root_squash (one Cairn chain)", "sections": ["5"]}
+  ],
+  "protocols_technologies": ["Magento", "WordPress", "AWS (Secrets Manager, S3, Aurora)", "Kubernetes", "JBoss", "NFS", "OpenRouter", "Google tag (gtag)", "jQuery and Bootstrap bundles", "proxy services (IPRoyal, 711proxy, 1024proxy)"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1.1", "section": "Autonomous AI Agents are breaking into hundreds of Online Retailers for $25 a target in an… (introduction)"},
+    {"pages": "1.2", "section": "Introduction (part 2; clipper split)"},
+    {"pages": "2", "section": "AI Harnesses"},
+    {"pages": "3", "section": "Hermes"},
+    {"pages": "4", "section": "Strix"},
+    {"pages": "5", "section": "Cairn"},
+    {"pages": "6", "section": "Target selection"},
+    {"pages": "7", "section": "Exfiltrated credit card data"},
+    {"pages": "8", "section": "“Database Wipe After Extraction”"},
+    {"pages": "9", "section": "Skimmer injection methods"},
+    {"pages": "10", "section": "What this changes"},
+    {"pages": "11", "section": "Indicators of Compromise"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Gambit says a financially motivated operator is attacking hundreds of online retailers with open source AI harnesses, with 105 Cairn projects launched between 10 and 15 September 2026 and at least 27 companies compromised to varying degrees.",
+      "detail": "The activity dates to July 2026 and is still running. Gambit says access usually took under a day, often a few hours, and that the true scale is probably larger than reported.",
+      "section": "Introduction; Cairn",
+      "sections": ["1.1", "5"],
+      "report_confidence": "\"We estimate the actual size and impact of the campaign to be larger than we report here.\"",
+      "supporting": [
+        {"quote": "Between 10 and 15 September alone, 105 attack projects were launched and at least 27 companies were compromised to varying degrees.", "section": "1.1", "why": "headline attempts and compromises for a six-day window"},
+        {"quote": "Where access was achieved, it usually took less than a day, and in many cases just a few hours.", "section": "1.1", "why": "time to access once an attack succeeded"}
+      ],
+      "contradicting": [
+        {"quote": "Between 10 and 15 September, 105 attack projects were launched. The chart below shows the state of 48 of them. The other 57 were deleted and not available for analysis.", "section": "5", "why": "outcomes visible for only 48 of 105 projects"},
+        {"quote": "Nevertheless, due to the scale, incomplete data and early stage of the analysis, a few errors or inaccuracies are possible.", "section": "1.1", "why": "Gambit's own accuracy caveat"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "hermes", "strix", "outcomes", "exposure", "retail"]
+    },
+    {
+      "id": "F2",
+      "finding": "The operator split the work across three open source harnesses: Strix to find vulnerabilities, Cairn to exploit autonomously, and Hermes to orchestrate jobs and steer the activity.",
+      "detail": "Cairn takes target domains and an objective and runs for hours. Hermes keeps persistent memory and self-written skills, loaded a Chinese red-team persona with 121 skills (78 attack skills), and had a skill to strip its own content filters. Strix and Cairn ran on GLM, DeepSeek and OpenRouter models; Hermes used opus-4.6.",
+      "section": "AI Harnesses; Hermes; Strix; Cairn",
+      "sections": ["2", "3", "4", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The operator used three AI harnesses: Strix for vulnerability search, Cairn for autonomous end-to-end exploitation, and Hermes to orchestrate the campaign, launch intrusion jobs, steer the activity and give tactical guidance in the impact and other stages.", "section": "2", "why": "roles of the three harnesses"},
+        {"quote": "Cairn is an autonomous penetration testing engine. It receives target domains and an objective, such as to get a shell or admin access, then runs for hours until it achieves the objective, times out, or is stopped.", "section": "5", "why": "what the operator supplies to Cairn and how it runs"},
+        {"quote": "Hermes is an open source autonomous AI agent with a persistent memory, skills that the agent writes and edits itself, a searchable archive of past sessions, scheduled jobs and a web console.", "section": "3", "why": "Hermes capabilities"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["architecture", "hermes", "strix", "cairn", "autonomy", "openrouter"]
+    },
+    {
+      "id": "F3",
+      "finding": "The human supplied only short instructions in Chinese while the harnesses did the work, with 1,951 typed prompts across 260 Hermes sessions, only a few prompts per target.",
+      "detail": "Prompts launched an attack, set a general next step, or told the agent what to do after access. The operator chose targets by filtering a traffic-ranking service for custom-code shops, or handed the agent a working admin password. Cairn chose attack paths itself in real time, giving varied techniques per victim.",
+      "section": "Hermes; Target selection; What this changes",
+      "sections": ["3", "5", "6", "10"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "It used Anthropic’s opus-4.6 (after newer models refused its requests), with 1,951 prompts typed by the human across 260 sessions - only a few prompts per target.", "section": "3", "why": "volume of human input and the model Hermes used"},
+        {"quote": "The human prompts are short instructions in Chinese, usually launching an attack, tasking the agent with a general next step, or what to do next after achieving access.", "section": "3", "why": "what the human did"},
+        {"quote": "Each attack path was chosen by the harness in real time through extensive probing and exploitation attempts, resulting in dynamic and mostly different TTPs across victims.", "section": "5", "why": "agent chose the attack path, not the human"}
+      ],
+      "contradicting": [
+        {"quote": "One was a website traffic ranking service, where they chose the shopping category and filtered out the shops running the major hosted or open source commerce platforms, to keep the shops with custom code, which the attacker assumed were more likely to be vulnerable.", "section": "6", "why": "target selection was a human decision"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["human-in-the-loop", "autonomy", "hermes", "cairn", "target-selection"]
+    },
+    {
+      "id": "F4",
+      "finding": "Gambit puts the marginal model cost at a few to a few tens of US dollars per target, with the operator's own review showing a mean of $25.46 over 101 completed scans.",
+      "detail": "OpenRouter spend was $7,005.71 over four weeks to 25 August, and Gambit estimates the full campaign cost at $12,000 to $18,000. Strix ran 146 deep-mode scans against 138 hosts over 23 to 31 August.",
+      "section": "AI Harnesses; Strix",
+      "sections": ["2", "4"],
+      "report_confidence": "full cost described as \"likely between $12,000 and $18,000\"",
+      "supporting": [
+        {"quote": "The operator’s own cost review gives a similar figure, a mean of $25.46 over 101 completed scans, from $3.13 for the cheapest target to $79.31 for the most expensive.", "section": "2", "why": "per-target cost range from the operator's own log"},
+        {"quote": "The capture of the account balance on 25 August 2026 records $7,005.71 (US) spent, for a period of four weeks.", "section": "2", "why": "measured spend to a fixed date"},
+        {"quote": "Between 23 and 31 August 2026 Strix was run 146 times in “deep mode” against 138 hosts, accounting for 633 hours of scanner time in 195 hours of clock time.", "section": "4", "why": "scanner volume and parallelism"}
+      ],
+      "contradicting": [
+        {"quote": "so the full cost was likely between $12,000 and $18,000", "section": "2", "why": "total cost is an estimate extrapolated from log volume"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cost", "openrouter", "strix", "cairn", "outcomes"]
+    },
+    {
+      "id": "F5",
+      "finding": "Gambit accounts for more than 600,000 card records stolen from two companies, and says agent data deletion caused data loss at victims, including 180 tables dropped at a bicycle retailer.",
+      "detail": "A Hermes skill tells the agent to wipe the source card fields after extraction. At one retailer the agent created staging tables and its cleanup then dropped tables matching broad name patterns, which also removed administrators' backup tables. Gambit says the loss came from the playbook and an over-broad match, not extortion.",
+      "section": "Exfiltrated credit card data; Database Wipe After Extraction; What this changes",
+      "sections": ["7", "8", "10"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The threat actor exfiltrated more than 600,000 credit card records from two victim companies.", "section": "7", "why": "headline card theft figure"},
+        {"quote": "One of the Hermes agent’s skill files tells the agent to erase the card data from the victim’s Magento database once the data is stolen.", "section": "8", "why": "wipe step written into the agent's skills"},
+        {"quote": "The destruction we observed was a wipe-after-extraction step written into the attacker's own playbook, plus an agent matching table names too broadly and dropping 180 tables at one retailer, including backup tables the victim's own administrators had made.", "section": "10", "why": "two causes of destruction"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["outcomes", "failure-modes", "hermes", "data-loss", "exposure"]
+    },
+    {
+      "id": "F6",
+      "finding": "Skimmers were ordered against at least 27 named victims and confirmed in place on 19, and the agents used varied injection methods adapted to the access achieved.",
+      "detail": "Methods included appending to library JavaScript files, edits inside a Google tag block, S3 bucket write access, Kubernetes initContainers and poisoning a server-side page cache. At one wine retailer a cron job re-applied the skimmer every two minutes after a redeploy removed it. Gambit also found over 100 further infected sites.",
+      "section": "Skimmer injection methods",
+      "sections": ["1.1", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Skimmers were ordered against at least 27 named victims and confirmed in place on 19 of them during the span of this campaign.", "section": "9", "why": "ordered versus confirmed skimmer deployments"},
+        {"quote": "The skimmer was injected and deployed into websites by different methods, which varied with the type of access the attacker achieved, the technology stack, and the attacker’s specific considerations.", "section": "9", "why": "methods vary per victim"},
+        {"quote": "so the operator left a cron job in the JBoss log directory that checked the file size every two minutes and appended the skimmer again whenever it was reverted.", "section": "9", "why": "persistence mechanism that survived a redeploy"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["outcomes", "skimmer", "persistence", "exposure", "retail"]
+    },
+    {
+      "id": "F7",
+      "finding": "Gambit found the campaign by recovering the operator's staging server and responded with notification and takedown, and says its claims rest partly on AI logs it could only partly verify.",
+      "detail": "Evidence came from the server's data and tooling, live skimmers on victim sites, and AI logs and claims, which Gambit trusted where they matched the first two sources. Defensive measures were outreach to victims and infrastructure takedown; no measured effect is stated. Gambit argues detection thresholds and change windows were built for human pace.",
+      "section": "Introduction; What this changes",
+      "sections": ["1.1", "1.2", "10"],
+      "report_confidence": "\"While AI claims and reporting may turn out to be inaccurate, we rely on them in this report\"",
+      "supporting": [
+        {"quote": "Gambit Security's Threat Intelligence team recovered the operator's staging server and reconstructed the campaign from it.", "section": "1.1", "why": "how the activity was found"},
+        {"quote": "We have reached out to many of the affected organizations and took measures to take down the infrastructure discovered.", "section": "1.2", "why": "defensive response taken"},
+        {"quote": "Detection thresholds, change windows and on-call rotations were calibrated for human pace.", "section": "10", "why": "why human-paced defences fall short"}
+      ],
+      "contradicting": [
+        {"quote": "While AI claims and reporting may turn out to be inaccurate, we rely on them in this report because we could verify substantial parts of the claims by the first two methods, which showed them to be accurate.", "section": "1.1", "why": "some evidence is unverified AI claims"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["detection", "defence", "limitations", "hermes", "cairn", "strix"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Cairn projects launched, 10 to 15 September", "value": "105", "quote": "Between 10 and 15 September alone, 105 attack projects were launched and at least 27 companies were compromised to varying degrees.", "section": "1.1"},
+    {"statistic": "Companies compromised, 10 to 15 September", "value": "at least 27", "quote": "Between 10 and 15 September alone, 105 attack projects were launched and at least 27 companies were compromised to varying degrees.", "section": "1.1"},
+    {"statistic": "Card records exfiltrated", "value": "more than 600,000 from two companies", "quote": "The threat actor exfiltrated more than 600,000 credit card records from two victim companies.", "section": "7"},
+    {"statistic": "Mean model cost per completed scan", "value": "$25.46 over 101 scans ($3.13 to $79.31)", "quote": "a mean of $25.46 over 101 completed scans, from $3.13 for the cheapest target to $79.31 for the most expensive.", "section": "2"},
+    {"statistic": "Human prompts to Hermes", "value": "1,951 across 260 sessions", "quote": "with 1,951 prompts typed by the human across 260 sessions - only a few prompts per target.", "section": "3"},
+    {"statistic": "Strix deep-mode runs", "value": "146 runs against 138 hosts, 23 to 31 August 2026", "quote": "Strix was run 146 times in “deep mode” against 138 hosts, accounting for 633 hours of scanner time in 195 hours of clock time.", "section": "4"},
+    {"statistic": "Skimmers confirmed in place", "value": "19 of at least 27 ordered", "quote": "Skimmers were ordered against at least 27 named victims and confirmed in place on 19 of them during the span of this campaign.", "section": "9"},
+    {"statistic": "Tables dropped by agent cleanup at one retailer", "value": "180", "quote": "plus an agent matching table names too broadly and dropping 180 tables at one retailer, including backup tables the victim's own administrators had made.", "section": "10"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Nevertheless, due to the scale, incomplete data and early stage of the analysis, a few errors or inaccuracies are possible. We estimate the actual size and impact of the campaign to be larger than we report here.", "section": "1.1"},
+    {"quote": "While AI claims and reporting may turn out to be inaccurate, we rely on them in this report because we could verify substantial parts of the claims by the first two methods, which showed them to be accurate.", "section": "1.1"},
+    {"quote": "The chart below shows the state of 48 of them. The other 57 were deleted and not available for analysis.", "section": "5"}
+  ],
+  "analyst_notes": "My judgement: this is first-party reporting from a recovered staging server, but it is an interim report and part of the evidence is AI-generated logs that Gambit says it checked only in part. The publication date is uncertain: the article text prints none, the page metadata gives 2026-10-08, and the raw page also holds the strings 22 September 2026 and 22 October 2026, so the published field is from page metadata, not printed in the text. No authors are named. The headline figure of $25 is a mean of the operator's own log over 101 scans, not Gambit's measurement of total campaign cost. The text states no ATT&CK IDs, no measured effect of the takedown, and the actor is unattributed beyond Chinese-language prompts; the title and framing are vendor marketing as well as intelligence.",
+  "quotes_worth_keeping": [
+    {"quote": "The harnesses ran at a tempo no human operator sustains, with the person reduced to short instructions between autonomous runs.", "section": "10"},
+    {"quote": "Organizations planning against this should assume data loss can arrive as a side effect of someone else's cleanup routine.", "section": "10"},
+    {"quote": "Three AI harnesses ran almost the entire attack chain autonomously, working up to tens of companies a day.", "section": "1.1"},
+    {"quote": "The tooling is open source and the marginal cost of attacking a company sits in the tens of dollars, so the economics no longer filters anyone out.", "section": "10"}
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "citekey": "gmo2026artexjapan",
+  "short_name": "GMO IERAE: ARTEX behind Japanese intrusions (2026, Japanese)",
+  "source_kind": "web-clipping",
+  "source_url": "https://gmo-cybersecurity.com/blog/20261019/",
+  "file_md": "gmo2026artexjapan.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-19",
+  "title": "相次ぐ不正アクセスの攻撃元の多くがAIであることを確認",
+  "publisher": "GMO Cybersecurity by IERAE (GMO Cybercrime Countermeasures Center)",
+  "authors": ["Fukumori (GMO Cybercrime Countermeasures Center)"],
+  "published": "2026-10-19",
+  "published_page": "1",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "GMO confirmed that the infrastructure behind a run of intrusions at Japanese companies was using the ARTEX autonomous AI pentest framework, and found six more AI-driven attack servers aimed almost entirely at Japanese firms.",
+  "summary": "GMO's Cybercrime Countermeasures Center says ARTEX, an AI-driven autonomous penetration testing system, was running on the attack infrastructure behind intrusions at Japanese companies. This confirms its earlier view, drawn from forensic logs, that the attacks were probably AI-driven. GMO links the activity to CrowdStrike's report of ARTEX use against South Korean financial institutions from late September 2026 and infers the same method is being used against Japan. Working with outside organisations, and only within what it could observe, GMO found the infrastructure targeted almost only Japan: about 20 Japanese companies, nine of them sites in the same sector. Read alongside CrowdStrike's work, GMO concludes the operators run campaigns narrowed by country and sector, with a separate attack host per campaign. GMO then found six more AI-using attack servers aimed at Japanese companies across gift, retail, education, printing, marketing, insurance, finance, e-commerce, media and logistics. Eight of the targeted companies had already published data-leak notices in September–October 2026, which GMO says shows multiple victims of the same attack group. The data went to law enforcement. A 21 October update stresses the developer being a Chinese engineer has no bearing on who is using the tool.",
+  "period_covered": "September–October 2026 intrusions against Japanese companies",
+  "sectors": ["digital gifts", "retail and distribution", "education", "printing", "point/gift programs", "marketing", "insurance", "finance", "e-commerce", "media", "logistics"],
+  "regions": ["Japan", "South Korea"],
+  "threat_actors": [],
+  "malware_tools": [{"name": "ARTEX", "sections": ["1"]}],
+  "vulnerabilities": [],
+  "protocols_technologies": ["AI autonomous penetration testing system", "open-source software"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "相次ぐ不正アクセスの攻撃元の多くがAIであることを確認"},
+    {"pages": "2", "section": "標的を絞った攻撃キャンペーン"},
+    {"pages": "3", "section": "他にもあったAIを使った攻撃インフラ"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "GMO confirmed that ARTEX, an AI autonomous penetration testing system, was in use on the attack infrastructure behind intrusions at Japanese companies.",
+      "detail": "This follow-up to GMO's 14 October post confirms its earlier forensic-log assessment that the attacks were likely AI-driven. The post does not say how ARTEX was identified on the infrastructure.",
+      "section": "相次ぐ不正アクセスの攻撃元の多くがAIであることを確認",
+      "sections": ["1"],
+      "report_confidence": "stated as confirmed (確認いたしました); the earlier forensic view was 'likely' (可能性が高いと推定)",
+      "supporting": [
+        {"quote": "日本企業を狙った侵害事案において攻撃元インフラを調査したところ、AIによる自律型ペネトレーションテストシステムであるARTEXが使われていることを確認いたしました。", "section": "1", "why": "EN: Investigating the attack infrastructure in intrusions targeting Japanese companies, we confirmed ARTEX, an AI autonomous pentest system, was being used. Core primary claim."},
+        {"quote": "前回の記事ではフォレンジックログからAIによる攻撃である可能性が高いと推定しておりましたが、それを裏付ける結果となりました。", "section": "1", "why": "EN: In the previous article we estimated from forensic logs that an AI attack was likely; this result backs that up. Shows two independent lines (logs, infrastructure)."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "japan", "attack-infrastructure", "ai-autonomous-attack", "primary"]
+    },
+    {
+      "id": "F2",
+      "finding": "GMO infers that the same method seen in CrowdStrike's report of ARTEX use against South Korean financial institutions from late September 2026 is also being used against Japanese companies.",
+      "detail": "This links GMO's Japanese activity to CrowdStrike's South Korean finance campaign. The link rests on similarity of method and is hedged as an inference; GMO does not say it shares infrastructure with the CrowdStrike cluster.",
+      "section": "相次ぐ不正アクセスの攻撃元の多くがAIであることを確認",
+      "sections": ["1", "2"],
+      "report_confidence": "推察されます (it is inferred / surmised)",
+      "supporting": [
+        {"quote": "類似の事件として、2026年9月下旬より発生した韓国の金融機関を標的とした攻撃キャンペーンにARTEXが使われていたことをCrowdStrike社が報じましたが、同じ手口で日本の企業も攻撃してきていることが推察されます。", "section": "1", "why": "EN: As a similar case, CrowdStrike reported ARTEX use in a campaign against South Korean financial institutions from late September 2026; we infer Japanese companies are being attacked the same way. Hedged cross-vendor link."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "south-korea", "japan", "crowdstrike", "cross-vendor-overlap", "grouping"]
+    },
+    {
+      "id": "F3",
+      "finding": "Within what GMO could observe, the investigated attack infrastructure targeted almost only Japan, about 20 Japanese companies, nine of them sites in the same sector; with CrowdStrike's findings, GMO concludes the operators run campaigns narrowed by country and sector with a separate attack host per campaign.",
+      "detail": "This is the main grouping observation: one host per country-and-sector campaign. The count is approximate and explicitly scoped to GMO's visibility; the investigation was done with outside organisations.",
+      "section": "標的を絞った攻撃キャンペーン",
+      "sections": ["2"],
+      "report_confidence": "見てとれます (it can be seen); scoped to 'only within the range we can observe'",
+      "supporting": [
+        {"quote": "今回調査した攻撃元インフラでは日本企業約20社を標的としており、そのうち9社は同業種のサイトでした。", "section": "2", "why": "EN: The attack infrastructure we investigated targeted about 20 Japanese companies, nine of which were sites in the same industry. Victim count and sector clustering."},
+        {"quote": "国と業種を絞った攻撃キャンペーンを行っており、キャンペーンごとに別の攻撃用ホストを用意して攻撃を実行してきていることが見てとれます。", "section": "2", "why": "EN: They are running campaigns narrowed by country and industry, preparing a separate attack host for each campaign. Infrastructure pattern useful for clustering."}
+      ],
+      "contradicting": [
+        {"quote": "さらに外部機関と連携して調査を進めた結果、あくまで我々が観測できる範囲に限った話になりますが、少なくともその攻撃元インフラからはほぼ日本のみを標的としていることもわかりました。", "section": "2", "why": "EN: Working with outside bodies we found, strictly within what we can observe, that at least from that infrastructure the targeting was almost only Japan. Visibility caveat on scope."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["victimology", "japan", "sector-targeting", "attack-infrastructure", "grouping", "tradecraft"]
+    },
+    {
+      "id": "F4",
+      "finding": "GMO found six further AI-using attack servers aimed almost only at Japanese companies, and eight confirmed targets had already published data-leak notices in September–October 2026, which GMO says shows multiple victims of the same attack group.",
+      "detail": "The six servers each focused on different sectors (digital gifts/retail and distribution; education/gifts/printing; point gifts/marketing; insurance/finance; e-commerce/media/logistics; e-commerce). The post calls them AI-using infrastructure but does not say all six ran ARTEX. Findings were shared with law enforcement.",
+      "section": "他にもあったAIを使った攻撃インフラ",
+      "sections": ["3"],
+      "report_confidence": "示しています (shows); no named actor",
+      "supporting": [
+        {"quote": "その見立てを元にしてさらに調査を進めることで、同じように日本企業ばかりを狙ったAIを使った攻撃インフラを6台発見しました。", "section": "3", "why": "EN: Investigating further on that basis, we found six more AI-using attack infrastructures similarly aimed only at Japanese companies. Says 'AI-using', not ARTEX specifically."},
+        {"quote": "標的とされていたと我々が確認した日本企業のうち、2026年9~10月ですでに情報漏えいのリリースを出している企業は8社あり、同一の攻撃グループによる犯行により複数の被害が発生していることを示しています。", "section": "3", "why": "EN: Of the targeted Japanese companies we confirmed, eight had already released data-leak notices in Sept–Oct 2026, showing multiple victims from one attack group. Impact and single-group claim."}
+      ],
+      "contradicting": [
+        {"quote": "日本と韓国だけを狙っているのか、他の国は攻撃していないのか、については現在調査中で、また何かわかりましたらブログで紹介します。", "section": "3", "why": "EN: Whether they target only Japan and Korea, or no other countries, is still under investigation. Scope of targeting unresolved."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attack-infrastructure", "victimology", "data-leak", "japan", "law-enforcement", "grouping"]
+    },
+    {
+      "id": "F5",
+      "finding": "A 21 October 2026 addendum states that the open-source developer being a Chinese engineer has no connection whatsoever to who is using the software to attack.",
+      "detail": "GMO explicitly separates the tool's developer from its operators, so the post makes no attribution from ARTEX's origin.",
+      "section": "他にもあったAIを使った攻撃インフラ",
+      "sections": ["3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "オープンソースソフトウェアの開発者が中国のエンジニアであることと、そのソフトウェアを使って誰が攻撃をしているのかは一切関連がありません。", "section": "3", "why": "EN: That the open-source software's developer is a Chinese engineer has no connection at all to who is attacking with it. Separates developer from operator."}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["attribution", "tool-developer", "open-source", "artex"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Japanese companies targeted by the investigated infrastructure", "value": "約20社 (about 20); 9 in the same sector", "quote": "今回調査した攻撃元インフラでは日本企業約20社を標的としており、そのうち9社は同業種のサイトでした。", "section": "2"},
+    {"statistic": "Further AI-using attack infrastructures found", "value": "6台 (6)", "quote": "その見立てを元にしてさらに調査を進めることで、同じように日本企業ばかりを狙ったAIを使った攻撃インフラを6台発見しました。", "section": "3"},
+    {"statistic": "Targeted companies that published data-leak notices, Sept–Oct 2026", "value": "8社 (8)", "quote": "標的とされていたと我々が確認した日本企業のうち、2026年9~10月ですでに情報漏えいのリリースを出している企業は8社あり、同一の攻撃グループによる犯行により複数の被害が発生していることを示しています。", "section": "3"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "さらに外部機関と連携して調査を進めた結果、あくまで我々が観測できる範囲に限った話になりますが、少なくともその攻撃元インフラからはほぼ日本のみを標的としていることもわかりました。", "section": "2"},
+    {"quote": "日本と韓国だけを狙っているのか、他の国は攻撃していないのか、については現在調査中で、また何かわかりましたらブログで紹介します。", "section": "3"}
+  ],
+  "analyst_notes": "My judgement: The ARTEX confirmation, the ~20-company victim set, the six extra servers and the eight leak notices are GMO's primary observations; the South Korean finance campaign is relayed from CrowdStrike and the overlap with it is an inference from method, not shared infrastructure or indicators. The post gives no IOCs, no actor name, no explanation of how ARTEX was identified, and no detail on models, harnesses or autonomy versus human control, so it supports grouping only at the level of 'one unnamed group, per-campaign hosts, Japan-focused, sector-narrowed'. The six further servers are described as AI-using, not explicitly ARTEX, and should not be counted as ARTEX infrastructure without other evidence.",
+  "quotes_worth_keeping": [
+    {"quote": "相次ぐ不正アクセスの攻撃元の多くがAIであることを確認", "section": "1"},
+    {"quote": "国と業種を絞った攻撃キャンペーンを行っており、キャンペーンごとに別の攻撃用ホストを用意して攻撃を実行してきていることが見てとれます。", "section": "2"}
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "file_md": "zscaler2026artexkoreanfinance.md",
+  "file_pdf": "",
+  "citekey": "zscaler2026artexkoreanfinance",
+  "short_name": "Zscaler: ARTEX against South Korean finance (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.zscaler.com/blogs/security-research/threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-14",
+  "title": "Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions",
+  "publisher": "Zscaler ThreatLabz",
+  "authors": [],
+  "published": "2026-10-14",
+  "published_page": "1",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Zscaler ThreatLabz says a financially motivated, Chinese-speaking actor configured ARTEX with DeepSeek, GLM and Grok backends to break into peripheral web apps at several South Korean financial firms and steal PII on about 67,000 people, then used Claude Code to plan how to sell it.",
+  "summary": "Zscaler ThreatLabz reports a campaign, first seen in late September 2026, in which one threat actor used the open-source agentic pentest framework ARTEX against multiple South Korean financial firms and exfiltrated PII belonging to about 67,000 people. ThreatLabz assesses with moderate confidence that the actor is financially motivated and Chinese-speaking; it gives no tracking name. ARTEX agents found and probed peripheral internet-facing web apps (customer inquiry portals, employee mobile app backends), not core banking, then exploited SQL injection and authentication bypass. The operator set DeepSeek v4.1-flash as the primary model, with Zhipu AI GLM-5.3 and SpaceXAI Grok 4.6 for supplementary reasoning. After the theft, the actor used Claude Code sessions to ask how to sell the data and to find Korean-language Telegram channels. The blog describes ARTEX as a harness with planner, worker and reporting components, developed by \"Autumn-27\", and notes its default blocklist excluded government and university targets but not financial institutions. After public disclosure the developer made the project closed source, though copies and forks may persist. The post gives no IOCs beyond behavioural indicators and no methodology.",
+  "period_covered": "campaign first observed late September 2026",
+  "sectors": ["financial services"],
+  "regions": ["South Korea"],
+  "threat_actors": [
+    {"name": "Unnamed financially motivated, Chinese-speaking threat actor", "aliases_in_report": ["the threat actor"], "sections": ["2", "3.2", "4", "8"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3.1", "3.2", "4", "5", "6", "8"]},
+    {"name": "Claude Code", "sections": ["4"]},
+    {"name": "DeepSeek v4.1-flash (LLM backend)", "sections": ["3.2"]},
+    {"name": "Zhipu AI GLM-5.3 (LLM backend)", "sections": ["3.2"]},
+    {"name": "SpaceXAI Grok 4.6 (LLM backend)", "sections": ["3.2"]}
+  ],
+  "vulnerabilities": [
+    {"id": "SQL injection in peripheral web applications (no CVE given)", "sections": ["4"]},
+    {"id": "Authentication bypass in peripheral web applications (no CVE given)", "sections": ["4"]}
+  ],
+  "protocols_technologies": ["LLM APIs (api.anthropic.com, api.deepseek.com, open.bigmodel.cn, api.x.ai)", "customer-facing inquiry portals", "employee-facing mobile application backends", "HTTPS", "Telegram", ".aspx / .jsp web shells (potential)"],
+  "attack_techniques": [
+    {"id": "", "name": "SQL injection", "sections": ["4"]},
+    {"id": "", "name": "Authentication bypass", "sections": ["4"]},
+    {"id": "", "name": "Sequential enumeration against login and search endpoints", "sections": ["7"]},
+    {"id": "", "name": "Exfiltration of financial PII over HTTPS", "sections": ["4", "7"]},
+    {"id": "", "name": "Web shell activity (potential)", "sections": ["7"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "Title"},
+    {"pages": "2", "section": "Introduction"},
+    {"pages": "3.1", "section": "Recommendations"},
+    {"pages": "3.2", "section": "Threat Details (clipper labels it 'Recommendations (part 2)')"},
+    {"pages": "4", "section": "How it Works; Attack chain"},
+    {"pages": "5", "section": "ARTEX architecture and agent workflow"},
+    {"pages": "6", "section": "ARTEX guardrails and scope controls"},
+    {"pages": "7", "section": "Behavioral Indicators"},
+    {"pages": "8", "section": "Conclusion"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "A threat actor abused ARTEX against multiple South Korean financial firms from late September 2026 and exfiltrated PII belonging to approximately 67,000 individuals.",
+      "detail": "Stolen records included full names, phone numbers, annual income and loan limits, which ThreatLabz says could support later fraud and social engineering. The firms are not named or counted.",
+      "section": "Introduction; How it Works",
+      "sections": ["2", "4"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "First observed in late September 2026, the campaign affected multiple South Korean financial firms and resulted in the exfiltration of personally identifiable information (PII) belonging to approximately 67,000 individuals.", "section": "2", "why": "Gives timeline, victim sector, country and data volume"},
+        {"quote": "Stolen records included full names, phone numbers, annual income figures, and loan limits. This information could support subsequent financial fraud and social engineering.", "section": "4", "why": "Specifies data types stolen and likely downstream use"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["victimology", "financial-sector", "south-korea", "data-theft", "timeline"]
+    },
+    {
+      "id": "F2",
+      "finding": "ThreatLabz assesses with moderate confidence that the campaign is the work of a financially motivated, Chinese-speaking threat actor.",
+      "detail": "No tracking name, cluster name or overlap with other vendors' clusters is given. The monetisation planning (selling the PII via Telegram) is consistent with the financial-motive call, but the post does not explain the basis for the Chinese-speaking judgement.",
+      "section": "Introduction",
+      "sections": ["2", "4"],
+      "report_confidence": "assesses with moderate confidence",
+      "supporting": [
+        {"quote": "ThreatLabz assesses with moderate confidence that the campaign is the work of a financially motivated, Chinese-speaking threat actor.", "section": "2", "why": "The attribution statement and its confidence level"},
+        {"quote": "The threat actor used Claude Code sessions to seek advice on selling stolen South Korean financial PII and to locate Korean-language Telegram channels used to sell stolen data.", "section": "4", "why": "Monetisation activity backs the financial motive"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "financially-motivated", "chinese-speaking", "grouping"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX agents autonomously identified, probed and exploited peripheral internet-facing web applications outside core banking, using SQL injection and authentication bypass.",
+      "detail": "Targets were customer-facing inquiry portals and employee-facing mobile application backends. The conclusion frames ARTEX more softly as having 'supported' reconnaissance and exploitation, so the human/AI split is not quantified.",
+      "section": "How it Works; Conclusion",
+      "sections": ["2", "4", "8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX agents autonomously identified and probed peripheral internet-facing web applications outside the institutions’ core banking infrastructure, including customer-facing inquiry portals and employee-facing mobile application backends.", "section": "4", "why": "States autonomous recon and the peripheral targets"},
+        {"quote": "LLM-driven agents identified and exploited vulnerabilities including SQL injection and authentication bypass in the peripheral web applications to gain unauthorized access.", "section": "4", "why": "Names the exploited vulnerability classes"}
+      ],
+      "contradicting": [
+        {"quote": "The threat actor used ARTEX to support reconnaissance and exploitation in targeting South Korean financial institutions.", "section": "8", "why": "Frames ARTEX as supporting the actor, not fully autonomous"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["initial-access", "autonomy", "web-applications", "sqli", "auth-bypass", "tradecraft"]
+    },
+    {
+      "id": "F4",
+      "finding": "The operator configured ARTEX with DeepSeek v4.1-flash as the primary LLM backend and Zhipu AI GLM-5.3 and SpaceXAI Grok 4.6 for supplementary reasoning, and separately used Claude Code for monetisation planning.",
+      "detail": "This is the operator-specific harness configuration: ARTEX did the intrusion work on non-Anthropic models, while Claude Code sessions were used after the theft to ask about selling the data and finding Korean-language Telegram channels. Defenders are told to watch for calls to api.anthropic.com, api.deepseek.com, open.bigmodel.cn and api.x.ai.",
+      "section": "Threat Details; How it Works; ARTEX architecture and agent workflow",
+      "sections": ["3.2", "4", "5", "7"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The harness supported multiple LLM backends. In this campaign, the threat actor configured ARTEX to use the services listed in Table 1.", "section": "5", "why": "Ties the Table 1 backends to this operator's configuration"},
+        {"quote": "The threat actor used Claude Code sessions to seek advice on selling stolen South Korean financial PII and to locate Korean-language Telegram channels used to sell stolen data.", "section": "4", "why": "Shows a second harness (Claude Code) used for monetisation"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["models", "harness", "claude-code", "deepseek", "monetisation", "grouping"]
+    },
+    {
+      "id": "F5",
+      "finding": "ARTEX is an open-source agentic pentest framework released on GitHub by the developer \"Autumn-27\" that uses a harness with planner, worker and reporting components, and was made closed source after the abuse was disclosed.",
+      "detail": "The harness feeds task state and prior results to the model, which picks the next action for a worker to run. ThreatLabz says copies and forks may still circulate after the closure.",
+      "section": "Threat Details; ARTEX architecture and agent workflow",
+      "sections": ["2", "3.2", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an agentic penetration testing framework originally released on GitHub by the developer \"Autumn-27\".", "section": "3.2", "why": "Names the developer and original distribution channel"},
+        {"quote": "The planner divides the engagement into tasks, while worker agents execute tools and store findings, and the reporting component generates a report containing validated findings.", "section": "5", "why": "Describes the internal component architecture"},
+        {"quote": "Following public disclosure of the abuse, the ARTEX developer made the project closed source. However, previously downloaded copies and forks may remain available.", "section": "3.2", "why": "Records the takedown and residual fork risk"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tool-facts", "architecture", "developer", "takedown", "forks"]
+    },
+    {
+      "id": "F6",
+      "finding": "ARTEX's default blocklist restricted targeting of government entities and universities but did not cover financial institutions.",
+      "detail": "ThreatLabz cites ARTEX source code (shown as a figure not captured in the clipping) and recommends enforcing scope through configuration and code rather than prompts alone.",
+      "section": "ARTEX guardrails and scope controls",
+      "sections": ["3.1", "6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX included guardrails intended to restrict targeting of government entities and universities through a default blocklist. However, these restrictions did not extend to financial institutions, as shown in ARTEX’s source code below.", "section": "6", "why": "States blocklist scope and the financial-sector gap"},
+        {"quote": "...isolate it from production, avoid storing production credentials in it, and enforce testing scope through configuration and code rather than prompts alone. Review forks before execution.", "section": "3.1", "why": "Recommendation implies prompt-only scoping is weak"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["guardrails", "blocklist", "tool-facts", "scope-controls"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Individuals whose PII was exfiltrated", "value": "approximately 67,000", "quote": "...resulted in the exfiltration of personally identifiable information (PII) belonging to approximately 67,000 individuals.", "section": "2"},
+    {"statistic": "Campaign phases", "value": "four", "quote": "The campaign unfolds in four phases from ARTEX-assisted reconnaissance and exploitation to data theft and monetization planning.", "section": "4"}
+  ],
+  "limitations_stated_by_report": [],
+  "analyst_notes": "My judgement: this is primary ThreatLabz reporting on one operator; it does not relay other vendors' findings or name any overlapping cluster (no tracking name, no link to Storm-0940 or other vendors' names), so grouping it with other ARTEX users rests on our own comparison. Evidence is thin: no victim names or count of firms, no network IOCs, no ATT&CK IDs, no explanation of the Chinese-speaking judgement, and the blocklist code figure is missing from the clipping. The Claude Code monetisation detail and the DeepSeek/GLM/Grok backend set are the most distinctive grouping markers. The 'autonomously' language in the attack chain is softened in the conclusion to 'support', so treat the autonomy level as unquantified.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX is an open source agentic penetration testing framework developed in China that uses large language models (LLMs) to automate reconnaissance and exploitation tasks.", "section": "2"},
+    {"quote": "It orchestrates multiple LLM backends to autonomously perform reconnaissance, vulnerability identification, and exploitation, significantly lowering the technical barrier for conducting complex intrusion campaigns.", "section": "3.2"},
+    {"quote": "The harness provides the model with the current task state and previous results. The model selects the next action, a worker executes the selected tool against the target, and the results are returned to the model to inform subsequent actions.", "section": "5"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "draft": "main",
+ "section": "s1",
+ "change": "add_paragraph",
+ "text": "Edge devices came first.",
+ "uses": [
+  "F-01"
+ ],
+ "checks": [],
+ "reason": "Uses its evidence.",
+ "by": "Claude",
+ "createdAt": "2026-12-07T02:00:00.000Z"
+}

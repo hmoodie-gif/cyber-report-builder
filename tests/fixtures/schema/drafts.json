@@ -1,0 +1,738 @@
+{
+ "$comment": "Parity fixtures (#51): each case's doc and the reason codes (code:field) the page and validate_pack.py must both give. No codes: the doc is good, and the JSON Schema (schema/) must accept it; any code: the schema must reject it, unless schemaBlind says why JSON Schema can't. Macros, expanded by the tests: {\"$repeat\": [s, n]} is s repeated n times, {\"$list\": [x, n]} a list of n copies of x, {\"$keys\": [x, n]} an object of n keys k0... with the value x.",
+ "cases": [
+  {
+   "name": "empty",
+   "doc": {
+    "sections": []
+   },
+   "codes": []
+  },
+  {
+   "name": "every element kind",
+   "doc": {
+    "v": 1,
+    "name": "Draft 1",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "sections": [
+     {
+      "id": "s1",
+      "title": "Edge devices",
+      "claim": "Edge devices were the way in.",
+      "fw": "s-1",
+      "done": [
+       "claim",
+       "takeaway"
+      ],
+      "elements": [
+       {
+        "uid": "a1",
+        "kind": "card",
+        "ref": "F-01",
+        "text": "Report text.",
+        "details": true,
+        "detailsText": "Edited details."
+       },
+       {
+        "uid": "a2",
+        "kind": "card",
+        "ref": "OLD-7",
+        "text": ""
+       },
+       {
+        "uid": "a3",
+        "kind": "note",
+        "text": "A paragraph.",
+        "uses": [
+         "F-01",
+         "INC-1"
+        ]
+       },
+       {
+        "uid": "a4",
+        "kind": "visual",
+        "title": "Kill chain",
+        "goal": "Show the path",
+        "instructions": "Draw it."
+       },
+       {
+        "uid": "a5",
+        "kind": "table",
+        "md": "| A | B |\n| --- | --- |\n| 1 | 2 |",
+        "caption": "Counts",
+        "wide": true
+       },
+       {
+        "uid": "a6",
+        "kind": "image",
+        "asset": "0123456789abcdef0123456789abcdef",
+        "caption": "Figure 1",
+        "alt": "A diagram"
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "title": null,
+      "elements": []
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "an older draft: items, and a card's note",
+   "doc": {
+    "sections": [
+     {
+      "id": "o",
+      "items": [
+       {
+        "uid": "x1",
+        "kind": "card",
+        "ref": "F-01",
+        "note": "old text"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "at every limit",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "card",
+        "ref": "F-01",
+        "detailsText": {
+         "$repeat": [
+          "d",
+          20000
+         ]
+        }
+       },
+       {
+        "kind": "note",
+        "uses": {
+         "$list": [
+          "F-01",
+          40
+         ]
+        }
+       },
+       {
+        "kind": "visual",
+        "title": {
+         "$repeat": [
+          "t",
+          200
+         ]
+        },
+        "goal": {
+         "$repeat": [
+          "g",
+          4000
+         ]
+        },
+        "instructions": {
+         "$repeat": [
+          "i",
+          20000
+         ]
+        }
+       },
+       {
+        "kind": "table",
+        "md": {
+         "$repeat": [
+          "m",
+          20000
+         ]
+        },
+        "caption": {
+         "$repeat": [
+          "c",
+          300
+         ]
+        }
+       },
+       {
+        "kind": "image",
+        "asset": "0123456789abcdef0123456789abcdef",
+        "caption": {
+         "$repeat": [
+          "c",
+          300
+         ]
+        },
+        "alt": {
+         "$repeat": [
+          "a",
+          300
+         ]
+        }
+       }
+      ],
+      "claim": {
+       "$repeat": [
+        "c",
+        300
+       ]
+      },
+      "done": [
+       "d0",
+       "d1",
+       "d2",
+       "d3",
+       "d4",
+       "d5",
+       "d6",
+       "d7",
+       "d8",
+       "d9",
+       "d10",
+       "d11"
+      ]
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "no sections",
+   "doc": {},
+   "codes": [
+    "wrong-shape:sections"
+   ]
+  },
+  {
+   "name": "sections not a list",
+   "doc": {
+    "sections": "x"
+   },
+   "codes": [
+    "wrong-shape:sections"
+   ]
+  },
+  {
+   "name": "a section as text",
+   "doc": {
+    "sections": [
+     "x"
+    ]
+   },
+   "codes": [
+    "bad-entry:sections"
+   ]
+  },
+  {
+   "name": "section title a number",
+   "doc": {
+    "sections": [
+     {
+      "id": "s",
+      "title": 5,
+      "elements": []
+     }
+    ]
+   },
+   "codes": [
+    "not-text:title"
+   ]
+  },
+  {
+   "name": "claim too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "claim": {
+       "$repeat": [
+        "c",
+        301
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-long:claim"
+   ]
+  },
+  {
+   "name": "claim a number",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "claim": 5
+     }
+    ]
+   },
+   "codes": [
+    "not-text:claim"
+   ]
+  },
+  {
+   "name": "plan link unsafe",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "fw": "a b<c>"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:fw"
+   ]
+  },
+  {
+   "name": "done not a list",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "done": "claim"
+     }
+    ]
+   },
+   "codes": [
+    "wrong-shape:done"
+   ]
+  },
+  {
+   "name": "done step a number",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "done": [
+       5
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:done"
+   ]
+  },
+  {
+   "name": "13 done steps",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [],
+      "done": [
+       "d0",
+       "d1",
+       "d2",
+       "d3",
+       "d4",
+       "d5",
+       "d6",
+       "d7",
+       "d8",
+       "d9",
+       "d10",
+       "d11",
+       "d12"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-many:done"
+   ]
+  },
+  {
+   "name": "elements not a list",
+   "doc": {
+    "sections": [
+     {
+      "id": "s",
+      "elements": "x"
+     }
+    ]
+   },
+   "codes": [
+    "wrong-shape:elements"
+   ]
+  },
+  {
+   "name": "an element as text",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       "x"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:elements"
+   ]
+  },
+  {
+   "name": "unknown element kind",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "uid": "e",
+        "kind": "chart"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "draft-kind:elements"
+   ]
+  },
+  {
+   "name": "element without a kind",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "uid": "e",
+        "text": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "draft-kind:elements"
+   ]
+  },
+  {
+   "name": "card ref not an id",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "card",
+        "ref": "a/b"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:elements"
+   ]
+  },
+  {
+   "name": "details text too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "card",
+        "ref": "F-01",
+        "detailsText": {
+         "$repeat": [
+          "d",
+          20001
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:detailsText"
+   ]
+  },
+  {
+   "name": "details text a number",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "card",
+        "ref": "F-01",
+        "detailsText": 5
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "not-text:detailsText"
+   ]
+  },
+  {
+   "name": "paragraph uses a bad id",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "note",
+        "text": "x",
+        "uses": [
+         "a/b"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:uses"
+   ]
+  },
+  {
+   "name": "paragraph uses 41 cards",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "note",
+        "text": "x",
+        "uses": [
+         "F-00",
+         "F-01",
+         "F-02",
+         "F-03",
+         "F-04",
+         "F-05",
+         "F-06",
+         "F-07",
+         "F-08",
+         "F-09",
+         "F-10",
+         "F-11",
+         "F-12",
+         "F-13",
+         "F-14",
+         "F-15",
+         "F-16",
+         "F-17",
+         "F-18",
+         "F-19",
+         "F-20",
+         "F-21",
+         "F-22",
+         "F-23",
+         "F-24",
+         "F-25",
+         "F-26",
+         "F-27",
+         "F-28",
+         "F-29",
+         "F-30",
+         "F-31",
+         "F-32",
+         "F-33",
+         "F-34",
+         "F-35",
+         "F-36",
+         "F-37",
+         "F-38",
+         "F-39",
+         "F-40"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-many:uses"
+   ]
+  },
+  {
+   "name": "visual title too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "visual",
+        "title": {
+         "$repeat": [
+          "t",
+          201
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:title"
+   ]
+  },
+  {
+   "name": "visual goal too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "visual",
+        "goal": {
+         "$repeat": [
+          "g",
+          4001
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:goal"
+   ]
+  },
+  {
+   "name": "table too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "table",
+        "md": {
+         "$repeat": [
+          "m",
+          20001
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:md"
+   ]
+  },
+  {
+   "name": "table caption too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "table",
+        "md": "",
+        "caption": {
+         "$repeat": [
+          "c",
+          301
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:caption"
+   ]
+  },
+  {
+   "name": "image asset not a hash",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "image",
+        "asset": "../../etc"
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:elements"
+   ]
+  },
+  {
+   "name": "image alt too long",
+   "doc": {
+    "sections": [
+     {
+      "id": "s1",
+      "title": "One",
+      "elements": [
+       {
+        "kind": "image",
+        "asset": "0123456789abcdef0123456789abcdef",
+        "alt": {
+         "$repeat": [
+          "a",
+          301
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "too-long:alt"
+   ]
+  }
+ ]
+}

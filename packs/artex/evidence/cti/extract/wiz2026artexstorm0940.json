@@ -1,0 +1,164 @@
+{
+  "citekey": "wiz2026artexstorm0940",
+  "short_name": "Wiz: ARTEX in the wild, Storm-0940 (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+  "file_md": "wiz2026artexstorm0940.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-22",
+  "title": "ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors",
+  "publisher": "Wiz (Wiz Research)",
+  "authors": [],
+  "published": "2026-10-22",
+  "published_page": "1.1",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Wiz Research tracked an ARTEX-using actor, which it says overlaps with Storm-0940, running highly automated identity and application attacks against multiple IT and software vendors through October 2026, and pivoting into other software sectors.",
+  "summary": "Wiz Research says an actor using ARTEX-associated tooling, overlapping with Storm-0940, targeted multiple IT and software vendors throughout October 2026, and that the same infrastructure, tooling and patterns hit the wider sector and other software sectors as attempted supply chain compromises. The activity centred on identity providers (Okta, Entra, Cognito) and Microsoft 365 integrations. Wiz describes a repeatable sequence: map the application from JavaScript bundles, source maps and Swagger/OpenAPI docs; probe authentication with forged OAuth callbacks and unsigned JWTs; password-spray Okta and Entra; register throwaway accounts to test cross-tenant access; and rotate IPs and user agents when blocked. The password spray hit hundreds of users, mainly software engineers, in bursts with a one-second median gap. Sessions ran 24 to 30 hours. Wiz links the activity across organisations through more than 15 user-agent strings, consistent patterns and ARTEX-related indicators, and argues the automatic chaining and adaptation show an agent at work. Most attempts failed. The post does not name victims, countries, the model in use, or how it ties the actor to Storm-0940.",
+  "period_covered": "October 2026",
+  "sectors": ["IT vendors", "software vendors", "other software sectors (attempted supply chain compromises; not named)"],
+  "regions": ["not stated"],
+  "threat_actors": [
+    {"name": "Storm-0940", "aliases_in_report": ["ARTEX-using actor (Wiz's description; Wiz says it overlaps with Storm-0940)"], "sections": ["1.1"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1.1", "1.3"]},
+    {"name": "nmap", "sections": ["1.1"]},
+    {"name": "curl", "sections": ["1.1", "1.3"]},
+    {"name": "Impacket", "sections": ["1.1"]},
+    {"name": "ReconProbe/1.0 (user-agent string)", "sections": ["1.3"]},
+    {"name": "boto and python-urllib (user agents)", "sections": ["1.2"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Okta", "Microsoft Entra ID", "AWS Cognito (InitiateAuth, ForgotPassword, ResendConfirmationCode, SignUp)", "Microsoft 365 integrations", "Microsoft OAuth", "SSO", "JWT (unsigned, alg none)", "Swagger/OpenAPI documentation", "JavaScript bundles and source maps", "Wiz Agentless Workload Detection (HTTP access logs)"],
+  "attack_techniques": [
+    {"id": "", "name": "Password spray", "sections": ["1.2", "1.3"]},
+    {"id": "", "name": "Account recovery abuse", "sections": ["1.2"]},
+    {"id": "", "name": "Unsigned JWT authentication bypass attempts", "sections": ["1.2"]},
+    {"id": "", "name": "Cross-tenant access testing (broken access controls)", "sections": ["1.2"]}
+  ],
+  "section_map": [
+    {"pages": "1.1", "section": "Intro, What is ARTEX?, attack sequence (map the application, probe authentication)"},
+    {"pages": "1.2", "section": "Attack sequence (continued); What it looked like in the logs; Targeting Internal Applications; Targeting OAuth Identity Providers"},
+    {"pages": "1.3", "section": "Cognito sign-up; Password Spraying; Relentless by Design"},
+    {"pages": "1.4", "section": "A clearly agentic attack"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Wiz Research is tracking an ARTEX-using actor, overlapping with Storm-0940, that targeted multiple IT and software vendors throughout October 2026, focusing on identity providers and Microsoft 365 integrations.",
+      "detail": "Wiz says it tried to find authentication bypasses, enumerate APIs and reach the vendors' customer data. Victim names, counts and countries are not stated, and the post does not explain the basis for the Storm-0940 overlap.",
+      "section": "Intro",
+      "sections": ["1.1"],
+      "report_confidence": "not stated (Wiz says the actor is 'overlapping with Storm-0940' and used 'tooling associated with ARTEX')",
+      "supporting": [
+        {"quote": "Wiz Research is tracking an ARTEX-using actor, overlapping with Storm-0940, across multiple targeted software vendors.", "section": "1.1", "why": "actor naming and the Storm-0940 overlap claim"},
+        {"quote": "Throughout October 2026, we identified an actor using tooling associated with ARTEX, an autonomous AI penetration-testing agent, to target multiple IT and software vendors.", "section": "1.1", "why": "timeline, tool and victim sector"},
+        {"quote": "The activity focused on identity providers (Okta, Entra, Cognito) and abuse of Microsoft 365 integrations.", "section": "1.1", "why": "targeting focus"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "storm-0940", "artex", "software-vendors", "identity"]
+    },
+    {
+      "id": "F2",
+      "finding": "Wiz says the same infrastructure, tooling and attack patterns targeted the IT and software vendor sector as a whole, and that the actor expanded attempted supply chain compromises into other software sectors.",
+      "detail": "Wiz found the wider activity by pivoting on TTPs and IOCs and linked it across organisations using user-agent variety, consistent patterns and ARTEX-related indicators. No indicators, sector names or counts are given in the clipping.",
+      "section": "Intro; Relentless by Design",
+      "sections": ["1.1", "1.3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "However, we have additionally observed the same infrastructure, tooling, and attack patterns targeting the sector as a whole.", "section": "1.1", "why": "sector-wide targeting with shared infrastructure"},
+        {"quote": "Pivoting on identified TTPs and IOCs, we have also identified the same actor expanding their attempted supply chain compromises into other software sectors.", "section": "1.1", "why": "expansion and supply chain intent; pivot method"},
+        {"quote": "This variety, combined with the consistent attack patterns and ARTEX-related indicators, helped us connect the activity across multiple organizations.", "section": "1.3", "why": "basis for clustering activity across victims"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["clustering", "supply-chain", "infrastructure", "software-vendors"]
+    },
+    {
+      "id": "F3",
+      "finding": "Wiz describes ARTEX as an open-source autonomous penetration testing framework published on GitHub by a Chinese developer in July 2026, where a planner agent picks steps and worker agents run tools such as nmap, curl and Impacket.",
+      "detail": "Wiz adds that ARTEX won Baidu's 'Agent+' red team challenge in September 2026 and that results feed a shared graph of assets and findings. The post does not name the developer, the model used, versions or forks.",
+      "section": "What is ARTEX?",
+      "sections": ["1.1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an open-source autonomous penetration testing framework. A Chinese developer published it on GitHub in July 2026, and it won Baidu's \"Agent+\" red team challenge that September.", "section": "1.1", "why": "tool origin, release date and competition win"},
+        {"quote": "In practice, an operator supplies a target and an objective. A planner agent then chooses the next step, worker agents run tools like nmap, curl, and Impacket, and every result feeds a shared graph of assets and findings.", "section": "1.1", "why": "tool architecture and operator role"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "tool-architecture", "agentic-ai"]
+    },
+    {
+      "id": "F4",
+      "finding": "Across the investigated environments, Wiz saw a consistent sequence: map the application, probe authentication, attack identity providers and login flows, test tenant isolation, and adapt to defences.",
+      "detail": "The agent pulled JavaScript bundles, source maps and Swagger/OpenAPI docs, then called internal API routes found only in those source maps, forged OAuth callbacks and sent unsigned JWTs to more than 60 SSO route variants in two minutes, and abused Cognito account recovery and sign-up.",
+      "section": "What is ARTEX?; Targeting Internal Applications; Targeting OAuth Identity Providers",
+      "sections": ["1.1", "1.2", "1.3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Map the application: Download JavaScript bundles, exposed source maps, runtime configurations, and Swagger/OpenAPI documentation to discover internal API routes and application functionality.", "section": "1.1", "why": "first stage of the repeatable playbook"},
+        {"quote": "Not long after, it started calling internal API routes by name. The only place those route names appear is in the source maps it had just downloaded.", "section": "1.2", "why": "log evidence that recon output fed later steps"},
+        {"quote": "The agent bombarded more than 60 variations of SSO routes with this payload in just two minutes.", "section": "1.2", "why": "scale and speed of unsigned JWT probing"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tradecraft", "identity", "oauth", "jwt", "cognito", "api-enumeration"]
+    },
+    {
+      "id": "F5",
+      "finding": "Wiz tracked a massive, IdP-agnostic password spray against Entra and Okta across many targets, hitting hundreds of users in coordinated bursts with a one-second median gap and focusing on software engineers.",
+      "detail": "Each burst used its own user-agent string and lasted 20 to 60 minutes; some users saw more than a dozen attempts. Wiz calls these characteristics AI-driven.",
+      "section": "Password Spraying",
+      "sections": ["1.3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "We also tracked a massive password spray campaign across many of the observed targets. The activity was IDP-agnostic, hitting both Entra and Okta, and displayed several unique, AI-driven characteristics.", "section": "1.3", "why": "scope of spray and the AI-driven characterisation"},
+        {"quote": "Precise timing: The median gap between authentication attempts was strictly one second.", "section": "1.3", "why": "machine-like timing"},
+        {"quote": "Role-based targeting: The agent primarily focused on accounts belonging to software engineers.", "section": "1.3", "why": "victim role selection"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["password-spray", "entra", "okta", "tradecraft", "victimology"]
+    },
+    {
+      "id": "F6",
+      "finding": "Wiz argues the activity was clearly agentic: steps were chained and adapted automatically, sessions ran 24 to 30 hours, and blocked IPs were replaced within minutes, though no individual technique was novel and most attempts failed.",
+      "detail": "Wiz's signals are automatic chaining (sign-up, confirm, request another company's data), outputs feeding next steps, automatic adaptation to rate limits and blocks, and 'illogical' generic payloads a skilled human would skip. It does not say how much, if any, was human-directed.",
+      "section": "Relentless by Design; A clearly agentic attack",
+      "sections": ["1.3", "1.4"],
+      "report_confidence": "not stated (headed 'A clearly agentic attack')",
+      "supporting": [
+        {"quote": "The activity was persistent and highly automated. Some sessions lasted 24–30 hours, and when IPs were blocked, new addresses appeared within minutes.", "section": "1.3", "why": "duration and automated infrastructure rotation"},
+        {"quote": "Steps were chained automatically: when sign-up was open, it registered with a disposable mailbox, confirmed the account, and immediately requested another company's data.", "section": "1.4", "why": "automatic step chaining signal"},
+        {"quote": "Not all attacks were logical: a human attacker of this skill level is unlikely to spend their time testing generic payloads on the heavily scrutinized Microsoft OAuth flows.", "section": "1.4", "why": "behavioural reasoning for non-human operation"}
+      ],
+      "contradicting": [
+        {"quote": "None of the individual techniques observed are novel. However, together the agent behind this attack is illuminated.", "section": "1.4", "why": "techniques are commonplace; agentic call rests on the combination"},
+        {"quote": "Although most of these attempts failed, the true threat lies in the methodology.", "section": "1.3", "why": "most attempts were unsuccessful"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["agentic-ai", "automation", "autonomy", "infrastructure-rotation"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "SSO route variations hit with unsigned JWT", "value": "more than 60 in two minutes", "quote": "The agent bombarded more than 60 variations of SSO routes with this payload in just two minutes.", "section": "1.2"},
+    {"statistic": "Password spray median gap", "value": "one second", "quote": "Precise timing: The median gap between authentication attempts was strictly one second.", "section": "1.3"},
+    {"statistic": "Password spray burst length", "value": "20 to 60 minutes", "quote": "Sustained execution: Individual bursts lasted anywhere from 20 to 60 minutes.", "section": "1.3"},
+    {"statistic": "Users targeted by password spray", "value": "hundreds", "quote": "The attacks targeted hundreds of users and were executed in highly coordinated bursts.", "section": "1.3"},
+    {"statistic": "Session length", "value": "24–30 hours (some sessions)", "quote": "The activity was persistent and highly automated. Some sessions lasted 24–30 hours, and when IPs were blocked, new addresses appeared within minutes.", "section": "1.3"},
+    {"statistic": "User-agent strings observed", "value": "more than 15", "quote": "We observed more than 15 different user-agent strings across the victims", "section": "1.3"}
+  ],
+  "limitations_stated_by_report": [],
+  "analyst_notes": "My judgement: the log observations (application mapping, OAuth/JWT probing, Cognito abuse, password spray metrics, user-agent rotation) are Wiz's primary telemetry from its own and identity-provider logs. The Storm-0940 name appears only in the title and intro with no stated basis or confidence; Storm-0940 is a Microsoft-style tracking name, so the overlap is likely relayed or analyst-matched rather than Wiz's own cluster, but the post does not say which vendor it comes from. The ARTEX background (Chinese developer, July 2026 GitHub release, Baidu 'Agent+' win, planner/worker design) is unsourced context, and the post never names the model or harness, so it gives no evidence on ARTEX versus Claude Code or other agents. Treat it as a strong behavioural description of one cluster's tradecraft and a weak attribution source; no indicators, victim names or countries survive in the clipping.",
+  "quotes_worth_keeping": [
+    {"quote": "Wiz Research is tracking an ARTEX-using actor, overlapping with Storm-0940, across multiple targeted software vendors.", "section": "1.1"},
+    {"quote": "Pivoting on identified TTPs and IOCs, we have also identified the same actor expanding their attempted supply chain compromises into other software sectors.", "section": "1.1"},
+    {"quote": "While a human attacker is bound by time constraints and fatigue, an autonomous agent does not give up. It simply continues to iterate until it finds a single weak point.", "section": "1.3"},
+    {"quote": "Adaptation was automatic: when a login page started rate-limiting, the agent moved to a different endpoint on the same host.", "section": "1.4"}
+  ]
+}

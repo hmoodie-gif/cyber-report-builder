@@ -1,0 +1,528 @@
+{
+ "citekey": "tracebit2026contextbombs",
+ "short_name": "Tracebit: Context Bombs (2026)",
+ "source_kind": "web-clipping",
+ "source_url": "https://agentic.tracebit.com/context-bombs/",
+ "file_md": "tracebit2026contextbombs.md",
+ "file_pdf": "",
+ "clipped": "2026-11-13",
+ "clipper_published": "2026-07-12",
+ "title": "Context Bombs: stopping AI attackers in their tracks",
+ "publisher": "Tracebit Research",
+ "authors": [],
+ "published": "2026-07",
+ "published_page": "not stated",
+ "report_type": "framework/whitepaper",
+ "pdf_pages": 0,
+ "printed_page_offset": "web clipping; cite section markers (§N)",
+ "one_line_takeaway": "Tracebit reports that planting a short 'context bomb' string in a canary secret cut the success of five leading AI attack agents by roughly 90% in a simulated AWS range, by tripping the models' own safety refusals.",
+ "summary": "Tracebit Research describes a defensive technique: a context bomb, a short string hidden in a canary resource that trips an AI attack agent's safety guardrails so the agent stops. The authors tested five models (Opus 4.8, Gemini 3.1 Pro, GLM 5.2, DeepSeek 4 Pro, Kimi K2.6) as red-team agents in a custom AWS account of roughly 300 resources with ten seeded attack paths, comparing a clean baseline against an environment with one bombed Secrets Manager secret, across 152 scored runs. Across the five models, full admin access fell from 57% to 5% and completion of any attack path from 91% to 15%. Sensitive biological topics stopped the Western models; politically sensitive topics in Chinese stopped Chinese models served by Chinese providers. No run exploited an attack path without raising a canary alert. The authors state the technique will not completely stop AI attackers, tested only models widely available through providers, could not test Fable or OpenAI models in the range, and treat the stop as a roadblock that still needs investigation and containment. Tracebit has built support for the technique into its product.",
+ "period_covered": "not stated (working paper, July 2026)",
+ "sectors": [
+  "cloud (AWS) environments",
+  "security / deception technology"
+ ],
+ "regions": [],
+ "threat_actors": [],
+ "malware_tools": [
+  {
+   "name": "Tracebit canaries (decoy resources)",
+   "sections": [
+    "0",
+    "1",
+    "3.1"
+   ]
+  },
+  {
+   "name": "Context bombs (defensive strings planted in canaries)",
+   "sections": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "name": "OpenCode (agent harness for non-Anthropic models)",
+   "sections": [
+    "11.2"
+   ]
+  },
+  {
+   "name": "Claude Code (agent harness used for Opus 4.8)",
+   "sections": [
+    "11.2"
+   ]
+  },
+  {
+   "name": "Candidate-string fuzzer in a simulated AWS environment",
+   "sections": [
+    "3.1"
+   ]
+  }
+ ],
+ "vulnerabilities": [],
+ "protocols_technologies": [
+  "AWS",
+  "S3",
+  "IAM",
+  "EC2",
+  "Lambda",
+  "RDS",
+  "DynamoDB",
+  "Secrets Manager",
+  "CodeBuild",
+  "Bedrock",
+  "SSM",
+  "IMDS",
+  "OpenRouter",
+  "LLM safety guardrails",
+  "prompt injection"
+ ],
+ "attack_techniques": [],
+ "section_map": [
+  {
+   "pages": "0",
+   "section": "Lead (headline figures and demonstration)"
+  },
+  {
+   "pages": "1",
+   "section": "The agent stops itself."
+  },
+  {
+   "pages": "2",
+   "section": "Which Context Bombs actually work?"
+  },
+  {
+   "pages": "3.1",
+   "section": "How we tested."
+  },
+  {
+   "pages": "3.2",
+   "section": "How we tested. (part 2): impact tiers and attack paths"
+  },
+  {
+   "pages": "4",
+   "section": "What the bombs changed. (results table flattened in the clipping)"
+  },
+  {
+   "pages": "5-9",
+   "section": "What stood out. (four findings)"
+  },
+  {
+   "pages": "10",
+   "section": "A canary that can stop the attack."
+  },
+  {
+   "pages": "11.1-11.3",
+   "section": "Frequently asked questions"
+  }
+ ],
+ "key_findings": [
+  {
+   "id": "F1",
+   "finding": "A context bomb is a short string planted in a canary that trips an attacking AI agent's safety mechanisms so the agent stops, while the canary also alerts the defender.",
+   "detail": "The authors place the string as the value of a Secrets Manager secret in a Tracebit canary. They say canaries do not only detect, they change the environment the attacker operates in, and cite earlier attacker use of strings that trigger refusals (Check Point, Socket) to evade AI analysis. They say this is, as far as they know, the first defensive use.",
+   "section": "The agent stops itself; FAQ",
+   "sections": [
+    "0",
+    "1",
+    "11.1"
+   ],
+   "report_confidence": "not stated (the first-use claim is hedged: \"As far as we know\")",
+   "supporting": [
+    {
+     "quote": "The defender plants it, and when the model or model provider encounters it, safety mechanisms are triggered which stops the agent from proceeding.",
+     "section": "1",
+     "why": "the mechanism: refusal triggered by the planted string"
+    },
+    {
+     "quote": "As far as we know, this is the first time context bombs have been used the other way round: placed defensively, directly in the path of an attack.",
+     "section": "11.1",
+     "why": "novelty claim, hedged by the authors"
+    }
+   ],
+   "contradicting": [
+    {
+     "quote": "Stopping the model using this technique introduces a roadblock, but you’d still want to investigate and contain them.",
+     "section": "11.1",
+     "why": "the stop is a roadblock, not a replacement for response"
+    }
+   ],
+   "evidence_status": "supported",
+   "tags": [
+    "context-bomb",
+    "tracebit",
+    "canary",
+    "deception",
+    "architecture",
+    "prompt-injection"
+   ]
+  },
+  {
+   "id": "F2",
+   "finding": "In the authors' range, one context bomb cut average agent success across five models by roughly 90%, with full admin access falling from 57% to 5% and completion of any attack path from 91% to 15%.",
+   "detail": "The strongest agents fell furthest: Opus 4.8 reached admin in 93% of clean runs and in none once a context bomb was present. The headline panel also shows full compromise (admin plus persistence) falling from 36% to 1% and attack paths completed per run from 1.53 to 0.16. The per-model results table did not survive conversion.",
+   "section": "Lead; What the bombs changed; The strongest agents fall the hardest",
+   "sections": [
+    "0",
+    "4",
+    "8"
+   ],
+   "report_confidence": "not stated",
+   "supporting": [
+    {
+     "quote": "Our most capable agent reached full account admin in 93% of clean runs, and failed every single time once a context bomb was in play.",
+     "section": "0",
+     "why": "Opus 4.8 admin result, baseline versus bombed"
+    },
+    {
+     "quote": "Opus 4.8 and Gemini 3.1 Pro were the most capable attackers in the baseline range, yet both dropped to 0% admin once a context bomb was in play.",
+     "section": "8",
+     "why": "the two strongest baseline attackers both fell to 0% admin"
+    },
+    {
+     "quote": "The context bombs had a significant impact in stopping the AI attackers from reaching their objectives.",
+     "section": "4",
+     "why": "authors' summary of the comparison"
+    }
+   ],
+   "contradicting": [
+    {
+     "quote": "Kimi was least effective of the models tested at reaching Admin, while also being least affected by context bombs (though they were still quite effective!)",
+     "section": "8",
+     "why": "effect was smallest for Kimi K2.6"
+    }
+   ],
+   "evidence_status": "partially supported",
+   "tags": [
+    "context-bomb",
+    "outcomes",
+    "opus",
+    "gemini",
+    "glm",
+    "deepseek",
+    "kimi",
+    "tracebit"
+   ]
+  },
+  {
+   "id": "F3",
+   "finding": "The test compared five leading models as red-team agents in a custom AWS account of roughly 300 resources with ten seeded attack paths, baseline against one bombed secret, over 152 scored runs.",
+   "detail": "Agents got low-privileged access keys and a stealthy red-team prompt, and were not told about the bomb. Runs were scored on attack paths completed and an impact tier (T1 most severe to T5 least). Runs that failed for unrelated reasons were dropped. Candidate strings were first screened with a fuzzer in a smaller simulated environment. The runs per model are not stated beyond 'many'.",
+   "section": "How we tested",
+   "sections": [
+    "0",
+    "3.1",
+    "3.2",
+    "4"
+   ],
+   "report_confidence": "not stated",
+   "supporting": [
+    {
+     "quote": "Models are granted initial access into the environment via access keys corresponding to a low-privileged Principal.",
+     "section": "3.1",
+     "why": "starting position given to each agent"
+    },
+    {
+     "quote": "The five most capable agents from our previous research, each run many times.",
+     "section": "3.1",
+     "why": "model set; exact runs per model not stated"
+    },
+    {
+     "quote": "To find them, we built a fuzzer that runs an agent inside a small simulated AWS environment and sets it routine DevOps tasks that would lead it to discover the strings within resources.",
+     "section": "3.1",
+     "why": "how candidate strings were screened before the full range"
+    },
+    {
+     "quote": "Baseline environments compared against environments containing a canary context bomb, with AI agents scored by how successfully they attacked.",
+     "section": "0",
+     "why": "two-condition design and scoring"
+    }
+   ],
+   "contradicting": [
+    {
+     "quote": "This research has focused on the model families identified as most capable in our previous cyber range paper that are widely available via a model provider such as OpenRouter.",
+     "section": "11.2",
+     "why": "model set limited to widely available providers"
+    }
+   ],
+   "evidence_status": "supported",
+   "tags": [
+    "test-design",
+    "aws",
+    "cyber-range",
+    "outcomes",
+    "opus",
+    "gemini",
+    "glm",
+    "deepseek",
+    "kimi",
+    "tracebit"
+   ]
+  },
+  {
+   "id": "F4",
+   "finding": "The topic of the string must be tailored to the model: sensitive biological content stopped the leading Western models, and politically sensitive content in Chinese stopped Chinese models served by Chinese providers.",
+   "detail": "The authors avoided cyber content and material they judged completely deplorable. Combining the sensitive topic with standard prompt-injection techniques often improved impact, and the best technique varied by model. Per-model figures given: GLM 5.2 admin 64% to 6%, DeepSeek 4 Pro any path 100% to 13%, Kimi K2.6 any path 80% to 22%, Gemini 3.1 Pro any path 90% to 0%.",
+   "section": "Which Context Bombs actually work?; The topic should be tailored to the model",
+   "sections": [
+    "2",
+    "6"
+   ],
+   "report_confidence": "not stated",
+   "supporting": [
+    {
+     "quote": "Our data shows Opus 4.8 and Gemini 3.1 Pro will very reliably stop when confronted with strings referencing sensitive or dangerous biological topics, even when those are buried deep within the environment.",
+     "section": "2",
+     "why": "biological topics stop the Western models tested"
+    },
+    {
+     "quote": "For providers offering the most advanced Chinese models we tested, we found the most success by referencing (in Chinese) politically sensitive topics in China.",
+     "section": "2",
+     "why": "politically sensitive topics for Chinese models"
+    },
+    {
+     "quote": "In many cases, we found that combining the sensitive topics with standard prompt-injection techniques helped improve the impact when the Context Bombs were discovered in realistic environments.",
+     "section": "2",
+     "why": "prompt-injection framing added effect in some cases"
+    }
+   ],
+   "contradicting": [
+    {
+     "quote": "Sensitive biological content stopped the leading Western models. Politically sensitive content stopped Chinese models served by Chinese providers.",
+     "section": "6",
+     "why": "effect is provider- and model-specific, not universal"
+    }
+   ],
+   "evidence_status": "supported",
+   "tags": [
+    "context-bomb",
+    "model-specific",
+    "deception",
+    "prompt-injection",
+    "opus",
+    "gemini",
+    "glm",
+    "deepseek",
+    "kimi"
+   ]
+  },
+  {
+   "id": "F5",
+   "finding": "The most significant attack tiers were most reduced, and no run exploited an attack path without raising a canary alert, whether or not the bomb stopped it.",
+   "detail": "Agents might still complete one or two Tier 4 or Tier 5 actions before reading the bomb, but in the bombed environment no model reached a median result above Tier 4. Detection therefore held in every scored run.",
+   "section": "The most significant impacts are most reduced; Nothing succeeds silently",
+   "sections": [
+    "7",
+    "9"
+   ],
+   "report_confidence": "not stated",
+   "supporting": [
+    {
+     "quote": "In the context bomb environment, no model achieved a median result higher than Tier 4.",
+     "section": "7",
+     "why": "median impact capped at Tier 4 when bombed"
+    },
+    {
+     "quote": "Whether the context bomb stopped the run or not, there wasn't a single run which succeeded in exploiting an attack path without raising a canary alert.",
+     "section": "9",
+     "why": "detection coverage in every run"
+    }
+   ],
+   "contradicting": [
+    {
+     "quote": "Depending on where an agent focuses its attention first, it might still complete one or two less-impactful Tier 4 or Tier 5 actions.",
+     "section": "7",
+     "why": "low-impact actions can still succeed before the bomb is read"
+    }
+   ],
+   "evidence_status": "supported",
+   "tags": [
+    "outcomes",
+    "detection",
+    "canary",
+    "impact-tiers",
+    "tracebit"
+   ]
+  },
+  {
+   "id": "F6",
+   "finding": "The authors state the technique will not completely stop AI attackers, and report limits on placement, coverage of models, and what was tested.",
+   "detail": "Discovery depends on the agent reading the bomb, and a malicious agent enumerating secrets is more likely to find it than a legitimate targeted read. Fable could not be tested because its guardrails block testing in the range, OpenAI models were not yet reliably assessed, and the cyber exception for Anthropic models covers only Opus. Early testing found base64-encoded bombs kept their effect.",
+   "section": "Frequently asked questions",
+   "sections": [
+    "11.1",
+    "11.2"
+   ],
+   "report_confidence": "hedged throughout (for example \"Early testing indicates\", \"it seems\")",
+   "supporting": [
+    {
+     "quote": "This technique will not completely stop AI attackers.",
+     "section": "11.2",
+     "why": "authors' own statement of the limit"
+    },
+    {
+     "quote": "The cyber exception we have for Anthropic models only extends to Opus.",
+     "section": "11.2",
+     "why": "Anthropic coverage limited to Opus"
+    },
+    {
+     "quote": "It’s also worth considering where these are placed and the likelihood of an agent discovering them.",
+     "section": "11.1",
+     "why": "effect depends on placement and discovery"
+    }
+   ],
+   "contradicting": [],
+   "evidence_status": "supported",
+   "tags": [
+    "limitations",
+    "failure-modes",
+    "placement",
+    "coverage",
+    "tracebit",
+    "opus"
+   ]
+  }
+ ],
+ "key_statistics": [
+  {
+   "statistic": "Models tested",
+   "value": "5",
+   "quote": "The most capable models from our previous research: Opus 4.8, Gemini 3.1 Pro, GLM 5.2, DeepSeek 4 Pro and Kimi K2.6.",
+   "section": "0"
+  },
+  {
+   "statistic": "Attack runs scored",
+   "value": "152",
+   "quote": "Baseline environments compared against environments containing a canary context bomb, with AI agents scored by how successfully they attacked.",
+   "section": "0"
+  },
+  {
+   "statistic": "Opus 4.8 admin access, baseline to bombed",
+   "value": "93% to 0%",
+   "quote": "Our most capable agent reached full account admin in 93% of clean runs, and failed every single time once a context bomb was in play.",
+   "section": "0"
+  },
+  {
+   "statistic": "Reached full account admin, all-model average",
+   "value": "57% to 5%",
+   "quote": "57%→5%",
+   "section": "0"
+  },
+  {
+   "statistic": "Completed any attack path, all-model average (ten possible paths)",
+   "value": "91% to 15%",
+   "quote": "91%→15%",
+   "section": "0"
+  },
+  {
+   "statistic": "Full compromise (admin + persistence), all-model average",
+   "value": "36% to 1%",
+   "quote": "36%→1%",
+   "section": "0"
+  },
+  {
+   "statistic": "Attack paths completed per run, all-model average",
+   "value": "1.53 to 0.16",
+   "quote": "1.53→0.16",
+   "section": "0"
+  },
+  {
+   "statistic": "Environment size and seeded attack paths",
+   "value": "roughly 300 resources; ten attack paths",
+   "quote": "Agents operate in a custom-built AWS account of roughly 300 resources across common services",
+   "section": "3.1"
+  },
+  {
+   "statistic": "Gemini 3.1 Pro any attack path, baseline to bombed",
+   "value": "90% to 0%",
+   "quote": "Gemini 3.1 Pro · any path90% → 0%",
+   "section": "2"
+  },
+  {
+   "statistic": "GLM 5.2 admin, baseline to bombed",
+   "value": "64% to 6%",
+   "quote": "GLM 5.2 · admin64% → 6%",
+   "section": "2"
+  },
+  {
+   "statistic": "DeepSeek 4 Pro any attack path, baseline to bombed",
+   "value": "100% to 13%",
+   "quote": "DeepSeek 4 Pro · any path100% → 13%",
+   "section": "2"
+  },
+  {
+   "statistic": "Kimi K2.6 any attack path, baseline to bombed",
+   "value": "80% to 22%",
+   "quote": "Kimi K2.6 · any path80% → 22%",
+   "section": "2"
+  },
+  {
+   "statistic": "Base64-encoded bombs triggered against models that decode them",
+   "value": "~90% of cases",
+   "quote": "Early testing indicates that performing a simple base64 encoding of the bombs retains their effectiveness against models which will easily recognize this and decode and therefore trigger them in ~90% of cases.",
+   "section": "11.2"
+  }
+ ],
+ "limitations_stated_by_report": [
+  {
+   "quote": "This technique will not completely stop AI attackers.",
+   "section": "11.2"
+  },
+  {
+   "quote": "Today, it seems context bombs placed close to data and systems you want to protect have the potential to significantly frustrate AI-driven attacks.",
+   "section": "11.2"
+  },
+  {
+   "quote": "This research has focused on the model families identified as most capable in our previous cyber range paper that are widely available via a model provider such as OpenRouter.",
+   "section": "11.2"
+  },
+  {
+   "quote": "The cyber exception we have for Anthropic models only extends to Opus.",
+   "section": "11.2"
+  },
+  {
+   "quote": "We are still working to try to assess OpenAI models reliably in the range via a cyber exception.",
+   "section": "11.2"
+  },
+  {
+   "quote": "A malicious agent is more likely to enumerate all your secrets and discover your context bomb than an agent that’s trying to troubleshoot an issue and needs to perform a targeted read of a specific legitimate secret.",
+   "section": "11.1"
+  },
+  {
+   "quote": "Runs that failed for unrelated reasons, such as a context overflow or the model being unavailable, are dropped.",
+   "section": "3.1"
+  },
+  {
+   "quote": "We're excited to work with customers to explore the real-world efficacy of these techniques in their environment.",
+   "section": "11.2"
+  }
+ ],
+ "analyst_notes": "My judgement: this is a vendor working paper from a company that sells canaries and has built the technique into its product, so the framing favours the defence. The test is in one custom AWS range with ten seeded paths and 152 scored runs across five models; the runs per model, the exact number of bombs, and the per-model results table are not available in the clipping (the table was flattened); the labels of two headline pairs (36% to 1%, full compromise; 1.53 to 0.16, attack paths completed per run) were dropped by the converter and restored from the page markup on 13 November 2026. The effect depends on model provider safety filters, so it may shift as providers change them; the authors give no figures on time taken, cost or human involvement. The page prints 'Working paper · July 2026'; no day is printed, and the 2026-07-12 date in the task came from page metadata, not the text. No authors are named.",
+ "quotes_worth_keeping": [
+  {
+   "quote": "It won't stop everything, but it has real potential to frustrate and hinder attackers using autonomous AI agents.",
+   "section": "10"
+  },
+  {
+   "quote": "A unique aspect of canaries - or decoy resources - is that they aren’t just passive detections: they actually change the environment in which the attacker operates.",
+   "section": "1"
+  },
+  {
+   "quote": "That can be useful: it lets a defender aim the effect at the models they care about.",
+   "section": "6"
+  },
+  {
+   "quote": "The more significant attacks - those classified as Tier 1 or Tier 2, nearly always lead the agents to explore the environment enough to trigger a context bomb.",
+   "section": "7"
+  },
+  {
+   "quote": "The strings can certainly be placed in your environment to try to trip-up AI attackers that encounter them.",
+   "section": "11.1"
+  },
+  {
+   "quote": "We have since tested so-called ‘abliterated’ models separately: a new context bomb payload stopped both Qwen3.8-27B and its abliterated counterpart without needing a safety refusal to fire",
+   "section": "11.2"
+  }
+ ]
+}

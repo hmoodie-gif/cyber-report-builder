@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "name": "Before Claude's edit",
+ "at": "2026-12-08T06:05:55.856Z",
+ "auto": true,
+ "draft": {
+  "name": "Draft 1",
+  "sections": [
+   {
+    "id": "s-x",
+    "title": "Old",
+    "elements": []
+   }
+  ]
+ },
+ "canvas": null
+}

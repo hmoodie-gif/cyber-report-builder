@@ -1,0 +1,172 @@
+{
+  "file_md": "crowdstrike2026artexkorea.md",
+  "file_pdf": "",
+  "citekey": "crowdstrike2026artexkorea",
+  "short_name": "CrowdStrike: ARTEX against South Korean finance (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-07",
+  "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+  "publisher": "CrowdStrike",
+  "authors": ["CrowdStrike Counter Adversary Operations"],
+  "published": "2026-10-07",
+  "published_page": 0,
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "CrowdStrike found exposed attacker files showing an unattributed, likely Chinese-speaking, financially motivated actor used the open-source agentic pentest tool ARTEX and several LLMs to breach South Korean financial organisations in late September to early October 2026.",
+  "summary": "CrowdStrike Intelligence says an unattributed threat actor used ARTEX, a recently released open-source agentic penetration testing tool developed in China, together with large language models to target South Korean financial organisations from late September to early October 2026, and that the campaign resulted in exfiltrated data. The primary evidence is attacker-controlled open directories: a CLAUDE.md file with a Chinese-language pentesting prompt on the ARTEX host 38.244.50[.]120, and, on a Hong Kong-based IP address, Claude Code session histories, ARTEX configuration files and Claude memory files. The sessions show a two-server set-up, DeepSeek v4.1-flash as ARTEX's main LLM backend (likely bought through the reseller xcai[.]pro), GLM-5.3 and Grok 4.6 in other sessions, and nine proxy IP addresses. Victim details (a bank loan inquiry service and an employee mobile system) come from Korean industry reporting, and the number of victims is unconfirmed. CrowdStrike assesses with moderate confidence that the actor is a Chinese speaker and financially motivated. It records possible personal details from a résumé prompt but says it cannot definitively tie them to the actor. It expects adversaries to keep experimenting with AI tooling to raise tempo.",
+  "period_covered": "late September to early October 2026 campaign",
+  "sectors": ["financial services", "banking"],
+  "regions": ["South Korea", "Hong Kong (attacker infrastructure)", "China (tool origin; suspected actor location)"],
+  "threat_actors": [
+    {"name": "Unknown threat actor (not attributed to a named adversary)", "aliases_in_report": ["the threat actor", "the attacker", "the user"], "sections": ["1", "2", "3", "4", "5"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "7"]},
+    {"name": "Claude Code", "sections": ["1", "3", "4"]},
+    {"name": "DeepSeek v4.1-flash", "sections": ["3"]},
+    {"name": "GLM-5.3 (Zhipu AI)", "sections": ["3"]},
+    {"name": "Grok 4.6", "sections": ["3"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["agentic AI pentesting tool (ARTEX)", "large language models (LLMs)", "Claude Code session histories and CLAUDE.md / Claude memory files", "LLM API proxy/reseller (xcai[.]pro)", "open directories on attacker servers", "proxy IP addresses", "loan progress inquiry service", "employee mobile work-support system", "Telegram"],
+  "attack_techniques": [
+    {"id": "T1583.003", "name": "Acquire Infrastructure: Virtual Private Server", "sections": ["7"]},
+    {"id": "T1588.007", "name": "Obtain Capabilities: Artificial Intelligence", "sections": ["7"]},
+    {"id": "T1090", "name": "Proxy", "sections": ["7"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance"},
+    {"pages": "2", "section": "Details"},
+    {"pages": "3", "section": "ARTEX Infrastructure Analysis"},
+    {"pages": "4", "section": "Possible Threat Actor Details"},
+    {"pages": "5", "section": "Assessment"},
+    {"pages": "6", "section": "IOCs"},
+    {"pages": "7", "section": "MITRE ATT&CK"},
+    {"pages": "8", "section": "Additional Resources"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "A targeted campaign against South Korean financial organisations, active from late September to early October 2026, used ARTEX with LLMs and resulted in exfiltrated data.",
+      "detail": "CrowdStrike ties the activity to attacker infrastructure it found; the victim-side details (a bank loan progress inquiry service used by brokers and another bank's employee mobile work-support system) come from industry reports, and the number of victims is unconfirmed.",
+      "section": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance; Details; ARTEX Infrastructure Analysis",
+      "sections": ["1", "2", "3"],
+      "report_confidence": "not stated (victim details framed as 'reportedly' and 'purportedly' from industry reports)",
+      "supporting": [
+        {"quote": "CrowdStrike Intelligence identified infrastructure associated with a targeted campaign against South Korean financial organizations that resulted in exfiltrated data.", "section": "1", "why": "Core campaign claim, including data exfiltration"},
+        {"quote": "These files indicate that from late September 2026 to early October 2026, the threat actor targeted South Korean financial organizations with extensive activity leveraging ARTEX and LLMs.", "section": "3", "why": "Attacker files give dates, targets and ARTEX/LLM use"},
+        {"quote": "Targeted organizations overlap with those identified in industry reporting.", "section": "3", "why": "Links attacker-side evidence to publicly reported victims"}
+      ],
+      "contradicting": [
+        {"quote": "beginning in late September 2026, several South Korean financial organizations experienced data breaches. At one affected bank, the threat actor reportedly breached a loan progress inquiry service used by financial brokers.", "section": "2", "why": "Victim details rely on industry reports, hedged as 'reportedly'"},
+        {"quote": "As of this writing, the number of organizations affected remains unconfirmed.", "section": "2", "why": "Scale of the campaign is not established"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["financial-sector", "south-korea", "artex", "agentic-ai", "exfiltration", "campaign"]
+    },
+    {
+      "id": "F2",
+      "finding": "CrowdStrike found the activity through attacker-controlled open directories that exposed a Claude Code CLAUDE.md with a Chinese-language pentesting prompt, plus Claude Code session histories, ARTEX configuration files and Claude memory files.",
+      "detail": "The CLAUDE.md sat on the ARTEX host 38.244.50[.]120 (port 18899) and named a Hong Kong-based IP, whose own open directories held the session histories and configs; this is CrowdStrike's primary evidence.",
+      "section": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance; ARTEX Infrastructure Analysis",
+      "sections": ["1", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The markdown document contained a Chinese-language pentesting prompt that specified how the LLM should conduct pentesting activities. A threat actor-controlled Hong Kong–based IP address also appeared in the document.", "section": "3", "why": "Content of the exposed CLAUDE.md and pivot to Hong Kong IP"},
+        {"quote": "Analysis of the Hong Kong-based IP address identified additional open directories that contained Claude Code session histories, ARTEX configuration files, and Claude memory files.", "section": "3", "why": "Second set of exposed attacker files"},
+        {"quote": "Analysis of threat actor-controlled open directories uncovered Claude Code session histories, ARTEX configuration files, and Claude memory files, providing direct insight into the threat actor's operational methodology and tooling.", "section": "1", "why": "CrowdStrike frames the files as direct insight into tradecraft"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["open-directory", "infrastructure", "claude-code", "artex", "opsec-failure"]
+    },
+    {
+      "id": "F3",
+      "finding": "The actor ran a two-server set-up, with a Hong Kong-based IP as primary infrastructure and 38.244.50[.]120 hosting the ARTEX instance, using DeepSeek v4.1-flash as ARTEX's main LLM backend, GLM-5.3 and Grok 4.6 in other sessions, and nine proxy IP addresses.",
+      "detail": "CrowdStrike says DeepSeek was likely accessed through the likely LLM API proxy/reseller xcai[.]pro; the proxy IPs are listed as IOCs and mapped to T1090 Proxy.",
+      "section": "ARTEX Infrastructure Analysis; IOCs; MITRE ATT&CK",
+      "sections": ["3", "6", "7"],
+      "report_confidence": "'likely' (ARTEX instance 'likely responsible'; DeepSeek 'likely accessed' via 'likely' reseller)",
+      "supporting": [
+        {"quote": "The Hong Kong-based IP address serves as the primary attacker-controlled infrastructure, and the IP address 38.244.50[.]120 hosts the ARTEX instance likely responsible for the described Korean attacks.", "section": "3", "why": "Two-server architecture from session histories"},
+        {"quote": "The ARTEX instance used DeepSeek v4.1-flash as the primary LLM backend, and the threat actor supplemented this LLM with GLM-5.3 (Zhipu AI) and Grok 4.6 for additional Claude Code sessions.", "section": "3", "why": "Names the LLMs behind the operation"},
+        {"quote": "Analysis of Claude Code sessions showed the threat actor also used the following proxy IP addresses during the ARTEX-related activity", "section": "3", "why": "Proxy use drawn from session histories"}
+      ],
+      "contradicting": [
+        {"quote": "The threat actor likely accessed DeepSeek via the likely LLM API proxy/reseller xcai[.]pro.", "section": "3", "why": "LLM access path is hedged twice with 'likely'"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["infrastructure", "llm", "deepseek", "proxy", "iocs", "artex"]
+    },
+    {
+      "id": "F4",
+      "finding": "The activity is not attributed to a named adversary, but CrowdStrike assesses with moderate confidence that the actor is likely a Chinese speaker and financially motivated.",
+      "detail": "The basis given is the use of the Chinese-developed ARTEX and Chinese-language prompts; the actor also asked Claude where Korean breach data is sold and for help finding Korean Telegram data-sales groups.",
+      "section": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance; ARTEX Infrastructure Analysis",
+      "sections": ["1", "3"],
+      "report_confidence": "This assessment is made with moderate confidence",
+      "supporting": [
+        {"quote": "This assessment is made with moderate confidence based on the use of the Chinese-developed tool ARTEX and observed Chinese-language prompts.", "section": "1", "why": "States confidence level and basis for language judgement"},
+        {"quote": "the threat actor asked Claude where threat actors typically sell Korean data breach information and asked Claude for assistance in finding Korean Telegram data sales groups.", "section": "3", "why": "Prompts point to intent to monetise stolen data"}
+      ],
+      "contradicting": [
+        {"quote": "While this activity has not been attributed to a named adversary, the threat actor is likely a Chinese speaker and financially motivated.", "section": "1", "why": "No named-adversary attribution; judgement is probabilistic"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "financial-motivation", "chinese-speaking", "moderate-confidence"]
+    },
+    {
+      "id": "F5",
+      "finding": "A Claude Code session asked Claude to write a security researcher résumé listing the ARTEX activity results and supplied personal details that likely belong to the actor, but CrowdStrike cannot definitively link them.",
+      "detail": "The same Telegram username appears in sessions researching a Telegram-based NFT gift marketplace and was used by an unknown actor against a possible Chinese payment platform; this is a lead, not an identification.",
+      "section": "Possible Threat Actor Details",
+      "sections": ["4"],
+      "report_confidence": "'likely belong to the threat actor'; 'cannot definitively associate'",
+      "supporting": [
+        {"quote": "In one Claude Code session, the user asked Claude to create a security researcher résumé that specifically included bullet points conveying the results of the ARTEX-related activity.", "section": "4", "why": "Source of the possible persona details"},
+        {"quote": "Claude Code sessions conducting vulnerability research on a Telegram-based NFT gift marketplace also used the Telegram username YY520CN.", "section": "4", "why": "Username reused across other activity"}
+      ],
+      "contradicting": [
+        {"quote": "While the personal details included in the prompt likely belong to the threat actor who conducted the ARTEX-related activity, currently available information cannot definitively associate these details with the threat actor.", "section": "4", "why": "Report says the link to the actor is not confirmed"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "persona", "opsec-failure", "telegram"]
+    },
+    {
+      "id": "F6",
+      "finding": "CrowdStrike says the activity shows AI tooling can let a financially motivated actor run multiple intrusions in a short time, and assesses adversaries will likely keep experimenting with AI tooling to raise tempo and capability.",
+      "detail": "This is the report's forward-looking judgement; the campaign's roughly two-week window and multiple victims are the in-report basis, and no tempo metrics are given.",
+      "section": "Assessment",
+      "sections": ["5", "1"],
+      "report_confidence": "CrowdStrike Intelligence assesses that adversaries will likely continue",
+      "supporting": [
+        {"quote": "This activity demonstrates how AI tooling can enable a financially motivated threat actor to conduct multiple intrusions within a short time span.", "section": "5", "why": "Core claim about AI-enabled tempo"},
+        {"quote": "CrowdStrike Intelligence assesses that adversaries will likely continue to experiment with implementing AI tooling in their operations to enhance their operational tempo and capabilities.", "section": "5", "why": "Forward-looking assessment with estimative language"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["agentic-ai", "operational-tempo", "assessment", "trend"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Campaign window", "value": "late September to early October 2026", "quote": "The campaign was active from late September to early October 2026.", "section": "1"},
+    {"statistic": "Number of affected organisations", "value": "remains unconfirmed", "quote": "As of this writing, the number of organizations affected remains unconfirmed.", "section": "2"},
+    {"statistic": "Proxy IP addresses used", "value": "9 listed (Table 1)", "quote": "Analysis of Claude Code sessions showed the threat actor also used the following proxy IP addresses during the ARTEX-related activity", "section": "3"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "As of this writing, the number of organizations affected remains unconfirmed.", "section": "2"},
+    {"quote": "Activity at multiple organizations purportedly involved overlapping IP addresses. Reporting also suggested the attacker used ARTEX based on references to the string ARTEX in HTML files", "section": "2"},
+    {"quote": "While this activity has not been attributed to a named adversary, the threat actor is likely a Chinese speaker and financially motivated.", "section": "1"},
+    {"quote": "currently available information cannot definitively associate these details with the threat actor.", "section": "4"}
+  ],
+  "analyst_notes": "My judgement: this is the primary origin report for the Korean finance cluster, and its own primary evidence is attacker-side only (exposed CLAUDE.md, Claude Code session histories, ARTEX configs and memory files); victim-side facts (which banks, which systems, overlapping IPs, the ARTEX string in HTML) are relayed from a single Korean press source (footnote 1, khan.co.kr) with 'reportedly'/'purportedly' hedging, and CrowdStrike does not show the session contents, prompts or exfiltration evidence, so the exfiltration and 'multiple intrusions' claims are asserted from material readers cannot check. Confidence language is sparse: only the Chinese-speaker/financial-motivation judgement carries 'moderate confidence'; infrastructure roles and the LLM access path are 'likely'. The ATT&CK table is thin and recorded as printed (T1583.003, T1588.007, T1090); it maps no intrusion, discovery or exfiltration techniques, so it cannot by itself drive a TWIN range scenario. For range testing, the useful details are ARTEX steered by a Chinese-language CLAUDE.md pentest prompt, DeepSeek v4.1-flash as the ARTEX backend with other LLMs in side sessions, a two-server split and proxy rotation, and the targeting of broker- and employee-facing web/mobile services; the actor's operational security failures (open directories, résumé prompt) are a detection lead rather than an ARTEX trait. The report includes personal identifiers (name, phone, Telegram handle, date of birth, education, town) that it says it cannot definitively tie to the actor; I have not copied the phone number or date of birth here and they should be handled carefully in any TIA output.",
+  "quotes_worth_keeping": [
+    {"quote": "In this activity, the threat actor leveraged ARTEX, a recently released open-source agentic penetration testing (pentesting) tool developed in China, alongside large language models (LLMs).", "section": "1"},
+    {"quote": "The markdown document contained a Chinese-language pentesting prompt that specified how the LLM should conduct pentesting activities.", "section": "3"},
+    {"quote": "This activity demonstrates how AI tooling can enable a financially motivated threat actor to conduct multiple intrusions within a short time span.", "section": "5"},
+    {"quote": "This assessment is made with moderate confidence based on the use of the Chinese-developed tool ARTEX and observed Chinese-language prompts.", "section": "1"}
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "citekey": "norforge2026insidecairn",
+  "short_name": "NorForge: Inside Cairn (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://norforge.com/blog/inside_cairn",
+  "file_md": "norforge2026insidecairn.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-10-19",
+  "title": "Inside Cairn: Open Windows into massive AI-Driven Cyber Operations",
+  "publisher": "NorForge",
+  "authors": [],
+  "published": "2026-10-19",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "NorForge found more than 20 unsecured Cairn AI-agent control panels used for financially motivated intrusions, mostly against online shops, and used them to estimate a success rate of about 10% per task, a cost of about $5 per task, and hundreds of exposed secrets.",
+  "summary": "NorForge searched internet scanning platforms for exposed control panels of the Cairn AI penetration-testing framework and identified more than 20 panels it judges likely malicious, grouped into three activity clusters (AIA0001 to AIA0003). All appeared financially motivated; no obvious state-sponsored activity was seen. The largest cluster, Chinese-language AIA0001, ran over 1100 attack projects on 14 panels against e-commerce and payment sites, mainly in the US, Japan and Australia, fed by an automated target-validation pipeline and apparently run by a Claude Code harness with a DeepSeek model. NorForge estimates a task costs about $5 on average, a success rate of around 10%, and a little under 23 hours from start to goal for successful AIA0001 projects. One claimed intrusion was checked and did serve an uploader webshell. Because the panels expose everything the agents found, including credentials, NorForge found hundreds of secrets (11% verified valid) and says many legitimate red-team engagements were exposed too. The authors cooperate with Reuters to notify victims and are seeking takedowns.",
+  "period_covered": "September to October 2026 (scans over a period of a few days; exact dates not stated)",
+  "sectors": ["e-commerce / retail", "payment services", "pharmaceutical sites", "restaurant point of sale"],
+  "regions": ["United States", "Canada", "Japan", "Australia", "Africa (commerce sites, inferred base)"],
+  "threat_actors": [
+    {"name": "AIA0001", "aliases_in_report": [], "sections": ["4", "5.1", "5.2", "5.3", "8", "9"]},
+    {"name": "AIA0002", "aliases_in_report": [], "sections": ["4", "6", "8"]},
+    {"name": "AIA0003", "aliases_in_report": [], "sections": ["4", "7", "8"]}
+  ],
+  "malware_tools": [
+    {"name": "Cairn", "sections": ["1", "2", "3", "4", "8", "10", "11"]},
+    {"name": "Hermes", "sections": ["2"]},
+    {"name": "Strix", "sections": ["2"]},
+    {"name": "Claude Code (worker name claudecode_deepseek-v4.1-flash)", "sections": ["5.3"]},
+    {"name": "DeepSeek 4.1 Flash", "sections": ["5.3"]},
+    {"name": "Pi coding-agent framework via OpenRouter with DeepSeek models", "sections": ["6"]},
+    {"name": "Playwright", "sections": ["5.1", "5.2"]},
+    {"name": "PHPGGC", "sections": ["5.2"]},
+    {"name": "OWASP Amass, dnsrecon, ffuf, Nmap", "sections": ["5.2"]},
+    {"name": "Trufflehog (used by NorForge)", "sections": ["10"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2026-75650 (StyleSmuggler, Magento)", "sections": ["5.2"]},
+    {"id": "unsafe PHP object deserialization with a gadget chain in legacy Zend Framework components, via unauthorized memcached session store write access", "sections": ["8"]}
+  ],
+  "protocols_technologies": ["Cairn control panels (web front, port 8000 in IOC table)", "Shodan", "Censys", "Magento", "PHP", "memcached", "Docker", "Kali container", "OpenRouter", "Chromium"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "01TL;DR"},
+    {"pages": "2", "section": "02The Opening"},
+    {"pages": "3", "section": "03The Machine"},
+    {"pages": "4", "section": "04The Actors"},
+    {"pages": "5.1", "section": "ClusterAIA0001"},
+    {"pages": "5.2", "section": "ClusterAIA0001 (part 2)"},
+    {"pages": "5.3", "section": "ClusterAIA0001 (part 3)"},
+    {"pages": "6", "section": "ClusterAIA0002"},
+    {"pages": "7", "section": "ClusterAIA0003"},
+    {"pages": "8", "section": "05The Exploitation"},
+    {"pages": "9", "section": "06The Success Rates"},
+    {"pages": "10", "section": "07The Exposure"},
+    {"pages": "11", "section": "08The Conclusion"},
+    {"pages": "12-18", "section": "ACase studies (headings only in the clipping, except Case 1)"},
+    {"pages": "19", "section": "BIndicators of compromise"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Cairn is a state-based problem-solving engine in which agents move from an origin to a predefined goal, posting facts to a shared blackboard that a human operator can also add hints to.",
+      "detail": "The operator supplies a target and an objective; each task is a project. NorForge says Cairn is not strictly an autonomous penetration-testing engine, but in these cases it is used as one.",
+      "section": "03The Machine; 01TL;DR",
+      "sections": ["1", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In Cairn, each separate task is considered a project. Every project has a start point called an origin, and a predefined end goal.", "section": "3", "why": "project structure: origin and end goal"},
+        {"quote": "The agent posts every fact onto a project-internal blackboard. A human operator can also add their own hints to the same blackboard.", "section": "3", "why": "shared blackboard; human hints possible"},
+        {"quote": "Give it a target and an objective, and it can coordinate AI agents to investigate the target, search for security weaknesses, and attempt to break in.", "section": "1", "why": "what the operator supplies and what agents do"}
+      ],
+      "contradicting": [
+        {"quote": "Some describe Cairn as an autonomous penetration testing engine. This is not entirely accurate; it can be used that way, yes, but its use case is more generic", "section": "3", "why": "author qualifies the 'autonomous pentest engine' label"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cairn", "architecture", "autonomy", "human-in-the-loop"]
+    },
+    {
+      "id": "F2",
+      "finding": "NorForge found more than 20 exposed Cairn panels it judges likely malicious, all apparently financially motivated, by searching internet scanning platforms after a September 2026 report linked Cairn, Hermes and Strix to a criminal campaign.",
+      "detail": "Panels fell into three clusters (AIA0001 to AIA0003). Others were empty, protected, or belonged to apparently legitimate red teams, whose clients are put at risk by the exposure.",
+      "section": "02The Opening; 04The Actors; 01TL;DR",
+      "sections": ["1", "2", "4"],
+      "report_confidence": "AIA0001 and AIA0002 \"malicious with high confidence\"; AIA0003 \"malicious with low confidence\"",
+      "supporting": [
+        {"quote": "More than 20 exposed Cairn panels were identified as likely associated with malicious activity", "section": "1", "why": "headline count of malicious panels"},
+        {"quote": "Quick searches using the Shodan and Censys search engines reveal hosts running what appear to be AI harnesses of different kinds.", "section": "2", "why": "how exposed harnesses were found"},
+        {"quote": "Cairn panels are regular web fronts, and can be readily profiled using commercial internet scanning platforms.", "section": "4", "why": "why the panels are discoverable"},
+        {"quote": "As far as we could see, all appeared to have financial motivation; there was no obvious state-sponsored intrusion activity.", "section": "4", "why": "observed actor motivation"}
+      ],
+      "contradicting": [
+        {"quote": "That is not to say that this does not happen, but one assumes that type of actor knows how to secure dashboards.", "section": "4", "why": "state actors may use Cairn but would not be visible this way"},
+        {"quote": "Some were empty, some were protected against unauthorized access, and some appeared to be legitimate demos or valid pentesting outfits.", "section": "4", "why": "not every panel found is malicious"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cairn", "hermes", "strix", "exposure", "detection", "attribution"]
+    },
+    {
+      "id": "F3",
+      "finding": "The largest cluster, Chinese-language AIA0001, ran over 1100 attack projects on 14 panels against e-commerce and payment sites, using an automated pipeline that pre-validates targets with Playwright before handing them to Cairn.",
+      "detail": "Targets were mostly in the US, Japan and Australia; the aim appeared to be persistent access for later monetisation. Task text asks for unauthenticated RCE and an uploader shell, not a command-executing webshell.",
+      "section": "ClusterAIA0001",
+      "sections": ["5.1", "5.3"],
+      "report_confidence": "\"We assess this cluster to be malicious with high confidence.\"",
+      "supporting": [
+        {"quote": "The operation is massive, with over 1100 attack projects spread over the 14 dashboards likely associated with this group.", "section": "5.1", "why": "scale of AIA0001 activity"},
+        {"quote": "The aim seems to be to gain persistent access to e-commerce/payment infrastructure for later monetization.", "section": "5.1", "why": "objective of the cluster"},
+        {"quote": "The feeding pipeline includes automated validation of target sites. Not only are they ranked by traffic, but they have also been tested using Playwright", "section": "5.1", "why": "agent input is prepared by automated tooling, not manual choice"}
+      ],
+      "contradicting": [
+        {"quote": "This would seem to indicate that the agent setup was repurposed from an earlier Tencent CTF challenge configuration.", "section": "5.3", "why": "setup appears inherited from a CTF configuration, not built for the campaign"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cairn", "aia0001", "autonomy", "outcomes", "exposure"]
+    },
+    {
+      "id": "F4",
+      "finding": "AIA0001 appears to run tasks through a Claude Code harness with the DeepSeek 4.1 Flash model, and NorForge estimates an average task costs around $5, with long projects possibly over $100.",
+      "detail": "The cost is an estimate from the exposed data; no token counts were available. AIA0002 appears to use the Pi coding-agent framework with DeepSeek models through OpenRouter.",
+      "section": "ClusterAIA0001 (part 3); ClusterAIA0002",
+      "sections": ["5.3", "6"],
+      "report_confidence": "worker name \"could mean\" Claude Code with DeepSeek; cost uncertainty \"considerable\"",
+      "supporting": [
+        {"quote": "We estimate the average cost of a task to end up around $5 if one includes unsuccessful, early ending projects.", "section": "5.3", "why": "estimated average cost per task"},
+        {"quote": "Longer running projects could get more expensive - there are projects with over 1000 intents and facts, and those could end up costing more than $100.", "section": "5.3", "why": "upper-range cost for long projects"},
+        {"quote": "suggesting a configuration in which the Pi coding-agent framework uses DeepSeek language models through OpenRouter, a third-party AI model API gateway.", "section": "6", "why": "model and harness used by AIA0002"}
+      ],
+      "contradicting": [
+        {"quote": "We dont have actual numbers on token usage, but with the underlying data it's possible to guesstimate.", "section": "5.3", "why": "cost is estimated, not measured"},
+        {"quote": "The uncertainty here is however considerable, and numbers could be off by a clear margin.", "section": "5.3", "why": "author flags wide uncertainty on cost"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "claude-code", "cost", "deepseek", "architecture"]
+    },
+    {
+      "id": "F5",
+      "finding": "NorForge estimates an average task success rate around 10% across the observed harnesses, with successful AIA0001 projects taking a little under 23 hours and about 140 facts, and one claimed webshell intrusion checked and found live.",
+      "detail": "Many unsuccessful tasks still achieved partial goals or gathered information for later attempts. AIA0001 is judged the most proficient and effective cluster; a claimed intrusion at a hardware parts vendor served an uploader webshell.",
+      "section": "06The Success Rates; 05The Exploitation",
+      "sections": ["8", "9"],
+      "report_confidence": "\"a reasonable assumption\" for the 10% figure",
+      "supporting": [
+        {"quote": "But it is a reasonable assumption that for the harnesses we have seen in these campaigns, average success rate is hovering around 10%", "section": "9", "why": "estimated average success rate"},
+        {"quote": "the average time from project start to goal met was a little under 23 hours, generating on average 140 facts per project.", "section": "9", "why": "time and fact count for successful AIA0001 projects"},
+        {"quote": "we checked if one of the claimed intrusions had really happened by fetching the shell URL mentioned in a completed task against a large hardware parts vendor. The URL did indeed serve an uploader webshell.", "section": "8", "why": "one claimed success independently confirmed"}
+      ],
+      "contradicting": [
+        {"quote": "The different activity clusters have different focus, go after different targets, and what constitutes success varies.", "section": "9", "why": "success is defined differently per cluster; rates not directly comparable"},
+        {"quote": "However; there’s a wide range here. One project ran for more than five days.", "section": "9", "why": "average hides a wide spread in duration"},
+        {"quote": "It is also worth noting that this is a snapshot at this point in time. Models and harnesses evolve very quickly.", "section": "9", "why": "figures are a point-in-time snapshot"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "aia0001", "outcomes", "autonomy", "failure-modes"]
+    },
+    {
+      "id": "F6",
+      "finding": "The exposed panels leak everything the agents learn plus human-supplied credentials: Trufflehog found hundreds of secrets, 11% verified valid, so testing a site on an open Cairn instance is a serious security issue regardless of the test outcome.",
+      "detail": "The panels appear to expose full administrative controls (start, stop, redirect agents, restart projects). NorForge did not test whether those controls work without authorisation. Legitimate red teams were also exposed.",
+      "section": "07The Exposure; 08The Conclusion",
+      "sections": ["1", "10", "11"],
+      "report_confidence": "controls \"appear\" unprotected; not tested",
+      "supporting": [
+        {"quote": "The result was concerning. Literally hundreds of secrets of different kinds, from relatively trivial to extremely serious; with 11% verified valid by Trufflehog.", "section": "10", "why": "measured secret exposure"},
+        {"quote": "These panels appear completely unprotected, exposing what looks like the full administrative functionality of the harness.", "section": "10", "why": "unauthenticated control of agents appears possible"},
+        {"quote": "In the rush to gain quick results, many have forgotten basic security precautions, leading to them compromising their own operational security", "section": "11", "why": "operators' own poor security is how they were found"},
+        {"quote": "We have been cooperating with Reuters in notifying victims, particularly those who appear to have suffered a compromise.", "section": "11", "why": "victim notification response"}
+      ],
+      "contradicting": [
+        {"quote": "We haven't tested whether these controls actually work without authorization, for reasons that should be fairly obvious.", "section": "10", "why": "control exposure is inferred, not tested"},
+        {"quote": "We are also attempting to get the offending Cairn panels taken down. This might not be possible; it depends a lot on how well the hosters respond to takedown requests.", "section": "11", "why": "takedown, the only defence described, is uncertain"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "exposure", "detection", "human-in-the-loop", "failure-modes"]
+    },
+    {
+      "id": "F7",
+      "finding": "AIA0002 uses Cairn more generically, including for carding and moving funds between crypto wallets, often with almost no technical instructions, while AIA0003 is a smaller, exploratory cluster of 59 projects.",
+      "detail": "AIA0002 targets merchant payment, gray-market payment and pharmaceutical sites and appears to have breached some. AIA0003 started with claimed authorised assessments and drifted into explicit exploitation.",
+      "section": "ClusterAIA0002; ClusterAIA0003; 05The Exploitation",
+      "sections": ["6", "7", "8"],
+      "report_confidence": "AIA0002 high confidence; AIA0003 low confidence; breaches only \"indications\"",
+      "supporting": [
+        {"quote": "The AIA0002 actor uses Cairn in a more generic way. Not only is it used to break into targets, but it is also used as a general purpose service engine; for example to move funds between crypto wallets.", "section": "8", "why": "agent used beyond intrusion, for fund movement"},
+        {"quote": "It is interesting to see that many projects seem to have no technical starting instructions", "section": "6", "why": "operators give agents minimal direction"},
+        {"quote": "This entity exposes only one panel, with 59 projects listed.", "section": "7", "why": "size of the AIA0003 cluster"}
+      ],
+      "contradicting": [
+        {"quote": "There are indications that they successfully breached some of these.", "section": "6", "why": "breaches by AIA0002 are indicated, not confirmed"},
+        {"quote": "This actor seems more in the exploratory stage. We assess this actor to be malicious with low confidence.", "section": "7", "why": "AIA0003 attribution is low confidence"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "aia0002", "aia0003", "autonomy", "outcomes"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Exposed Cairn panels judged likely malicious", "value": "more than 20", "quote": "More than 20 exposed Cairn panels were identified as likely associated with malicious activity", "section": "1"},
+    {"statistic": "AIA0001 attack projects", "value": "over 1100 across 14 panels", "quote": "The operation is massive, with over 1100 attack projects spread over the 14 dashboards likely associated with this group.", "section": "5.1"},
+    {"statistic": "AIA0002 panels", "value": "10", "quote": "We found 10 panels likely associated with this group, though some of these are less confidently linked.", "section": "6"},
+    {"statistic": "AIA0003 projects", "value": "59 on one panel", "quote": "This entity exposes only one panel, with 59 projects listed.", "section": "7"},
+    {"statistic": "Estimated average cost per task", "value": "around $5", "quote": "We estimate the average cost of a task to end up around $5 if one includes unsuccessful, early ending projects.", "section": "5.3"},
+    {"statistic": "Estimated average success rate", "value": "about 10%", "quote": "average success rate is hovering around 10%, with many of the remaining tasks achieving partial goals", "section": "9"},
+    {"statistic": "AIA0001 average time to goal and facts per project", "value": "a little under 23 hours; 140 facts", "quote": "the average time from project start to goal met was a little under 23 hours, generating on average 140 facts per project.", "section": "9"},
+    {"statistic": "Secrets exposed and verified valid", "value": "hundreds; 11% verified valid", "quote": "Literally hundreds of secrets of different kinds, from relatively trivial to extremely serious; with 11% verified valid by Trufflehog.", "section": "10"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "The uncertainty here is however considerable, and numbers could be off by a clear margin.", "section": "5.3"},
+    {"quote": "The different activity clusters have different focus, go after different targets, and what constitutes success varies.", "section": "9"},
+    {"quote": "It is also worth noting that this is a snapshot at this point in time. Models and harnesses evolve very quickly.", "section": "9"},
+    {"quote": "We haven't tested whether these controls actually work without authorization, for reasons that should be fairly obvious.", "section": "10"},
+    {"quote": "That is not to say that this does not happen, but one assumes that type of actor knows how to secure dashboards.", "section": "4"}
+  ],
+  "analyst_notes": "My judgement: this is primary observation by a security firm of exposed operator panels, so it shows what careless operators do and is likely biased towards the least capable actors; the author says as much about state actors. The 10% success rate, $5 cost and 23-hour figures are NorForge's own estimates from panel data, not measurements, and 'success' differs per cluster. The article text prints no author names or publication date; the date 2026-10-19 comes from page metadata, not printed in the text. The case-study sections are mostly empty headings in the clipping (only Case 1 has text), so the clipping may have dropped content.",
+  "quotes_worth_keeping": [
+    {"quote": "In other words, having your site tested on an open Cairn instance is often a serious security issue, regardless of outcome of the test.", "section": "10"},
+    {"quote": "Whatever offensive expertise these operators possess, securing their own infrastructure does not appear to be among their strengths.", "section": "10"},
+    {"quote": "This is almost certainly criminals reusing existing tools, and there is no reason to believe that Tencent had anything to do with this operation.", "section": "5.3"},
+    {"quote": "In addition, a considerable number of apparently legitimate red team operations were also exposed this way, potentially placing clients at risk.", "section": "1"},
+    {"quote": "AIA0001 seems to exclusively go after access, and make sure they have the ability to do more at a later date.", "section": "8"}
+  ]
+}

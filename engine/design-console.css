@@ -1,0 +1,167 @@
+/* Console design layer (design system "Report Builder Console"). Only packs with "design": "console" in pack.json get it:
+   build.py puts this file after the engine's own <style>, so it overrides the TIA template look. Based on ISA-101
+   high-performance HMI: a quiet grey field where colour only ever means an element type, and anything needing action is
+   shown inverted, never in a status colour. Dark ("night shift") is the default on every load; Settings switches to light. */
+html[data-design="console"]{
+  color-scheme: dark;
+  --bg:#15171A; --panel:#1E2124; --raised:#25292D; --raised-2:#2C3035; --line:#3A3F46; --line-soft:#2E3238;
+  --fg:#E2E5E8; --muted:#9AA1A9; --faint:#929AA2; --prose:#CDD1D6; --on:#15181B;
+  --accent:#E2E5E8; --accent-soft:#E2E5E81A; --accent-line:#E2E5E870;
+  --ok:#9AA1A9; --warn:#E2E5E8; --bad:#E2E5E8;
+  --t-note:#E2E5E8; --t-visual:#9AA1A9;
+  --canvas:#111316; --canvas-dot:#2C3137;
+  --paper:#2A2E33; --ink:#E2E5E8; --ink-soft:#CDD1D6; --ink-muted:#9AA1A9; --ink-faint:#929AA2; --paper-line:#454B53; --paper-focus:#32373D; --paper-hover:#3A3F46; --paper-chip:#1E2124;
+  --sans:'IBM Plex Sans Condensed','Arial Narrow','Roboto Condensed',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --radius:2px;
+}
+html[data-design="console"][data-rb-theme="light"]{
+  color-scheme: light;
+  --bg:#D5D8DC; --panel:#E9EAEC; --raised:#F3F4F5; --raised-2:#FFFFFF; --line:#B2B7BE; --line-soft:#C7CBD0;
+  --fg:#1B1E22; --muted:#545B64; --faint:#565D66; --prose:#2A2E33; --on:#15181B;
+  --accent:#1B1E22; --accent-soft:#1B1E2214; --accent-line:#1B1E2266;
+  --ok:#545B64; --warn:#1B1E22; --bad:#1B1E22;
+  --t-note:#1B1E22; --t-visual:#545B64;
+  --canvas:#CED1D5; --canvas-dot:#B3B8BE;
+  --paper:#F3F1EC; --ink:#1F2226; --ink-soft:#3d4046; --ink-muted:#6b6f75; --ink-faint:#8a8d92; --paper-line:#c9c5bc; --paper-focus:#ECE9E2; --paper-hover:#e2ded5; --paper-chip:#FFFFFF;
+}
+/* Scrollbars follow the builder's own theme, whatever the host frame says (light theme left them dark in Claude Desktop, 2026-12-08) */
+html[data-design="console"]{color-scheme:dark !important}
+html[data-design="console"][data-rb-theme="light"]{color-scheme:light !important}
+html[data-design="console"],html[data-design="console"] *{scrollbar-color:var(--line) var(--panel)}
+html[data-design="console"] body{font-family:var(--sans);font-size:14px;line-height:1.45;background:var(--bg);color:var(--fg)}
+html[data-design="console"] body::before{background:var(--panel)}
+html[data-design="console"] a{color:var(--fg);text-decoration:underline;text-underline-offset:2px}
+html[data-design="console"] a:hover{color:var(--muted)}
+
+/* shape: 2px corners everywhere a box is drawn */
+html[data-design="console"] :is(.btn,.ibtn,.tab,.fchip,.card,.sec,.det,.det-edit,.element,.element textarea,.note-text,.dtab,.dsel,.dtab-in,.search,.lib,.fwp,.fwr,.libr,.pop,.pop button,.modal-box,.modal-box textarea,.ref,.ref-plain,.pill,.cov-pill,.cov-row,.cov-flag,.used,.sec-sup,.rt-type,.toast,.tbl-wrap,.rv-card,.rv-sug,.rv-fw,.fwe-part,.fwe-entry,.fwe-label,.fwe-md,.fwe-title,.fwe-ptitle,.sec-title,.cl-msg,.cl-edit,.cl-reply textarea,.cl-sugs,.newsec,.board-empty,.drop-hint,.cv,.cv-frame,.cvi,.cvs,.cvg,.cvg-label,.seg,.tt-pick,.cov-mini,.fig img,.fw-doc img,blockquote,.save-note,.fw-stale,.atk-pre,.atk-q input,.dict-bub,.report-src,.visf input,.visf textarea,.imgf input,.rtf input,.rtf select,.rtf textarea,.lib-row select,.dp-add select,.guide-head select,.guide-pick select,.prose code,.fw-doc code,.cv-tag,.grip){border-radius:2px}
+html[data-design="console"] .element textarea{border-radius:0 0 2px 2px}
+html[data-design="console"] .cvg-size{border-radius:0}
+
+/* type: condensed sans for reading, mono for IDs, counts and citations */
+html[data-design="console"] :is(.cid,.cid-copy,.chip,.ref,.ref-plain,.status,.sec-count,.guide-prog,td.num,.atk-row .aid,.fwe-num,.cv-pct,.used,.brand small,.sup-tag,.cl-who,.fchip b,blockquote footer,code){font-family:var(--mono)}
+html[data-design="console"] :is(.det-edit,.fwe-md,.report-src,.visf .visf-ins){font-family:var(--mono)}
+html[data-design="console"] .card h4,html[data-design="console"] .element-top h5,html[data-design="console"] .element.support h5,html[data-design="console"] .cvi-card h5{font-size:14px;font-weight:600;line-height:1.3}
+html[data-design="console"] .card .sub{font-size:12.5px}
+html[data-design="console"] .card .snip,html[data-design="console"] .element .snip{font-size:13px;color:var(--prose)}
+html[data-design="console"] :is(.lib-head h2,.board-head h2){font-size:12px;font-weight:600;letter-spacing:.08em}
+html[data-design="console"] :is(.prose,.det-body.fw-doc,.rv-why,.gstep-body,.fw-doc,.cvi-card .cvi-note,.atk-pre,td.q){color:var(--prose)}
+html[data-design="console"] .prose{font-size:14px}
+html[data-design="console"] blockquote{color:var(--fg);font-size:14px;line-height:1.5}
+html[data-design="console"] .fw-doc{font-size:14.5px}
+html[data-design="console"] .fw-doc h4{color:var(--fg)}
+html[data-design="console"] .fwe-step.ev .fwe-label{color:var(--fg)}
+
+/* header: panel strip, segmented tabs, settings at the far right */
+html[data-design="console"] .top{background:var(--panel)}
+html[data-design="console"] .brand svg{display:none}
+html[data-design="console"] .brand h1{font-size:16px;font-weight:600;letter-spacing:0}
+html[data-design="console"] .brand small{font-size:11px}
+html[data-design="console"] .tabs{gap:0;border:1px solid var(--line)}
+html[data-design="console"] .tab{border:0;border-radius:0;padding:5px 14px;font-weight:500;font-size:13px}
+html[data-design="console"] .tab+.tab{border-left:1px solid var(--line)}
+html[data-design="console"] .tab[aria-selected="true"]{background:var(--fg);color:var(--panel);border-color:transparent}
+html[data-design="console"] .top-right{gap:8px}
+
+/* status: normal is quiet, anything needing action is inverted */
+html[data-design="console"] .status i{width:8px;height:8px;border-radius:0;background:none;border:1.5px solid var(--muted)}
+html[data-design="console"] .status[data-s="saved"] i{background:none;border-color:var(--muted)}
+html[data-design="console"] .status[data-s="saving"] i{background:var(--muted);border-color:var(--muted)}
+html[data-design="console"] :is(.status[data-s="error"],.status[data-s="readonly"],.status[data-s="toobig"]){background:var(--fg);color:var(--panel);padding:3px 8px}
+html[data-design="console"] :is(.status[data-s="error"],.status[data-s="readonly"],.status[data-s="toobig"]) i{border-color:var(--panel);background:var(--panel);transform:rotate(45deg)}
+html[data-design="console"] .save-note,html[data-design="console"] .fw-stale{color:var(--fg);border-color:var(--fg);border-width:1.5px}
+html[data-design="console"] .sec-msg,html[data-design="console"] .gnote.err{color:var(--fg);font-weight:600}
+
+/* buttons */
+html[data-design="console"] .btn{background:var(--raised)}
+html[data-design="console"] .btn:hover{border-color:var(--muted);background:var(--raised-2)}
+html[data-design="console"] .btn.primary{background:var(--fg);border-color:var(--fg);color:var(--panel);font-weight:600}
+html[data-design="console"] .btn.primary:hover{background:var(--muted);border-color:var(--muted)}
+html[data-design="console"] .btn.ghost{background:none}
+html[data-design="console"] .fwr:hover,html[data-design="console"] .libr:hover{border-color:var(--muted)}
+html[data-design="console"] .seg button[aria-pressed="true"],html[data-design="console"] .dtab[aria-current="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+html[data-design="console"] .dict-btn{border-radius:2px}
+html[data-design="console"] .dict-btn.on{background:var(--fg);border-color:var(--fg);color:var(--panel)}
+html[data-design="console"] .dict-btn.on::after{border-radius:2px}
+html[data-design="console"] .pop{background:var(--raised-2);box-shadow:0 10px 28px #0007}
+html[data-design="console"] .pop button:hover,html[data-design="console"] .pop button:focus-visible{background:var(--accent-soft)}
+
+/* element shapes (ISA-style: never colour alone); the page script maps each type to one */
+html[data-design="console"]{
+  --g-square:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M1.5%201.5h9v9h-9z%27%2F%3E%3C%2Fsvg%3E");
+  --g-diamond:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.8%2011.2%206%206%2011.2.8%206Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-triangle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%201%2011.4%2010.6H.6Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-disc:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%201a5%205%200%201%201%200%2010A5%205%200%200%201%206%201Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-quote:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M1.2%2010%203.2%202h2.6L4.4%2010Zm5.4%200%202-8h2.6l-1.4%208Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-hexagon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.6%2010.7%203.3v5.4L6%2011.4%201.3%208.7V3.3Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-target:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.5a5.5%205.5%200%201%201%200%2011%205.5%205.5%200%200%201%200-11Zm0%202a3.5%203.5%200%201%200%200%207%203.5%203.5%200%200%200%200-7Zm0%201.8a1.7%201.7%200%201%201%200%203.4%201.7%201.7%200%200%201%200-3.4Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-ring:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.8a5.2%205.2%200%201%201%200%2010.4A5.2%205.2%200%200%201%206%20.8Zm0%201.8a3.4%203.4%200%201%200%200%206.8%203.4%203.4%200%200%200%200-6.8Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-half:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.8a5.2%205.2%200%201%201%200%2010.4A5.2%205.2%200%200%201%206%20.8Zm0%201.8v6.8a3.4%203.4%200%200%200%200-6.8Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-bracket:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M.8%202h1.8v8H.8Zm8.6%200h1.8v8H9.4ZM2.6%205.1h6.8v1.8H2.6Z%27%2F%3E%3C%2Fsvg%3E");
+  --g-shield:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%20.6%2010.8%202.3v3.6c0%202.7-1.9%204.7-4.8%205.5C3.1%2010.6%201.2%208.6%201.2%205.9V2.3Z%27%2F%3E%3C%2Fsvg%3E");
+}
+/* element colour: glyph + colour, never colour alone. --tg is set per type by the page script; the default is a dash */
+html[data-design="console"]{--tg:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M1%205h10v2H1z'%2F%3E%3C%2Fsvg%3E")}
+html[data-design="console"] .chip{gap:5px;padding:2px 6px;letter-spacing:.04em;font-size:10.5px;font-weight:500;color:var(--tc);box-shadow:inset 0 0 0 1px var(--tc);line-height:1.3}
+html[data-design="console"] .chip::before,html[data-design="console"] :is(.fchip,.rt-type) .dot{width:10px;height:10px;border-radius:0;background:var(--tc);-webkit-mask:var(--tg) center/contain no-repeat;mask:var(--tg) center/contain no-repeat;flex:none}
+html[data-design="console"] .fchip{padding:3px 8px 3px 6px;font-size:12px}
+html[data-design="console"] .fchip[aria-pressed="true"]{color:var(--tc);border-color:var(--tc);background:none}
+html[data-design="console"] .fchip[aria-pressed="true"] b{color:inherit;opacity:.8}
+html[data-design="console"][data-rb-theme="light"] .cid-copy{color:var(--fg)}
+html[data-design="console"] .ref{color:var(--tc,var(--fg));border-color:var(--line);background:var(--raised);font-size:11px}
+html[data-design="console"] .ref:hover{border-color:var(--tc,var(--fg))}
+/* light: the original colour as a fill behind near-black text, so yellow and lime stay recognisable */
+html[data-design="console"][data-rb-theme="light"] .chip{background:var(--tc);color:var(--on);box-shadow:none}
+html[data-design="console"][data-rb-theme="light"] .chip::before{background:var(--on)}
+html[data-design="console"][data-rb-theme="light"] :is(.fchip,.rt-type) .dot{width:14px;height:14px;-webkit-mask:none;mask:none;display:inline-grid;place-items:center}
+html[data-design="console"][data-rb-theme="light"] :is(.fchip,.rt-type) .dot::after{content:"";width:9px;height:9px;background:var(--on);-webkit-mask:var(--tg) center/contain no-repeat;mask:var(--tg) center/contain no-repeat}
+html[data-design="console"][data-rb-theme="light"] .fchip[aria-pressed="true"]{background:var(--tc);border-color:var(--tc);color:var(--on)}
+html[data-design="console"][data-rb-theme="light"] .fchip[aria-pressed="true"] .dot{box-shadow:0 0 0 1px var(--on)}
+html[data-design="console"][data-rb-theme="light"] .ref{color:var(--fg);border-color:var(--tc,var(--line));background:color-mix(in srgb,var(--tc,var(--raised)) 30%,var(--raised-2))}
+html[data-design="console"] :is(.t-note,.t-visual,.t-gone) .chip{box-shadow:inset 0 0 0 1px var(--line)}
+html[data-design="console"][data-rb-theme="light"] :is(.t-note,.t-visual,.t-gone) .chip{background:var(--raised-2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-design="console"][data-rb-theme="light"] :is(.t-note,.t-visual,.t-gone) .chip::before{background:var(--fg)}
+/* the Write area (paper) labels its paragraphs quietly, in either theme */
+html[data-design="console"] .write-area>.note-item .chip,html[data-design="console"][data-rb-theme="light"] .write-area>.note-item.t-note .chip{background:none;box-shadow:none;color:var(--ink-faint);padding:0}
+
+/* cards and draft elements */
+html[data-design="console"] .card{background:var(--panel);border-color:var(--line);padding:9px 11px}
+html[data-design="console"] .card:hover{border-color:var(--muted)}
+html[data-design="console"] .lib,html[data-design="console"] .fwp{background:var(--raised)}
+html[data-design="console"] .lib-list .card{background:var(--panel)}
+html[data-design="console"] .element{background:var(--panel);border-color:var(--line)}
+html[data-design="console"] .sec{background:var(--raised)}
+html[data-design="console"] .sec.cur{outline:2px solid var(--fg);outline-offset:-1px;border-color:var(--fg)}
+html[data-design="console"] .note-item{background:var(--raised-2);border-color:var(--line)}
+html[data-design="console"] :is(.vis-item,.cvi-visual){background:var(--raised);border-color:var(--line)}
+html[data-design="console"] tbody tr:hover{background:var(--raised)}
+html[data-design="console"] th{background:var(--raised-2)}
+
+/* coverage and checks: quiet when met, emphasised when not */
+html[data-design="console"] .cov-pill.met{color:var(--muted)}
+html[data-design="console"] .cov-pill.partly{color:var(--fg)}
+html[data-design="console"] .cov-pill.missing{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+html[data-design="console"] .cov-row.missing{border-left-color:var(--fg)}
+html[data-design="console"] .cov-row.partly{border-left-color:var(--muted)}
+html[data-design="console"] .cov-row.met{border-left-color:var(--line)}
+html[data-design="console"] .pill.ok{color:var(--fg)}
+html[data-design="console"] .pill.mid{color:var(--fg);border-style:dashed}
+html[data-design="console"] .cov .no{font-weight:600}
+
+/* canvas */
+html[data-design="console"] .cv{background-color:var(--canvas);background-image:radial-gradient(circle,var(--canvas-dot) 1px,transparent 1.3px)}
+html[data-design="console"] .cv-frame{border-color:var(--fg);box-shadow:none}
+html[data-design="console"] .cv-tag,html[data-design="console"] .cv-tag .grip{color:var(--muted)}
+html[data-design="console"] .cvi-sticky{--sf:color-mix(in srgb,var(--sb) 30%,var(--panel));border-color:var(--sb)}
+html[data-design="console"][data-rb-theme="light"] .cvi-sticky{--sf:color-mix(in srgb,var(--sb) 18%,var(--raised-2))}
+html[data-design="console"][data-rb-theme="light"] .fl-sticky{background:color-mix(in srgb,var(--sb) 18%,var(--raised-2))}
+html[data-design="console"] .cdot{border-color:var(--line);border-radius:0}
+html[data-design="console"] .cvi,html[data-design="console"] .cvs{box-shadow:0 4px 14px #0004}
+html[data-design="console"] :is(.cvi,.cvs).moving{box-shadow:0 10px 26px #0006}
+
+/* settings menu (top right, beside Export draft) */
+.rb-set{display:grid;gap:8px;padding:6px 8px 8px}
+.rb-set .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.rb-set .seg{display:flex}
+.rb-set .seg button{flex:1;text-align:center;border-radius:0}

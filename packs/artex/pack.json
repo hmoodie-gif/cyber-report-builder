@@ -1,0 +1,154 @@
+{
+  "formatVersion": 1,
+  "id": "artex",
+  "title": "AI Attack Framework report",
+  "pageTitle": "AI Attack Framework report",
+  "subtitle": "Rise of AI attack frameworks (ARTEX, Cairn, CyberStrikeAI and others): 40 sources, 250 checked findings",
+  "storage": "artex-report-builder",
+  "exportSlug": "artex-grouping-assessment",
+  "idPattern": "\\b[a-z][a-z0-9]*?20\\d\\d[a-z0-9]*(?: F\\d+)?\\b|\\b(?:CL-[A-U]|CF-\\d|AS-\\d|FW-[A-Z0-9]+|CEN-[A-Z]+)\\b",
+  "unknownRefHint": "Not a card in this builder (not extracted, or a register-only reference)",
+  "citedByTitle": "Cited by",
+  "quoteCite": "card",
+  "style": {
+    "author": "TIA",
+    "voice": "name",
+    "language": "en-AU",
+    "dateFormat": "en-AU"
+  },
+  "types": [
+    {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#B985FF",
+      "tint": true,
+      "role": "finding",
+      "glyph": "disc"
+    },
+    {
+      "k": "framework",
+      "label": "Framework profile",
+      "colour": "#7EE0A1",
+      "role": "entity",
+      "glyph": "square"
+    },
+    {
+      "k": "cluster",
+      "label": "Activity cluster",
+      "colour": "#F86F84",
+      "role": "entity",
+      "glyph": "diamond"
+    },
+    {
+      "k": "conflict",
+      "label": "Conflict",
+      "colour": "#FB923C",
+      "role": "limit",
+      "glyph": "triangle"
+    },
+    {
+      "k": "source",
+      "label": "Source",
+      "colour": "#5AA6FF",
+      "role": "source",
+      "glyph": "ring"
+    },
+    {
+      "k": "analysis",
+      "label": "Assessment",
+      "colour": "#92E6FB",
+      "role": "analysis",
+      "glyph": "half"
+    },
+    {
+      "k": "measurement",
+      "label": "Censys measurement",
+      "colour": "#FCD34D",
+      "role": "finding",
+      "glyph": "hexagon"
+    },
+    {
+      "k": "limit",
+      "label": "Limit",
+      "colour": "#A1A1AB",
+      "role": "limit",
+      "glyph": "bracket"
+    },
+    {
+      "k": "vuln",
+      "label": "Vulnerability",
+      "colour": "#8C9EFF",
+      "role": "vulnerability"
+    }
+  ],
+  "filters": [
+    {
+      "id": "verdict",
+      "field": "verdict",
+      "label": "All check results",
+      "aria": "Filter by adversarial check result"
+    },
+    {
+      "id": "fw",
+      "field": "fw",
+      "label": "All frameworks",
+      "aria": "Filter by framework"
+    },
+    {
+      "id": "cluster",
+      "field": "clusters",
+      "label": "All clusters",
+      "aria": "Filter by activity cluster"
+    },
+    {
+      "id": "src",
+      "field": "src",
+      "label": "All sources",
+      "aria": "Filter by source"
+    },
+    {
+      "id": "status",
+      "field": "status",
+      "label": "All evidence statuses",
+      "aria": "Filter by evidence status"
+    },
+    {
+      "id": "tag",
+      "field": "tags",
+      "label": "All tags",
+      "aria": "Filter by tag"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "findings",
+      "label": "Findings and checks",
+      "tables": [
+        "findings"
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence register",
+      "tables": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "tables": [
+        "sources"
+      ]
+    },
+    {
+      "id": "candidates",
+      "label": "Candidates",
+      "tables": [
+        "candidates"
+      ]
+    }
+  ],
+  "frameworkExpand": "^report shape",
+  "design": "console"
+}

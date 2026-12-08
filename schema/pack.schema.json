@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/hmoodie-gif/report-builder/main/schema/pack.schema.json",
+ "title": "Report Builder pack.json",
+ "description": "A folder pack's pack.json (PACK-SPEC.md): the manifest (manifest.schema.json) plus the keys a folder pack must have. validate_pack.py checks it; build.py refuses to build on errors. This file is the published contract (schema/, #51). The page's own readers (rtCard, rtTable, rtManifest, sanitize in engine/template.html) and validate_pack.py follow the same rules, and tests/test_schema.py holds all three to the same answers on tests/fixtures/schema/. Where the page can read a document that breaks a rule here, it drops or shortens the part named and says why with a reason code (schema/reasons.json). Lengths count characters as JavaScript does (UTF-16 code units).",
+ "allOf": [
+  {
+   "$ref": "manifest.schema.json"
+  }
+ ],
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "pageTitle",
+  "subtitle",
+  "storage",
+  "exportSlug",
+  "idPattern",
+  "unknownRefHint",
+  "citedByTitle",
+  "types"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "storage": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Prefix of the browser storage keys."
+  },
+  "design": {
+   "enum": [
+    "console"
+   ]
+  },
+  "runtime": {
+   "type": "boolean"
+  },
+  "jiraBase": {
+   "type": "string"
+  },
+  "needsResearch": {
+   "type": "boolean"
+  },
+  "types": {
+   "minItems": 1,
+   "items": {
+    "required": [
+     "role"
+    ]
+   }
+  },
+  "attack": {
+   "description": "No longer read (ATT&CK ID checks were taken out on 2026-12-08); validate_pack.py warns."
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+  "citekey": "jiwoochris2026artexdetections",
+  "short_name": "artex-ko detection rules README (jiwoochris)",
+  "source_kind": "web-clipping",
+  "source_url": "https://raw.githubusercontent.com/jiwoochris/artex-ko/main/detections/README.md",
+  "file_md": "jiwoochris2026artexdetections.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "not stated",
+  "title": "ARTEX detection rules",
+  "publisher": "jiwoochris (GitHub repository artex-ko)",
+  "authors": ["jiwoochris"],
+  "published": "not stated",
+  "published_page": null,
+  "report_type": "guidance",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "A tested Sigma and Suricata rule pack that keys on a handful of strings and artefacts found in ARTEX source code, plus behaviour correlations, with plain warnings that the static strings are easy to change.",
+  "summary": "This README describes a defensive rule pack for ARTEX, built from the tool's own source code in the artex-ko repository. The bottom line: the pack gives defenders five atomic Sigma rules, four Sigma correlation rules, three Suricata signatures, an indicator CSV and MISP event, an ATT&CK Navigator layer and a read-only host triage script. The ARTEX-specific hooks are the enrichment User-Agent artex-enrich/1.0, the self-update User-Agent artex-selfupdate, a platform-guard marker written to the audit log, a recording-proxy MITM CA file layout, default ports :8787 and 127.0.0.1:8788, and a PostgreSQL exploration-graph schema. A norma/0.4 User-Agent from the norma SDK WebFetch tool is also signatured, but the README says it is shared and not ARTEX-unique. The correlation rules target behaviour: probe velocity, fan-out across many hosts, repeated guard blocks, and a guard marker followed by a destructive command. The author is open about limits: operators can change User-Agents, the destructive-command rule is generic hunting, ports are host-forensic only, and the pure web multi-stage case still needs environment-specific rules. The README says nothing about who has used ARTEX, victims or timelines.",
+  "period_covered": "n/a",
+  "sectors": ["not stated"],
+  "regions": ["not stated"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "6", "7", "9"]},
+    {"name": "norma SDK (WebFetch tool, norma/0.4)", "sections": ["4", "6"]},
+    {"name": "mitmproxy", "sections": ["2", "7", "8.1"]},
+    {"name": "nmap", "sections": ["4"]},
+    {"name": "curl", "sections": ["4"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Sigma", "Suricata", "MISP", "STIX", "MITRE ATT&CK Navigator", "PostgreSQL", "mitmproxy", "HTTP User-Agent", "Splunk", "Elasticsearch EQL", "Grafana Loki", "Elasticsearch Lucene", "OpenSearch", "Microsoft Sentinel / Defender XDR (kusto)", "pySigma / sigma-cli 3.1.0", "Docker"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "ARTEX detection rules"},
+    {"pages": "2", "section": "Atomic rules"},
+    {"pages": "3", "section": "Correlation rules (behaviour)"},
+    {"pages": "4", "section": "Network rules (Suricata)"},
+    {"pages": "5", "section": "ATT&CK coverage"},
+    {"pages": "6", "section": "Indicator list (machine-readable)"},
+    {"pages": "7", "section": "Host triage"},
+    {"pages": "8.1", "section": "Tests"},
+    {"pages": "8.2", "section": "Tests (part 2)"},
+    {"pages": "9", "section": "How to read these honestly"},
+    {"pages": "10", "section": "Validate and convert"},
+    {"pages": "11", "section": "Sigma backend portability"},
+    {"pages": "12", "section": "Contributing"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "The rule pack keys on a small set of strings and artefacts the author says are verified in ARTEX source: the artex-enrich/1.0 and artex-selfupdate User-Agents, a platform-guard audit marker, and the recording proxy's MITM CA file layout.",
+      "detail": "Each atomic rule names the ARTEX source file it comes from (enrich/enrich.go, selfupdate/github.go, guard/guard.go, traffic/traffic.go), and a test re-checks that the pinned strings still match upstream. This gives defenders concrete tool fingerprints and a map of ARTEX's internal components.",
+      "section": "Atomic rules",
+      "sections": ["1", "2", "8.1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Every indicator here is grounded in a string or behaviour verified in this repository's source, not inferred.", "section": "1", "why": "Author's claim that indicators come from ARTEX source"},
+        {"quote": "inbound artex-enrich/1.0 User-Agent from ARTEX asset enrichment (enrich/enrich.go). Target-side, supporting indicator.", "section": "2", "why": "Enrichment User-Agent tied to a named source file"},
+        {"quote": "the platform-guard control marker written to the audit log on a blocked tool call (guard/guard.go). Host/forensic indicator.", "section": "2", "why": "ARTEX has a guard that blocks tool calls and logs it"},
+        {"quote": "...checks that each rule's pinned indicator is still the string the upstream source emits — artex-enrich/1.0 in enrich/enrich.go, artex-selfupdate in selfupdate/, the guard marker in guard/guard.go, the destructive tokens in db/db.go — and is still pinned in the rule.", "section": "8.1", "why": "Test keeps indicators in step with upstream source"}
+      ],
+      "contradicting": [
+        {"quote": "Host/forensic artifact; the bare filename is shared with standalone mitmproxy, so it is a hunting lead.", "section": "2", "why": "CA filename alone is not ARTEX-specific"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "tool-facts", "detection", "indicators", "user-agent"]
+    },
+    {
+      "id": "F2",
+      "finding": "Four Sigma correlation rules target ARTEX behaviour rather than strings: enrichment probe velocity, fan-out to many distinct hosts, repeated guard blocks on one host, and a guard marker followed by a destructive command.",
+      "detail": "The README says ARTEX enrichment runs at concurrency 4 with no rate limit, producing machine-speed bursts and broad fan-out. Thresholds are conservative defaults, and the pure web multi-stage pattern is not covered by a tested ARTEX rule.",
+      "section": "Correlation rules (behaviour)",
+      "sections": ["3", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "a burst of artex-enrich/1.0 probes from one source in a short window (enrichment runs at concurrency 4 with no rate limit). The velocity the single-request rule misses.", "section": "3", "why": "Tool fact: enrichment concurrency and no rate limit"},
+        {"quote": "one source carrying the enrichment User-Agent to many distinct hosts: machine-speed fan-out across an asset list, where breadth (not just volume) is the tell.", "section": "3", "why": "Fan-out across an asset list as a behaviour signal"},
+        {"quote": "Combining an ARTEX-specific marker with the otherwise-generic destructive-command signal raises specificity.", "section": "3", "why": "Multi-stage rule pairs guard marker with destructive command"}
+      ],
+      "contradicting": [
+        {"quote": "Thresholds and windows are conservative defaults — tune them to your baseline. The pure web multi-stage case in §4.2 (enumerate → probe → authenticate) still needs base rules specific to your environment, because that pattern does not reduce to a single ARTEX-unique User-Agent.", "section": "3", "why": "Defaults need tuning; web multi-stage case not covered"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "behaviour", "correlation", "autonomy", "detection"]
+    },
+    {
+      "id": "F3",
+      "finding": "On the network, only two User-Agents are signatured: artex-enrich/1.0 from the enrichment prober and norma/0.4 from the norma SDK WebFetch tool used in the attack phase; other worker tools such as Bash-run curl and nmap carry no ARTEX-unique fingerprint.",
+      "detail": "The norma SDK path points to github.com/Autumn-27/norma, the same developer name as ARTEX. The README later says norma/0.4 is shared and not an ARTEX-unique string, so it is kept out of the import-ready indicator list.",
+      "section": "Network rules (Suricata)",
+      "sections": ["4", "6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The two ARTEX User-Agents observable on the wire both ship as Suricata rules in suricata/: the enrichment prober's artex-enrich/1.0 (enrich/enrich.go) with a presence signature plus a high-rate enumeration variant (sid 1000001–1000002)...", "section": "4", "why": "Enrichment User-Agent Suricata signatures"},
+        {"quote": "the norma SDK WebFetch tool's attack-phase norma/0.4 (github.com/Autumn-27/norma/tool/webfetch.go) with a presence signature (sid 1000003).", "section": "4", "why": "Attack-phase WebFetch User-Agent from Autumn-27 norma SDK"},
+        {"quote": "Other worker tools (Bash-run curl, nmap) use their own User-Agents and carry no ARTEX-unique fingerprint, so the network layer is intentionally narrow to these two UAs...", "section": "4", "why": "Worker tools leave no ARTEX-specific network trace"}
+      ],
+      "contradicting": [
+        {"quote": "Generic hunting leads (the destructive commands) and the norma SDK's shared norma/0.4 WebFetch User-Agent — a wire signature carried by Suricata sid 1000003, not an ARTEX-unique string — are deliberately kept out of the import-ready list to avoid false positives...", "section": "6", "why": "norma/0.4 is shared, not ARTEX-unique"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "network", "suricata", "user-agent", "norma", "tool-facts"]
+    },
+    {
+      "id": "F4",
+      "finding": "ARTEX leaves host-only artefacts that the pack's triage script and indicator list cover: a server default port :8787, a recording proxy at 127.0.0.1:8788, a PostgreSQL exploration-graph schema, and subprocess environment injection of proxy and mitmproxy CA-trust variables.",
+      "detail": "These are not log- or network-observable, so they ship as triage checks and CSV/MISP rows rather than Sigma rules. Together they describe ARTEX's architecture: a server, a recording MITM proxy for worker traffic, and a PostgreSQL store for its exploration graph.",
+      "section": "Host triage",
+      "sections": ["6", "7", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "...plus the three host/DB indicators the CSV deliberately carries without a Sigma rule (the server listen port, the recording-proxy endpoint, and the PostgreSQL exploration schema), which are not log- or network-observable and can only be checked on the box.", "section": "7", "why": "Host-only ARTEX artefacts"},
+        {"quote": "It also flags the recorder's subprocess env-injection — a running process carrying a proxy var together with a mitmproxy CA-trust var (agent/worker.go), read from /proc or a --proc-from dump.", "section": "7", "why": "Worker traffic routed through recording proxy"},
+        {"quote": "The ARTEX server default :8787 and the recording proxy 127.0.0.1:8788 (cmd/artex/main.go) are best checked on a suspected host with ss/netstat...", "section": "9", "why": "Default ports tied to ARTEX main source file"},
+        {"quote": "...the enrichment and self-update User-Agents, the guard audit marker, the server/proxy default endpoints, the recording-proxy CA certificate, and the PostgreSQL exploration-graph schema fingerprint — each row recording the source file it is grounded in and the rule (if any) built on it.", "section": "6", "why": "Full list of fingerprints in indicator CSV"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "host-forensics", "triage", "infrastructure", "tool-facts"]
+    },
+    {
+      "id": "F5",
+      "finding": "The author warns that the static indicators can be changed by an operator, that the destructive-command rule is generic hunting, and that a missing ARTEX User-Agent does not mean a host is safe; behaviour is the durable signal.",
+      "detail": "The README stresses that its rules give leads, not attribution, and that ATT&CK coverage is not completeness. This limits how far detections from this pack can support claims about who ran ARTEX.",
+      "section": "How to read these honestly",
+      "sections": ["5", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Static indicators can be changed. An operator can set a different User-Agent, so the absence of artex-enrich/1.0 or artex-selfupdate does not mean safety.", "section": "9", "why": "User-Agents are trivially changeable"},
+        {"quote": "The durable signal is behaviour — a single source chaining recon → enumeration → probing → auth/injection attempts, adapting to responses, running without pause.", "section": "9", "why": "Describes ARTEX's autonomous behaviour pattern"},
+        {"quote": "The destructive-command rule is generic hunting. It mirrors ARTEX's guard deny list, but the same commands are run by legitimate administrators.", "section": "9", "why": "Destructive-command rule is not ARTEX-specific"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["limitations", "detection", "attribution", "behaviour"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "ARTEX enrichment concurrency", "value": "concurrency 4 with no rate limit", "quote": "a burst of artex-enrich/1.0 probes from one source in a short window (enrichment runs at concurrency 4 with no rate limit). The velocity the single-request rule misses.", "section": "3"},
+    {"statistic": "ATT&CK layer coverage", "value": "eight techniques across six tactics", "quote": "...eight techniques across six tactics (Reconnaissance, Command and Control, Execution, Impact, Credential Access, Collection), each grounded in a rule's attack.* tags and scored by detection strength (ARTEX-specific signature vs. generic hunting lead).", "section": "5"},
+    {"statistic": "Suricata signature IDs", "value": "sid 1000001–1000002 (artex-enrich/1.0); sid 1000003 (norma/0.4)", "quote": "the norma SDK WebFetch tool's attack-phase norma/0.4 (github.com/Autumn-27/norma/tool/webfetch.go) with a presence signature (sid 1000003).", "section": "4"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Static indicators can be changed. An operator can set a different User-Agent, so the absence of artex-enrich/1.0 or artex-selfupdate does not mean safety.", "section": "9"},
+    {"quote": "Treat a hit as a lead, allow-list your environment, and do not attribute it to ARTEX on its own.", "section": "9"},
+    {"quote": "Host/forensic artifact; the bare filename is shared with standalone mitmproxy, so it is a hunting lead.", "section": "2"},
+    {"quote": "see attack/README.md for the scoring, the technique-to-rule map, and the honest scope (coverage is not completeness).", "section": "5"},
+    {"quote": "Thresholds and windows are conservative defaults — tune them to your baseline. The pure web multi-stage case in §4.2 (enumerate → probe → authenticate) still needs base rules specific to your environment, because that pattern does not reduce to a single ARTEX-unique User-Agent.", "section": "3"}
+  ],
+  "analyst_notes": "My judgement: this is a primary source on the tool only, written by a third party (jiwoochris) from a copy of ARTEX source in the artex-ko repository, which appears to mirror or translate upstream ARTEX (it refers to upstream re-syncs). It relays nothing from other vendors and says nothing about operators, clusters, victims, timelines or models, so it adds nothing to the grouping question beyond tool fingerprints and architecture (enrichment prober, self-updater from GitHub, platform guard with a deny list, recording MITM proxy, PostgreSQL exploration graph, norma SDK worker tools from Autumn-27). Its claims are unreviewed by any vendor, the README is undated, and the eight ATT&CK techniques are not listed in this file, so IDs would need the attack/ layer itself.",
+  "quotes_worth_keeping": [
+    {"quote": "Every indicator here is grounded in a string or behaviour verified in this repository's source, not inferred.", "section": "1"},
+    {"quote": "Static strings can be changed; behaviour is harder to hide. These Sigma correlation rules in sigma/correlation/ encode the behaviour-based layer of the defense guide (sections 4.1–4.2 and 4.4).", "section": "3"},
+    {"quote": "The durable signal is behaviour — a single source chaining recon → enumeration → probing → auth/injection attempts, adapting to responses, running without pause.", "section": "9"},
+    {"quote": "outbound artex-selfupdate User-Agent from the self-update routine (selfupdate/github.go). Host/forensic egress indicator.", "section": "2"}
+  ]
+}

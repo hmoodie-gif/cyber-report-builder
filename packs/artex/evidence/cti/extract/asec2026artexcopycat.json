@@ -1,0 +1,162 @@
+{
+  "citekey": "asec2026artexcopycat",
+  "short_name": "AhnLab ASEC: ARTEX copycats and forks #4 (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://asec.ahnlab.com/en/95875/",
+  "file_md": "asec2026artexcopycat.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-15",
+  "title": "Analysis of the Infrastructure of ARTEX, a Chinese AI Penetration Testing Tool #4 – The Birth of Copy Cat",
+  "publisher": "AhnLab Security Intelligence Center (ASEC)",
+  "authors": [],
+  "published": "2026-10-15",
+  "published_page": "not stated",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; sections cited)",
+  "one_line_takeaway": "After the original ARTEX repository disappeared, multiple operators kept reusing, rebranding, localising and redistributing the codebase, so a single 'ARTEX' tool no longer maps to a single operator.",
+  "summary": "AhnLab ASEC's fourth ARTEX post says the tool has fragmented since its original GitHub repository disappeared. Independent distributions and customised instances have multiplied, renamed and reworked but still carrying ARTEX traces. ASEC names rebrands including ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop and Bob Research Labs, and says some forks were turned into security assessment, code audit or general-purpose agent tools. It also found Korean strings in Go code, a translation script mapping Korean and Chinese strings to English, and an 'artex-ko' directory. The main case study, Bob Research Labs ('THE GRIM REAPER'), ran a build renamed 'reaper-full' that kept ARTEX's Planner-plus-Workers orchestration and had LLM profiles for DeepSeek, GLM, Kimi and Claude. That environment held a working copy of the public StyleSmuggler exploit for CVE-2026-75650 (Magento/Adobe Commerce RCE), signs it was run, and a PHP IRC command-and-control implant. ASEC concludes ARTEX is now reused by multiple operators with poor OPSEC. For grouping, the bottom line is that ARTEX use alone does not identify one actor. The post gives no victim counts, countries or confidence statements.",
+  "period_covered": "not stated (activity after the original ARTEX GitHub repository disappeared)",
+  "sectors": ["e-commerce (Magento/Adobe Commerce targets, implied by exploited CVE)"],
+  "regions": ["not stated"],
+  "threat_actors": [
+    {"name": "Bob Research Labs", "aliases_in_report": ["THE GRIM REAPER"], "sections": ["3", "4", "5", "6", "7"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "7"]},
+    {"name": "ScopeWeaver", "sections": ["3"]},
+    {"name": "Tangora PTaaS", "sections": ["3"]},
+    {"name": "Horda", "sections": ["3"]},
+    {"name": "Meze", "sections": ["3"]},
+    {"name": "AegisLoop", "sections": ["3"]},
+    {"name": "REAPER (reaper-full; ARTEX/REAPER build)", "sections": ["4", "7"]},
+    {"name": "StyleSmuggler (public PoC for CVE-2026-75650)", "sections": ["5"]},
+    {"name": "irc.Php (IRC C2 implant)", "sections": ["5"]},
+    {"name": "cache.Php payload", "sections": ["5"]},
+    {"name": "translate_go.Py", "sections": ["3"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2026-75650", "sections": ["5", "7"]}
+  ],
+  "protocols_technologies": ["Go", "PostgreSQL", "IRC", "PHP", "cron", "Magento/Adobe Commerce", "DeepSeek", "GLM", "Kimi", "Claude", "SMTP", "HTTP", "TCP 3001", "TCP 443"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Analysis of the Infrastructure of ARTEX, a Chinese AI Penetration Testing Tool #4 – The Birth of Copy Cat"},
+    {"pages": "2", "section": "Key Summary"},
+    {"pages": "3", "section": "Key Observations"},
+    {"pages": "4", "section": "Case Study: Bob Research Labs / THE GRIM REAPER"},
+    {"pages": "5", "section": "Exploitation of CVE-2026-75650 and Follow-up Execution"},
+    {"pages": "6", "section": "Skills and Operational Characteristics"},
+    {"pages": "7", "section": "Overall Assessment"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Since the original ARTEX GitHub repository disappeared, independent distributions and customised instances built on the ARTEX codebase have increased, and ARTEX is now reused, modified, localised and redistributed by multiple operators.",
+      "detail": "The forks change the product name, UI, filesystem layout, agent settings and language but still carry ARTEX traces. For grouping, this means ARTEX use on its own no longer points to one operator.",
+      "section": "Key Summary; Overall Assessment",
+      "sections": ["2", "7"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Since the original ARTEX GitHub repository disappeared, there has been an increase in independent distributions and customized instances based on the existing ARTEX codebase.", "section": "2", "why": "Ties fork growth to the repository's disappearance"},
+        {"quote": "These distributions are being redistributed with the product name, UI, filesystem structure, agent settings, and language modified, while retaining traces of ARTEX.", "section": "2", "why": "Lists what forks change and that ARTEX traces remain"},
+        {"quote": "ARTEX is not a single project but is being reused, modified, localized, and redistributed by multiple operators.", "section": "7", "why": "ASEC's overall judgement: multiple operators, not one project"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "forks", "takedown", "tool-reuse", "grouping"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX was kept as-is or rebranded under names such as ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop and Bob Research Labs, and some distributions were re-engineered into other kinds of tools.",
+      "detail": "Re-engineered forks include autonomous penetration testing tools, security assessment tools, code audit tools and general-purpose agent systems. The post names the rebrands but does not describe each one or say who runs them.",
+      "section": "Key Observations",
+      "sections": ["3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In several instances, ARTEX was retained as-is or rebranded under different names such as ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop, and Bob Research Labs.", "section": "3", "why": "Names the observed rebrands"},
+        {"quote": "Some distributions were reengineered as autonomous penetration testing tools, security assessment tools, code audit tools, or general-purpose agent systems.", "section": "3", "why": "Shows forks repurposed beyond offensive testing"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "forks", "rebrand", "tool-facts"]
+    },
+    {
+      "id": "F3",
+      "finding": "Fork source code contained Korean strings in Go code, a translate_go.Py script mapping Korean and Chinese strings to English, an 'artex-ko' directory and numerous Korean localisation artefacts.",
+      "detail": "The Korean strings sit in Go code for SMTP, Notes and HTTP processing. ASEC's own title calls ARTEX a Chinese tool, so the Korean material appears as localisation in forks rather than an origin claim; the post does not explain it.",
+      "section": "Key Observations",
+      "sections": ["3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Source code artifacts contained Korean strings within Go code related to SMTP, Notes, and HTTP processing, and translate_go.Py contained mappings that replaced Korean and Chinese strings with English.", "section": "3", "why": "Korean strings in code and Korean/Chinese-to-English translation mapping"},
+        {"quote": "An “artex-ko” directory and numerous Korean localization artifacts were also identified.", "section": "3", "why": "Shows a Korean-localised ARTEX variant"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "localisation", "korean", "chinese", "tool-facts", "grouping"]
+    },
+    {
+      "id": "F4",
+      "finding": "The Bob Research Labs ('THE GRIM REAPER') environment ran a customised ARTEX build renamed 'reaper-full' that kept ARTEX's Planner-plus-up-to-three-Workers orchestration and had LLM profiles for DeepSeek, GLM, Kimi and Claude.",
+      "detail": "Internal paths referenced artex-linux-amd64, task state was restored from PostgreSQL, and different frontends were exposed on TCP 3001 and 443. The build carried a broad, translated and repackaged set of Agent Skills plus a 'bobresearch' agent profile.",
+      "section": "Case Study: Bob Research Labs / THE GRIM REAPER; Skills and Operational Characteristics",
+      "sections": ["4", "6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "A reference to artex-linux-amd64 was found in internal paths, and the project name had been changed to reaper-full.", "section": "4", "why": "Links REAPER directly to an ARTEX binary"},
+        {"quote": "The REAPER distribution retained ARTEX’s multi-agent orchestration structure, restoring task states from PostgreSQL and distributing tasks among the Planner and up to three Workers.", "section": "4", "why": "Architecture retained from ARTEX: Planner, Workers, PostgreSQL"},
+        {"quote": "LLM profiles based on DeepSeek, GLM, Kimi, and Claude, as well as the bobresearch agent profile, were identified.", "section": "4", "why": "Multiple LLM backends configured, including Claude"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "reaper", "bob-research-labs", "architecture", "llm-backends", "skills", "infrastructure"]
+    },
+    {
+      "id": "F5",
+      "finding": "The Bob Research Labs environment held a working copy of StyleSmuggler, the public PoC for CVE-2026-75650 (unauthenticated Magento/Adobe Commerce RCE), with signs its steps were performed, followed by deployment of a PHP IRC C2 implant.",
+      "detail": "Follow-up artefacts include an 'IRC BOT DEPLOYED' message, a cache.Php payload and irc.Php, which connects to a password-protected IRC channel and persists via an @reboot cron job. The post gives no victim names, counts, sectors or countries.",
+      "section": "Exploitation of CVE-2026-75650 and Follow-up Execution",
+      "sections": ["5", "7"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "A working copy of StyleSmuggler—the publicly available PoC for CVE-2026-75650 (a Magento/Adobe Commerce remote code execution vulnerability exploitable without authentication)—was exposed in the Bob Research Labs environment.", "section": "5", "why": "Exploit for the named CVE found in operator environment"},
+        {"quote": "There were signs that the same steps as in the public PoC had been performed: creating a Guest Cart, manipulating billing information, triggering the vulnerable checkout flow, and extracting the Magento Report Identifier.", "section": "5", "why": "Evidence the PoC steps were run, hedged as 'signs'"},
+        {"quote": "Irc.Php operates as a persistence-based IRC C2 (remote control channel) implant that connects to the password-protected #mg_master, and included features such as an @reboot cron job, copying of hidden paths...", "section": "5", "why": "Describes the follow-on persistence and C2 implant"}
+      ],
+      "contradicting": [
+        {"quote": "There were signs that the same steps as in the public PoC had been performed", "section": "5", "why": "Hedged: signs of execution, not confirmed successful exploitation"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cve-2026-75650", "magento", "exploitation", "c2", "irc", "persistence", "bob-research-labs"]
+    },
+    {
+      "id": "F6",
+      "finding": "ASEC says source code, credentials, development artefacts, runtime logs and attack tools of these ARTEX operators are widely exposed on the internet, indicating poor OPSEC.",
+      "detail": "This exposure is how ASEC saw the forks' internals, which suggests the visibility depends on operator mistakes. The post does not say how many exposed hosts it found.",
+      "section": "Overall Assessment",
+      "sections": ["7"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "At the same time, source code, credentials, development artifacts, runtime logs, and attack tools are widely exposed on the internet, indicating poor OPSEC practices.", "section": "7", "why": "ASEC's OPSEC judgement"},
+        {"quote": "In the Bob Research Labs environment, different frontends were exposed on TCP ports 3001 and 443.", "section": "4", "why": "Concrete example of exposed operator infrastructure"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["opsec", "exposed-infrastructure", "artex", "infrastructure"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Named rebrands of ARTEX", "value": "6 (ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop, Bob Research Labs)", "quote": "In several instances, ARTEX was retained as-is or rebranded under different names such as ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop, and Bob Research Labs.", "section": "3"},
+    {"statistic": "REAPER worker agents", "value": "Planner and up to three Workers", "quote": "The REAPER distribution retained ARTEX’s multi-agent orchestration structure, restoring task states from PostgreSQL and distributing tasks among the Planner and up to three Workers.", "section": "4"},
+    {"statistic": "Exposed frontend ports (Bob Research Labs)", "value": "TCP 3001 and 443", "quote": "In the Bob Research Labs environment, different frontends were exposed on TCP ports 3001 and 443.", "section": "4"}
+  ],
+  "limitations_stated_by_report": [],
+  "analyst_notes": "My judgement: this is primary ASEC observation of exposed operator infrastructure and code, not relayed from other vendors; it cites no other vendor and maps no overlaps with other vendors' clusters. It is the key source against clustering on tool use alone: the 'such as' list of rebrands is open-ended, and the post never says whether Bob Research Labs, the other rebrands or the Korean-localised builds are different operators or one group, so treat each as a separate candidate cluster until other evidence links them. The post makes no confidence statements, gives no victim counts, sectors, countries or dates for the activity, and prints no ATT&CK IDs; Claude appears only as one of several LLM profiles in the REAPER build, not as evidence of Claude Code use. Note the tension between the title calling ARTEX a 'Chinese' tool and the Korean localisation findings, which ASEC does not reconcile.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX is not a single project but is being reused, modified, localized, and redistributed by multiple operators.", "section": "7"},
+    {"quote": "In the Bob Research Labs attack case, a customized ARTEX/REAPER build, additional Skills, multiple LLM backends, exploit development artifacts, and a follow-up attack flow based on CVE-2026-75650 were identified.", "section": "7"},
+    {"quote": "Artifacts such as skills-en-keep, skills-backup, skills-translated-en.Zip, and bob-research-skills-en.Zip demonstrate that Skills have been collected, translated, curated, and repackaged.", "section": "6"}
+  ]
+}

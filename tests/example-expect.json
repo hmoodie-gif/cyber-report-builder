@@ -1,0 +1,69 @@
+{
+  "title": "AI Attack Framework report",
+  "cards": 341,
+  "cardsByType": {
+    "analysis": 9,
+    "cluster": 6,
+    "conflict": 6,
+    "finding": 250,
+    "framework": 7,
+    "limit": 4,
+    "measurement": 11,
+    "source": 40,
+    "vuln": 8
+  },
+  "typeRoles": {
+    "analysis": "analysis",
+    "cluster": "entity",
+    "conflict": "limit",
+    "finding": "finding",
+    "framework": "entity",
+    "limit": "limit",
+    "measurement": "finding",
+    "source": "source",
+    "vuln": "vulnerability"
+  },
+  "tabs": [
+    "How to use",
+    "Build",
+    "Framework",
+    "Findings and checks",
+    "Evidence register",
+    "Sources",
+    "Candidates"
+  ],
+  "cardIdsUnique": true,
+  "firstOpen": "howto",
+  "draftSections": [
+    "First section",
+    "Second section",
+    "Third section"
+  ],
+  "reportHeadings": [
+    "First section",
+    "Second section",
+    "Third section"
+  ],
+  "reportHasEvidence": true,
+  "reportAppendices": [
+    "References"
+  ],
+  "reportReferences": 7,
+  "sources": 41,
+  "sourcesWithText": 39,
+  "sourcesShown": 41,
+  "cardsWithCites": 250,
+  "citesTotal": 944,
+  "sourcesCited": 40,
+  "censysUses": {
+    "cards": 6,
+    "uses": 24
+  },
+  "sourceTextMatchesFile": true,
+  "frameworkFirst": "Why are we writing this report?",
+  "frameworkSteps": [
+    "1. Why / Hypothesis",
+    "2. Sections",
+    "3. Review"
+  ]
+}

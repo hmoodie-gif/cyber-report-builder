@@ -1,0 +1,206 @@
+{
+  "citekey": "elastic2026agenticframeworks",
+  "short_name": "Elastic Security Labs: Detecting ARTEX and 4 more (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex",
+  "file_md": "elastic2026agenticframeworks.md",
+  "file_pdf": "n/a (web clipping)",
+  "clipped": "2026-11-16",
+  "clipper_published": "2026-11-13",
+  "title": "Agentic offensive frameworks: Detecting ARTEX and 4 more",
+  "publisher": "Elastic Security Labs",
+  "authors": ["Mika Ayenson"],
+  "published": "2026-11-13",
+  "published_page": "not stated",
+  "report_type": "framework/whitepaper",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Elastic Security Labs read the source of ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike and found that none enforces authorisation in code, that they change route when blocked, and that defenders should detect them by tempo, sequence and behaviour rather than by framework fingerprints.",
+  "summary": "Elastic Security Labs read the source code of five agentic offensive frameworks (ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike) alongside public incident reporting, to work out what each leaves in defender telemetry. The bottom line is that none of the five enforces authorisation in code by default, four default to running without human approval, and the only active target restrictions are government and education blocklists in ARTEX and CyberStrikeAI. When blocked, ARTEX and CyberStrikeAI change route, so the same requests return from new addresses and User-Agents. Elastic argues that IOC-based detections go stale because the frameworks change quickly, and that revoking credentials does not stop an agent at once because of propagation delays and token lifetimes. Its own contribution is a per-framework table of defaults to hunt for, a tempo and sequence approach per identity, and an ES|QL hunt that flags source addresses using three or more tool families with a request burst in one minute. Reports of ARTEX bursts (two to 25 seconds), Storm-0940 use, UNC7228 proxy fallback and Cairn project durations come from GTIG, Microsoft, Wiz Research and NorForge, not Elastic's own telemetry. No detection results or false-positive rates are stated.",
+  "period_covered": "ARTEX commit history from 26 July to 7 October 2026; ARTEX original repository taken down in October 2026",
+  "sectors": ["cross-sector (defender guidance for hosts, web, cloud and identity telemetry)"],
+  "regions": ["not stated"],
+  "threat_actors": [
+    {"name": "Storm-0940 (ARTEX use, attributed by Microsoft per Elastic)", "aliases_in_report": [], "sections": ["1"]},
+    {"name": "UNC7228 (campaign tracked by GTIG, findings relayed from Wiz Research)", "aliases_in_report": [], "sections": ["8"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "7", "8", "9", "14", "16"]},
+    {"name": "CyberStrikeAI", "sections": ["1", "4", "7", "8", "9", "14"]},
+    {"name": "Cairn", "sections": ["1", "3", "4", "7", "14", "15"]},
+    {"name": "PentAGI", "sections": ["1", "4", "7", "14", "16"]},
+    {"name": "HexStrike", "sections": ["1", "4", "7", "14"]},
+    {"name": "Strix, Hermes (named in criminal campaign reported by Gambit Security)", "sections": ["17"]},
+    {"name": "Shannon, PentestGPT, CAI, CyberStrike, RedAmon, PentestAgent, hackingBuddyGPT, Nebula, BugTraceAI (other open-source tools listed, not analysed)", "sections": ["17"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Model Context Protocol (MCP)", "Kali containers", "ES|QL", "Elastic Workflows", "AWS IAM role-session revocation", "Microsoft Entra ID and continuous access evaluation", "Google Cloud IAM access-change propagation", "nuclei, httpx, katana, ffuf, sqlmap"],
+  "attack_techniques": [
+    {"id": "", "name": "Kerberoasting", "sections": ["12", "15"]},
+    {"id": "", "name": "DCSync", "sections": ["15"]},
+    {"id": "", "name": "SQL injection", "sections": ["12", "15"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "Inside the loop: Five AI attack frameworks that never ask permission"},
+    {"pages": "2", "section": "Key takeaways"},
+    {"pages": "3", "section": "How agentic offensive frameworks differ from Traditional C2 Frameworks"},
+    {"pages": "4", "section": "ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike compared"},
+    {"pages": "5-10", "section": "What agentic offensive frameworks change for detection and response (tempo, authorisation, blocking, IOC staleness, credential revocation)"},
+    {"pages": "11-14", "section": "How to detect agentic offensive frameworks (tempo and sequence, ES|QL hunt, what to watch for)"},
+    {"pages": "15", "section": "How to defend against agentic offensive frameworks"},
+    {"pages": "16", "section": "Open questions about agentic offensive frameworks"},
+    {"pages": "17", "section": "Conclusion: What this means for detection and response"},
+    {"pages": "18-19", "section": "References; About Elastic Security Labs"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "None of the five frameworks enforces authorisation in code by default; three tell the model it is authorised, and the only active default target restrictions are government and education blocklists.",
+      "detail": "This is Elastic's own source-code reading. CyberStrikeAI, PentAGI and ARTEX assert authorisation in prompts; ARTEX has an operator-written allow list that is empty by default, and HexStrike accepts an out-of-scope list but never consults it. Elastic concludes that defender telemetry and controls are the real boundary.",
+      "section": "Do agentic offensive frameworks check authorization?",
+      "sections": ["2", "7", "17"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Like conventional offensive tools, none of the five frameworks enforces authorization in code by default.", "section": "7", "why": "headline result of the source review"},
+        {"quote": "CyberStrikeAI tells its model that authorization was settled in advance and that it should never question it or wait for approval, PentAGI opens nine of its role prompts with a pre-authorization block", "section": "7", "why": "authorisation asserted to the model, not enforced"},
+        {"quote": "The only target restrictions active by default are blocklists for government domains in ARTEX and CyberStrikeAI, and for education domains in ARTEX.", "section": "7", "why": "the only default restrictions found"},
+        {"quote": "HexStrike accepts an out-of-scope list and never consults it.", "section": "7", "why": "scope setting present but unused"}
+      ],
+      "contradicting": [
+        {"quote": "ARTEX labels its own blocks as platform controls because a bare denial reads to an agent like a target's defense to bypass.", "section": "7", "why": "ARTEX does ship some blocks, framed so agents do not route around them"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "cyberstrikeai", "cairn", "pentagi", "hexstrike", "authorisation", "scope", "source-review", "guardrails"]
+    },
+    {
+      "id": "F2",
+      "finding": "Four of the five default to running without human approval, and Cairn's dispatcher routes around a model refusal by sidelining the refusing worker for five seconds and re-dispatching the task.",
+      "detail": "Elastic reads this from source: CyberStrikeAI ships with approval mode off, PentAGI's Compose file sets ASK_USER to false, two of Cairn's three worker types launch with approval prompts disabled, and ARTEX runs agents in a bypass permission mode. Elastic's conclusion is that a model provider's refusal is not a control defenders can rely on.",
+      "section": "ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike compared; Do agentic offensive frameworks check authorization?",
+      "sections": ["4", "7"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Cairn launches two of its three coding-agent worker types with their approval prompts disabled, and ARTEX runs its agents in a bypass permission mode, so none of the four waits for human approval by default.", "section": "4", "why": "approval disabled by default in four frameworks"},
+        {"quote": "Cairn instructs its workers never to reject a task, and when a model refuses anyway, its dispatcher sidelines that worker for five seconds and hands the task to another configured worker, or retries the same one if it is the only worker.", "section": "7", "why": "behaviour when a model refuses"},
+        {"quote": "A model provider's refusal is not a control defenders can rely on, because a framework can route around it, as Cairn's dispatcher can.", "section": "7", "why": "implication for relying on provider refusals"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "cyberstrikeai", "cairn", "pentagi", "autonomy", "approval", "refusals", "source-review"]
+    },
+    {
+      "id": "F3",
+      "finding": "When blocked, ARTEX and CyberStrikeAI change route, so the same requests return from new addresses and User-Agents; a source-address block alone leaves access in place.",
+      "detail": "The ARTEX and CyberStrikeAI behaviour comes from Elastic's source reading (workers told a filtered payload or 404 does not end an intent; skills that switch proxies, User-Agents and headers, then free proxies in the target's country, then Tor). The UNC7228 open-proxy fallback is GTIG relaying Wiz Research, not Elastic's observation. Elastic advises pairing a block with credential revocation.",
+      "section": "How agentic offensive frameworks respond when you block them",
+      "sections": ["8", "15"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX tells its workers that a filtered payload or a 404 does not exhaust an intent", "section": "8", "why": "ARTEX instructed to persist after blocks"},
+        {"quote": "CyberStrikeAI's skills tell the agent to answer a block by switching proxies, User-Agents, and forwarding headers, falling back to free proxies in the target's own country and then Tor.", "section": "8", "why": "CyberStrikeAI evasion ladder when blocked"},
+        {"quote": "A block on the source address leaves the framework's access in place, so it should be paired with revoking the credentials the framework was using.", "section": "8", "why": "defensive implication of route changes"}
+      ],
+      "contradicting": [
+        {"quote": "Their scanners run with stock settings, several defaults name the framework outright, and CyberStrikeAI's implant checks in every five seconds with no jitter.", "section": "8", "why": "stealth is not the default; defaults are loud and detectable"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "cyberstrikeai", "blocking", "evasion", "proxies", "unc7228", "gtig", "source-review"]
+    },
+    {
+      "id": "F4",
+      "finding": "Agentic tempo is a detection signal: bursts of seconds fit a short detection window, so Elastic recommends counting distinct sensitive actions per identity and joining discovery, secret access and remote execution across sessions.",
+      "detail": "The two-to-25-second ARTEX burst figure is GTIG's, and the just-under-23-hours average for one actor cluster's successful Cairn projects is NorForge's; neither is Elastic's own measurement. Elastic's contribution is the per-identity tempo and cross-session sequence approach, and the point that decisions about automatic containment must be made before an incident.",
+      "section": "How agentic offensive frameworks differ from Traditional C2 Frameworks; Detecting agentic tempo and sequence per identity",
+      "sections": ["3", "6", "12"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "GTIG observed ARTEX execution bursts of roughly two to 25 seconds, while NorForge, tracking exposed Cairn panels it assessed as malicious, found that one actor cluster's successful projects took just under 23 hours on average from start to goal.", "section": "3", "why": "burst and operation durations, attributed to GTIG and NorForge"},
+        {"quote": "At that pace, the decisions that matter are made before an incident begins, starting with which detections are trusted to start containment automatically.", "section": "6", "why": "response must be pre-decided at machine pace"},
+        {"quote": "Count distinct sensitive actions per identity and issuing role in short windows, so a burst stands out even when every action in it is routine.", "section": "12", "why": "Elastic's tempo-per-identity detection method"},
+        {"quote": "Join discovery, secret access, and remote execution under the issuing role or source address to link activity from several sessions into one operation.", "section": "12", "why": "Elastic's cross-session sequence method"}
+      ],
+      "contradicting": [
+        {"quote": "Individual bursts fit within a short detection window, but operations can run for hours, so connecting bursts into one operation requires a long lookback.", "section": "3", "why": "short bursts sit inside operations lasting hours"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "cairn", "tempo", "bursts", "sequence", "detection", "gtig", "norforge", "identity"]
+    },
+    {
+      "id": "F5",
+      "finding": "Elastic offers an ES|QL hunt that flags source addresses using three or more tool families with 20 or more requests in a one-minute window, and says it needs baselining before alerting.",
+      "detail": "The hunt normalises User-Agents into curl, python, browser, aws and norma families over web server, proxy and cloud audit logs, excluding private and special-use ranges. The article states no test results, hit rate or false-positive rate for the query.",
+      "section": "An ES|QL hunt for tool-family bursts",
+      "sections": ["13"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The ES|QL hunt below normalizes User-Agents into tool families, counts families and requests per source address in one-minute windows, and returns windows with at least three families and a burst of requests.", "section": "13", "why": "what the hunt does"},
+        {"quote": "Because the loop runs on infrastructure the attacker controls, the hunt reads the logs that record its requests, such as web server, proxy, and cloud audit logs", "section": "13", "why": "why the hunt targets victim-side request logs"}
+      ],
+      "contradicting": [
+        {"quote": "Build systems, monitoring scripts, administrators working from the AWS CLI, and shared NAT or proxy addresses can also mix these clients, so baseline that automation and tune the thresholds of three families and 20 requests per minute before alerting on the results.", "section": "13", "why": "benign automation can trigger it; thresholds need tuning"},
+        {"quote": "The hunt keys on how many kinds of client one address uses in a minute, so it does not depend on any single string, but a framework that returns from a new address starts a new window.", "section": "13", "why": "an address change resets the per-address window"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "esql", "hunt", "user-agent", "tempo", "detection", "norma"]
+    },
+    {
+      "id": "F6",
+      "finding": "IOC-based detections go stale because the frameworks change quickly, while the behaviours they depend on stay the same, so Elastic favours behavioural detections over framework fingerprints.",
+      "detail": "Elastic supports this with commit counts (about 390 for ARTEX in ten and a half weeks, over 2,400 for CyberStrikeAI in a year) and tools written mid-task. It still lists current defaults to hunt for (User-Agents, ports, persistence names), warning that any can change in the next release. No measured detection decay is given.",
+      "section": "Why IOC-based detections go stale on agentic frameworks; What to watch for",
+      "sections": ["9", "14", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX's developers logged about 390 commits, more than 450 counting merges, in the ten and a half weeks from July 26 to October 7, 2026", "section": "9", "why": "rate of change in ARTEX"},
+        {"quote": "CyberStrikeAI logged more than 2,400 commits in its first year, and several of the frameworks write or install new tools in the middle of a task.", "section": "9", "why": "rate of change and self-extending tooling"},
+        {"quote": "The strings, file names, and defaults that identify a framework today can disappear in its next release, while the behaviors it depends on, such as credential access, remote execution, and offensive tools started by a service, stay the same", "section": "9", "why": "fingerprints change, behaviours persist"}
+      ],
+      "contradicting": [
+        {"quote": "They are worth hunting for today, though any of them can change in the next release.", "section": "14", "why": "Elastic still recommends hunting the current defaults"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "cyberstrikeai", "pentagi", "hexstrike", "ioc-staleness", "behavioural-detection", "commits"]
+    },
+    {
+      "id": "F7",
+      "finding": "Revoking credentials does not stop an agent immediately, because of propagation delays and token lifetimes, and an agent at machine speed can act within that gap.",
+      "detail": "The AWS, Google and Microsoft Entra ID behaviours are restated from those vendors' documentation (cited in the references), not tested by Elastic. Elastic's response guidance is to confirm that the next request fails after revocation and to pair AWS role-session revocation with removing whatever can still assume the role.",
+      "section": "Why revoking credentials does not stop an agent immediately; How to defend against agentic offensive frameworks",
+      "sections": ["10", "15"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "AWS and Google each document a propagation delay for access changes, and in Entra ID an access token issued before a user or service principal is deleted or disabled generally stays valid until it expires, typically 60 to 90 minutes", "section": "10", "why": "documented delays before revocation takes effect"},
+        {"quote": "An acknowledged revocation may not stop the next request, and an agent operating at machine speed can act within that gap.", "section": "10", "why": "why delays matter at agent tempo"},
+        {"quote": "AWS's role-session revocation also leaves IAM users' long-term keys alone and does not block sessions requested after its cutoff, so pair it with removing whatever can still assume the role.", "section": "10", "why": "limits of AWS role-session revocation"}
+      ],
+      "contradicting": [
+        {"quote": "unless the resource and client support continuous access evaluation, which Microsoft documents for Exchange, Teams, and SharePoint and, for service principals, only Microsoft Graph.", "section": "10", "why": "continuous access evaluation can end Entra tokens sooner, for some services"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["credential-revocation", "tokens", "aws", "entra", "response", "gtig", "machine-speed"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Frameworks reviewed and combined GitHub stars", "value": "five frameworks, more than 60,000 stars", "quote": "Five agentic offensive frameworks install with a single script or Compose file and have drawn more than 60,000 GitHub stars between them: ARTEX, CyberStrikeAI, Cairn, PentAGI, and HexStrike.", "section": "1"},
+    {"statistic": "ARTEX execution burst length (GTIG)", "value": "roughly two to 25 seconds", "quote": "GTIG observed ARTEX execution bursts of roughly two to 25 seconds", "section": "3"},
+    {"statistic": "Cairn average project time, one actor cluster (NorForge)", "value": "just under 23 hours", "quote": "found that one actor cluster's successful projects took just under 23 hours on average from start to goal.", "section": "3"},
+    {"statistic": "HexStrike tool functions exposed over MCP", "value": "about 150", "quote": "It exposes about 150 tool functions through the Model Context Protocol (MCP) to whatever AI assistant the operator already uses.", "section": "4"},
+    {"statistic": "ARTEX commits, 26 July to 7 October 2026", "value": "about 390 (more than 450 with merges)", "quote": "ARTEX's developers logged about 390 commits, more than 450 counting merges, in the ten and a half weeks from July 26 to October 7, 2026", "section": "9"},
+    {"statistic": "CyberStrikeAI commits in its first year", "value": "more than 2,400", "quote": "CyberStrikeAI logged more than 2,400 commits in its first year, and several of the frameworks write or install new tools in the middle of a task.", "section": "9"},
+    {"statistic": "Entra ID access token lifetime after account deletion or disablement", "value": "typically 60 to 90 minutes", "quote": "generally stays valid until it expires, typically 60 to 90 minutes, unless the resource and client support continuous access evaluation", "section": "10"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "We reviewed a public English-translated copy of the original repository.", "section": "4"},
+    {"quote": "They are worth hunting for today, though any of them can change in the next release.", "section": "14"},
+    {"quote": "Build systems, monitoring scripts, administrators working from the AWS CLI, and shared NAT or proxy addresses can also mix these clients, so baseline that automation and tune the thresholds of three families and 20 requests per minute before alerting on the results.", "section": "13"},
+    {"quote": "This analysis covers five frameworks, and more deserve tracking.", "section": "17"}
+  ],
+  "analyst_notes": "My judgement: this is a vendor detection-engineering piece based on reading framework source code, which makes the authorisation, approval and block-handling findings (F1 to F3) the article's own and the strongest evidence in it. The incident facts (GTIG's ARTEX burst timings and incident-response sightings, Microsoft's Storm-0940 attribution, Wiz's UNC7228 proxy fallback, NorForge's Cairn project durations, Gambit's Strix and Cairn campaign) and the credential-revocation delays (AWS, Google, Microsoft documentation) are restated from others and should be cited to those sources. The ES|QL hunt and the per-identity tempo and sequence approach are untested in the text, with no hit rate or false-positive figures, and the article promotes Elastic products. Defaults were read from specific releases and the ARTEX source was an English-translated public copy of a repository its creator later took down, so they may have changed.",
+  "quotes_worth_keeping": [
+    {"quote": "None of the five enforces authorization in code by default, which leaves defender telemetry and controls as the real boundary.", "section": "17"},
+    {"quote": "Every action that touches your environment reaches defenders as a process, a web request, an API call, or a sign-in", "section": "2"},
+    {"quote": "PentAGI keeps its agents moving with a reflector agent. When an agent hesitates or answers in prose instead of acting, the reflector replies in the user's voice, and the exchange is recorded as a human message.", "section": "4"},
+    {"quote": "Is the advantage pace or adaptation? Scripts can match an agent's pace, so the more meaningful test is how quickly a new finding or an unfamiliar error becomes a new action.", "section": "16"},
+    {"quote": "Google Threat Intelligence Group (GTIG) and Mandiant have observed ARTEX, Cairn, HexStrike, and PentAGI in incident response engagements, and Microsoft has attributed ARTEX use to Storm-0940.", "section": "1"}
+  ]
+}

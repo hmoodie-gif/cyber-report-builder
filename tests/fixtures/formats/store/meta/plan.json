@@ -1,0 +1,30 @@
+{
+ "v": 1,
+ "why": {
+  "hyp": "Edge first.",
+  "kj": "Getting into OT took no OT exploit.",
+  "conf": "Moderate",
+  "basis": "",
+  "intent": "",
+  "audience": "",
+  "decision": "",
+  "action": "",
+  "whyNow": "",
+  "format": "",
+  "actions": [],
+  "hist": [],
+  "questions": []
+ },
+ "notes": [],
+ "sections": [],
+ "links": [
+  {
+   "id": "l-1",
+   "from": "F-01",
+   "to": "KJ",
+   "kind": "supports"
+  }
+ ],
+ "base": "45h",
+ "updatedAt": "2026-12-08T06:05:54.056Z"
+}

@@ -1,0 +1,1212 @@
+{
+ "$comment": "Parity fixtures (#51): each case's doc and the reason codes (code:field) the page and validate_pack.py must both give. No codes: the doc is good, and the JSON Schema (schema/) must accept it; any code: the schema must reject it, unless schemaBlind says why JSON Schema can't. Macros, expanded by the tests: {\"$repeat\": [s, n]} is s repeated n times, {\"$list\": [x, n]} a list of n copies of x, {\"$keys\": [x, n]} an object of n keys k0... with the value x.",
+ "types": [
+  "finding",
+  "incident"
+ ],
+ "cases": [
+  {
+   "name": "minimal",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": []
+  },
+  {
+   "name": "every field",
+   "doc": {
+    "id": "ackermann F1",
+    "type": "incident",
+    "title": "Every field",
+    "v": 1,
+    "ord": 3,
+    "body": "**Body**",
+    "bodyFormat": "md",
+    "quote": "Quoted.",
+    "source": "Src",
+    "loc": "p. 3",
+    "citation": "[src2026, p. 3]",
+    "cquote": "But.",
+    "cloc": "p. 4",
+    "sub": "Sub",
+    "snip": "",
+    "itemSnip": "Item",
+    "cardTitle": "Short",
+    "drawerTitle": "Drawer",
+    "search": "more words",
+    "quoteFooter": "Src, p. 3",
+    "cquoteFooter": "Src, p. 4",
+    "quoteLabel": "Quote",
+    "quotes": [
+     {
+      "text": "One.",
+      "src": "A"
+     },
+     {
+      "text": "Two."
+     }
+    ],
+    "links": [
+     {
+      "url": "https://example.test/a",
+      "label": "A"
+     },
+     {
+      "url": "HTTP://example.test/b"
+     }
+    ],
+    "facts": [
+     [
+      "When",
+      "2026"
+     ],
+     [
+      "Where",
+      "Here",
+      "https://example.test/map"
+     ],
+     [
+      "Count",
+      3
+     ]
+    ],
+    "detailFacts": [
+     [
+      "Extra",
+      "line"
+     ]
+    ],
+    "chips": [
+     {
+      "title": "Related",
+      "ids": [
+       "F-01",
+       "INC-2"
+      ]
+     },
+     {
+      "ids": []
+     }
+    ],
+    "refs": [
+     "F-01"
+    ],
+    "drawer": [
+     "quote",
+     "body",
+     "facts"
+    ],
+    "meta": {
+     "sector": "water",
+     "n": 2,
+     "ok": true
+    },
+    "theme": "edge",
+    "mods": [
+     "a",
+     "b"
+    ],
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3",
+      "quote": "Quoted.",
+      "role": "qualifies",
+      "eid": "E-1"
+     },
+     {
+      "key": "other-2025",
+      "loc": "§2"
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "at every limit",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": {
+     "$repeat": [
+      "t",
+      20000
+     ]
+    },
+    "body": {
+     "$repeat": [
+      "b",
+      60000
+     ]
+    },
+    "quote": {
+     "$repeat": [
+      "q",
+      20000
+     ]
+    },
+    "quotes": {
+     "$list": [
+      {
+       "text": "x",
+       "src": {
+        "$repeat": [
+         "s",
+         400
+        ]
+       }
+      },
+      40
+     ]
+    },
+    "links": {
+     "$list": [
+      {
+       "url": "https://e.test/",
+       "label": {
+        "$repeat": [
+         "l",
+         300
+        ]
+       }
+      },
+      40
+     ]
+    },
+    "facts": {
+     "$list": [
+      [
+       {
+        "$repeat": [
+         "a",
+         200
+        ]
+       },
+       {
+        "$repeat": [
+         "v",
+         4000
+        ]
+       }
+      ],
+      60
+     ]
+    },
+    "chips": {
+     "$list": [
+      {
+       "title": {
+        "$repeat": [
+         "c",
+         200
+        ]
+       },
+       "ids": {
+        "$list": [
+         "F-01",
+         200
+        ]
+       }
+      },
+      20
+     ]
+    },
+    "refs": {
+     "$list": [
+      "F-01",
+      200
+     ]
+    },
+    "meta": {
+     "$keys": [
+      {
+       "$repeat": [
+        "m",
+        2000
+       ]
+      },
+      40
+     ]
+    }
+   },
+   "codes": []
+  },
+  {
+   "name": "not an object",
+   "doc": "a card",
+   "codes": [
+    "card-not-object:"
+   ]
+  },
+  {
+   "name": "a list",
+   "doc": [],
+   "codes": [
+    "card-not-object:"
+   ]
+  },
+  {
+   "name": "null",
+   "doc": null,
+   "codes": [
+    "card-not-object:"
+   ]
+  },
+  {
+   "name": "no id",
+   "doc": {
+    "type": "finding",
+    "title": "x"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "id starts with -",
+   "doc": {
+    "id": "-x",
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "id with two spaces",
+   "doc": {
+    "id": "a  b",
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "id with a slash",
+   "doc": {
+    "id": "a/b",
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "id of 65 characters",
+   "doc": {
+    "id": {
+     "$repeat": [
+      "a",
+      65
+     ]
+    },
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "id a number",
+   "doc": {
+    "id": 5,
+    "type": "finding",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-id:id"
+   ]
+  },
+  {
+   "name": "unknown type",
+   "doc": {
+    "id": "F-01",
+    "type": "nope",
+    "title": "A finding"
+   },
+   "codes": [
+    "card-type:type"
+   ]
+  },
+  {
+   "name": "no type",
+   "doc": {
+    "id": "F-01",
+    "title": "x"
+   },
+   "codes": [
+    "card-type:type"
+   ]
+  },
+  {
+   "name": "no title",
+   "doc": {
+    "id": "F-01",
+    "type": "finding"
+   },
+   "codes": [
+    "card-title:title"
+   ]
+  },
+  {
+   "name": "blank title",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "   "
+   },
+   "codes": [
+    "card-title:title"
+   ]
+  },
+  {
+   "name": "title a number",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": 5
+   },
+   "codes": [
+    "card-title:title"
+   ]
+  },
+  {
+   "name": "from a newer builder",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "v": 2
+   },
+   "codes": [
+    "card-newer:v"
+   ]
+  },
+  {
+   "name": "version as text",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "v": "1"
+   },
+   "codes": [
+    "bad-version:v"
+   ]
+  },
+  {
+   "name": "version 0",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "v": 0
+   },
+   "codes": [
+    "bad-version:v"
+   ]
+  },
+  {
+   "name": "ord as text",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "ord": "3"
+   },
+   "codes": [
+    "wrong-shape:ord"
+   ]
+  },
+  {
+   "name": "title too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": {
+     "$repeat": [
+      "t",
+      20001
+     ]
+    }
+   },
+   "codes": [
+    "too-long:title"
+   ]
+  },
+  {
+   "name": "body too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "body": {
+     "$repeat": [
+      "b",
+      60001
+     ]
+    }
+   },
+   "codes": [
+    "too-long:body"
+   ]
+  },
+  {
+   "name": "quote too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "quote": {
+     "$repeat": [
+      "q",
+      20001
+     ]
+    }
+   },
+   "codes": [
+    "too-long:quote"
+   ]
+  },
+  {
+   "name": "body a number",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "body": 5
+   },
+   "codes": [
+    "not-text:body"
+   ]
+  },
+  {
+   "name": "source null",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "source": null
+   },
+   "codes": [
+    "not-text:source"
+   ]
+  },
+  {
+   "name": "bodyFormat html",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "bodyFormat": "html"
+   },
+   "codes": [
+    "body-format:bodyFormat"
+   ]
+  },
+  {
+   "name": "quotes not a list",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "quotes": "x"
+   },
+   "codes": [
+    "wrong-shape:quotes"
+   ]
+  },
+  {
+   "name": "a quote without text",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "quotes": [
+     {
+      "src": "A"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:quotes"
+   ]
+  },
+  {
+   "name": "41 quotes",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "quotes": {
+     "$list": [
+      {
+       "text": "x"
+      },
+      41
+     ]
+    }
+   },
+   "codes": [
+    "too-many:quotes"
+   ]
+  },
+  {
+   "name": "quote src too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "quotes": [
+     {
+      "text": "x",
+      "src": {
+       "$repeat": [
+        "s",
+        401
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-long:quotes"
+   ]
+  },
+  {
+   "name": "javascript link",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "links": [
+     {
+      "url": "javascript:alert(1)",
+      "label": "x"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:links"
+   ]
+  },
+  {
+   "name": "link with a space",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "links": [
+     {
+      "url": "https://e.test/a b"
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:links"
+   ]
+  },
+  {
+   "name": "41 links",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "links": {
+     "$list": [
+      {
+       "url": "https://e.test/"
+      },
+      41
+     ]
+    }
+   },
+   "codes": [
+    "too-many:links"
+   ]
+  },
+  {
+   "name": "link label too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "links": [
+     {
+      "url": "https://e.test/",
+      "label": {
+       "$repeat": [
+        "l",
+        301
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-long:links"
+   ]
+  },
+  {
+   "name": "link url too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "links": [
+     {
+      "url": "https://e.test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    ]
+   },
+   "codes": [
+    "too-long:links"
+   ]
+  },
+  {
+   "name": "fact of one item",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "facts": [
+     [
+      "a"
+     ]
+    ]
+   },
+   "codes": [
+    "card-facts:facts"
+   ]
+  },
+  {
+   "name": "fact of four items",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "facts": [
+     [
+      "a",
+      "b",
+      "https://e.test/",
+      "d"
+     ]
+    ]
+   },
+   "codes": [
+    "card-facts:facts"
+   ]
+  },
+  {
+   "name": "61 facts",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "facts": {
+     "$list": [
+      [
+       "a",
+       "b"
+      ],
+      61
+     ]
+    }
+   },
+   "codes": [
+    "too-many:facts"
+   ]
+  },
+  {
+   "name": "fact label too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "facts": [
+     [
+      {
+       "$repeat": [
+        "a",
+        201
+       ]
+      },
+      "b"
+     ]
+    ]
+   },
+   "codes": [
+    "too-long:facts"
+   ]
+  },
+  {
+   "name": "fact value too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "detailFacts": [
+     [
+      "a",
+      {
+       "$repeat": [
+        "b",
+        4001
+       ]
+      }
+     ]
+    ]
+   },
+   "codes": [
+    "too-long:detailFacts"
+   ]
+  },
+  {
+   "name": "fact link not http",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "facts": [
+     [
+      "a",
+      "b",
+      "javascript:x"
+     ]
+    ]
+   },
+   "codes": [
+    "bad-entry:facts"
+   ]
+  },
+  {
+   "name": "detailFacts not a list",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "detailFacts": "x"
+   },
+   "codes": [
+    "wrong-shape:detailFacts"
+   ]
+  },
+  {
+   "name": "21 chip groups",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "chips": {
+     "$list": [
+      {
+       "ids": [
+        "F-01"
+       ]
+      },
+      21
+     ]
+    }
+   },
+   "codes": [
+    "too-many:chips"
+   ]
+  },
+  {
+   "name": "chip group not an object",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "chips": [
+     "F-01"
+    ]
+   },
+   "codes": [
+    "bad-entry:chips"
+   ]
+  },
+  {
+   "name": "chip ids not a list",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "chips": [
+     {
+      "ids": "F-01"
+     }
+    ]
+   },
+   "codes": [
+    "wrong-shape:chips"
+   ]
+  },
+  {
+   "name": "chip id not an id",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "chips": [
+     {
+      "ids": [
+       "a/b"
+      ]
+     }
+    ]
+   },
+   "codes": [
+    "bad-entry:chips"
+   ]
+  },
+  {
+   "name": "chip title too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "chips": [
+     {
+      "title": {
+       "$repeat": [
+        "c",
+        201
+       ]
+      },
+      "ids": []
+     }
+    ]
+   },
+   "codes": [
+    "too-long:chips"
+   ]
+  },
+  {
+   "name": "201 refs",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "refs": {
+     "$list": [
+      "F-01",
+      201
+     ]
+    }
+   },
+   "codes": [
+    "too-many:refs"
+   ]
+  },
+  {
+   "name": "ref a number",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "refs": [
+     5
+    ]
+   },
+   "codes": [
+    "bad-entry:refs"
+   ]
+  },
+  {
+   "name": "unknown drawer block",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "drawer": [
+     "body",
+     "nope"
+    ]
+   },
+   "codes": [
+    "card-drawer:drawer"
+   ]
+  },
+  {
+   "name": "meta a list",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "meta": []
+   },
+   "codes": [
+    "wrong-shape:meta"
+   ]
+  },
+  {
+   "name": "meta of 41 keys",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "meta": {
+     "$keys": [
+      "x",
+      41
+     ]
+    }
+   },
+   "codes": [
+    "too-many:meta"
+   ]
+  },
+  {
+   "name": "meta key too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "meta": {
+     "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "x"
+    }
+   },
+   "codes": [
+    "too-long:meta"
+   ]
+  },
+  {
+   "name": "meta value an object",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "meta": {
+     "a": {}
+    }
+   },
+   "codes": [
+    "bad-entry:meta"
+   ]
+  },
+  {
+   "name": "meta value too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "meta": {
+     "a": {
+      "$repeat": [
+       "m",
+       2001
+      ]
+     }
+    }
+   },
+   "codes": [
+    "too-long:meta"
+   ]
+  },
+  {
+   "name": "two problems",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "body": 5,
+    "quotes": "x"
+   },
+   "codes": [
+    "not-text:body",
+    "wrong-shape:quotes"
+   ]
+  },
+  {
+   "name": "cites, minimal entry",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3"
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "cites not a list",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": "src2026"
+   },
+   "codes": [
+    "wrong-shape:cites"
+   ]
+  },
+  {
+   "name": "cites entries without a citekey or a location",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3"
+     },
+     {
+      "key": "x",
+      "loc": "p. 1"
+     },
+     {
+      "key": "src2026",
+      "loc": "somewhere"
+     },
+     {
+      "key": "src2026"
+     },
+     "a string",
+     null
+    ]
+   },
+   "codes": [
+    "cite-entry:cites"
+   ]
+  },
+  {
+   "name": "cites role unknown",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3",
+      "role": "bogus"
+     }
+    ]
+   },
+   "codes": [
+    "cite-role:cites"
+   ]
+  },
+  {
+   "name": "cites evidence id unsafe",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3",
+      "eid": "<b>"
+     }
+    ]
+   },
+   "codes": [
+    "cite-eid:cites"
+   ]
+  },
+  {
+   "name": "cites quote not text",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3",
+      "quote": 5
+     }
+    ]
+   },
+   "codes": [
+    "not-text:cites.quote"
+   ]
+  },
+  {
+   "name": "cites quote too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 3",
+      "quote": {
+       "$repeat": [
+        "q",
+        20001
+       ]
+      }
+     }
+    ]
+   },
+   "codes": [
+    "too-long:cites"
+   ]
+  },
+  {
+   "name": "cites location too long",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": [
+     {
+      "key": "src2026",
+      "loc": "p. 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "codes": [
+    "too-long:cites"
+   ]
+  },
+  {
+   "name": "too many cites",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "cites": {
+     "$list": [
+      {
+       "key": "src2026",
+       "loc": "p. 3"
+      },
+      501
+     ]
+    }
+   },
+   "codes": [
+    "too-many:cites"
+   ]
+  },
+  {
+   "name": "cites empty",
+   "doc": {
+    "id": "F-01",
+    "type": "finding",
+    "title": "A finding",
+    "x": 1,
+    "cites": []
+   },
+   "codes": []
+  }
+ ]
+}

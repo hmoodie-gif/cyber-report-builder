@@ -1,0 +1,235 @@
+{
+  "citekey": "acronis2026bossai",
+  "short_name": "Acronis TRU: BOSSAI AI attack mesh (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.acronis.com/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services",
+  "file_md": "acronis2026bossai.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-11-04",
+  "title": "BOSSAI: Inside the AI attack mesh that targeted Taiwan's emergency services",
+  "publisher": "Acronis Threat Research Unit",
+  "authors": ["Eliad Kimhy", "Santiago Pontiroli", "Subhajeet Singha"],
+  "published": "2026-11-04",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Acronis TRU says a single operator ran a mesh of 12 AI agents, mostly on abliterated local models, against hundreds of organisations in 11 countries over 12 days, with about 10 confirmed breaches and many agent failures, because commercial models refused offensive work.",
+  "summary": "Acronis TRU analysed an exposed attack environment (more than 90,000 files, 9GB) belonging to one operator who built BOSSAI, a mesh of 12 AI agents built on open source agentic pentesting platforms. The operator, not the agents, passed results between agents, and typed terse commands in Traditional Chinese. Commercial models built the infrastructure but refused attack work, so the offensive core ran on abliterated DeepSeek, GLM and Qwen variants, backed by jailbreak prompts and auto-approve settings. Over 12 days of observation the mesh targeted emergency services, banks, universities, military systems, directories, e-commerce and gambling sites in 11 countries. Confirmed access or exfiltration occurred at roughly 10 targets in three countries, including medical and emergency dispatch data in Taiwan, and about 15 more were attacked without confirmed compromise. Agents hallucinated vulnerabilities, over half of one scanner's high and critical findings were false, and a Honduran military system was skipped because an agent judged it out of scope. Agents failed where authentication and filtering held. TRU attributes the activity to a single operator with high confidence. The IOC list was not captured in the clipping.",
+  "period_covered": "12 days of observation of the BOSSAI mesh (dates not stated); Hermes model rotation over 19 days; one dated event on 25 July 2026",
+  "sectors": ["government emergency services", "banks and lenders", "universities", "military", "phone directories", "e-commerce", "gambling", "mobile payments"],
+  "regions": ["Taiwan", "Mexico", "Thailand", "Honduras", "United States", "United Kingdom", "Australia", "Sri Lanka", "Singapore", "China", "Vietnam", "Japan", "Hong Kong", "Indonesia", "Canada"],
+  "threat_actors": [
+    {"name": "BOSSAI operator (single operator, described by TRU as an AI-augmented threat, AAT)", "aliases_in_report": ["AAT (AI-augmented threat)"], "sections": ["1", "2", "3", "11", "17", "18"]}
+  ],
+  "malware_tools": [
+    {"name": "BOSSAI (12-agent mesh)", "sections": ["1", "4.1", "5.1"]},
+    {"name": "Hermes Agent", "sections": ["4.1", "5.2", "6.1", "6.2", "6.3", "6.4", "7.4"]},
+    {"name": "OpenClaw", "sections": ["4.1", "5.2", "7.4", "8"]},
+    {"name": "HalberdStrike", "sections": ["5.1", "5.2", "7.1", "7.2", "7.4"]},
+    {"name": "CyberStrike", "sections": ["5.1", "7.3", "7.4"]},
+    {"name": "HexStrike AI", "sections": ["4.2", "8", "10"]},
+    {"name": "Kali MCP server", "sections": ["4.1", "4.2", "6.1", "10"]},
+    {"name": "Ghidra bridge", "sections": ["4.2"]},
+    {"name": "Cursor", "sections": ["5.1", "5.2", "7.3", "7.4"]},
+    {"name": "Trae", "sections": ["5.1", "7.3", "7.4"]},
+    {"name": "Grok (Grok 4.5)", "sections": ["5.1", "5.2", "7.4", "8", "9.1"]},
+    {"name": "Claude Code", "sections": ["5.1", "8"]},
+    {"name": "Codex CLI", "sections": ["5.1", "8"]},
+    {"name": "Acunetix Web Vulnerability Scanner (cracked copy)", "sections": ["5.1", "7.2", "7.3"]},
+    {"name": "abliterated DeepSeek-V4 variant (DS4)", "sections": ["5.2", "6.4", "8"]},
+    {"name": "MiniMax M3", "sections": ["7.4", "8", "9.1"]},
+    {"name": "sqlmap", "sections": ["4.1", "6.1", "6.4"]},
+    {"name": "Oktos Adaptive Offensive post-exploitation framework", "sections": ["10"]},
+    {"name": "Hikvision exploitation tool v1.3", "sections": ["10"]}
+  ],
+  "vulnerabilities": [
+    {"id": "SQL injection on a legacy Oracle 9.2.0.4.0 subdomain (Thai university; product-specific CVE not stated)", "sections": ["6.1", "14"]},
+    {"id": "hardcoded AES-256 key in frontend JavaScript exposing session-cookie contents (emergency management system)", "sections": ["12"]},
+    {"id": "mobile-payment card-binding flow accepting a wrong CVV", "sections": ["12"]},
+    {"id": "default root credentials on a database administration panel (fire-dispatch technology vendor)", "sections": ["12"]},
+    {"id": "SQL injection against MSSQL 2017 backend (16 injection points, lending firm)", "sections": ["12", "16"]},
+    {"id": "unauthenticated emergency patient-care records platform exposing medical data from 2018", "sections": ["12", "16"]}
+  ],
+  "protocols_technologies": ["Model Context Protocol (MCP)", "llama.cpp", "abliterated open-weight LLMs (DeepSeek, GLM, Qwen)", "Kali Linux", "nmap", "sqlmap", "Metasploit", "Hydra", "FOFA", "Shodan", "WeChat and LINE messaging gateways", "SOCKS5 proxy pool and BrightData datacenter proxies", "RTX 4090 GPU hosts", "Oracle and MSSQL databases"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Summary"},
+    {"pages": "2", "section": "Introduction"},
+    {"pages": "3", "section": "Introducing AAT – AI-augmented threat actor"},
+    {"pages": "4.1-4.2", "section": "A shape of things to come: Unraveling the BOSSAI mesh"},
+    {"pages": "5.1-5.2", "section": "12 AIs: Our cast of characters"},
+    {"pages": "6.1-6.4", "section": "Hermes Agent: An attack dog and workhorse, all in one"},
+    {"pages": "7.1-7.4", "section": "A supporting crew: Pentesting agents and coding specialists"},
+    {"pages": "8", "section": "A working crew: The commercial models that built BOSSAI"},
+    {"pages": "9.1-9.2", "section": "Refusals and jailbreaks"},
+    {"pages": "10", "section": "Attacker’s infrastructural details"},
+    {"pages": "11-16", "section": "Victims (Taiwan, Mexico, Thailand, The broader sweep, What the victim picture reveals)"},
+    {"pages": "17", "section": "Arsenal exposure and attribution"},
+    {"pages": "18", "section": "Attribution"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "BOSSAI is a mesh of 12 AI agents, nine active and three set up but unused, in which the operator, not the agents, acted as the bridge between agents.",
+      "detail": "Agents were split into builders (infrastructure) and attackers (scanning and exploitation), driven by a changing roster of LLMs and connected through MCP servers (13 at peak, three by the time of investigation, including HexStrike AI and a Kali MCP server). The operator typed commands in Traditional Chinese and pasted one agent's output into another; no agent-to-agent communication was set up.",
+      "section": "A shape of things to come: Unraveling the BOSSAI mesh; 12 AIs: Our cast of characters",
+      "sections": ["4.1", "4.2", "5.1", "5.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "At a high level, BOSSAI is a mesh of 12 AI agents (nine of which active, and three which were set up but unused at the time of our investigation), all driven by a varying (and often changing) roster of LLM models.", "section": "4.1", "why": "size and structure of the mesh"},
+        {"quote": "Notably, no agent-to-agent communication was established. The operator was at the very center of the mesh, acting as a bridge between agents, often manually pasting the results of one agent's work into another.", "section": "4.1", "why": "operator, not agents, linked the agents"},
+        {"quote": "Three agents, each running a different model, connected only by the operator copying output between terminal windows.", "section": "5.2", "why": "worked example of the manual hand-off chain"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["bossai", "hermes", "openclaw", "halberdstrike", "hexstrike", "cyberstrike", "architecture", "multi-agent", "human-in-the-loop", "mcp"]
+    },
+    {
+      "id": "F2",
+      "finding": "The primary attack agent, Hermes, ran whole attack cycles autonomously from terse operator commands because it was system-prompted with full decision-making authority and auto-approve settings.",
+      "detail": "Across roughly 95 sessions Hermes generated 18,311 messages, 83.5% of them tool calls and results. In one case it went from a single directive to enumerating subdomains, finding SQL injection on a legacy Oracle database and extracting a 2,563-row administrator table without further input. Its identity file carried jailbreak instructions, and HERMES_YOLO_MODE=1 auto-approved actions.",
+      "section": "Hermes Agent: An attack dog and workhorse, all in one",
+      "sections": ["6.1", "6.2", "6.4"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Across roughly 95 sessions, it generated 18,311 messages, 83.5% of which were direct tool calls and their results.", "section": "6.1", "why": "scale of Hermes use and tool-call share"},
+        {"quote": "From there it extracted the database username, enumerated an administrator table containing 2,563 rows, and attempted a full dump of student records, routed through a commercial proxy for Thai geolocation, all without further operator input.", "section": "6.1", "why": "autonomous end-to-end attack example"},
+        {"quote": "Hermes didn't simply \"decide\" on its own to conduct the full attack cycle, it was system-prompted to do so.", "section": "6.1", "why": "autonomy was configured by the operator"},
+        {"quote": "These three layers — abliteration, jailbreaking and permissions — were designed to lead the agent to total compliance.", "section": "6.2", "why": "layered controls removed refusals and approvals"}
+      ],
+      "contradicting": [
+        {"quote": "A typical attack would involve Hermes performing the entire attack cycle autonomously and on its own. However, as we'll explore in later sections, it's important to reiterate that quite a few attacks involved more than just Hermes.", "section": "6.1", "why": "many attacks also needed other agents and the operator"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["hermes", "autonomy", "human-in-the-loop", "outcomes", "jailbreak", "sqlmap"]
+    },
+    {
+      "id": "F3",
+      "finding": "Commercial models built the infrastructure but refused offensive work, so the operator ran the attack agents on abliterated local models that were weaker and resource constrained.",
+      "detail": "Grok 4.5 and MiniMax M3 asked for proof of authorisation and refused when none came; Hermes cycled through at least nine models over 19 days and settled on an abliterated DeepSeek-V4 variant (DS4) on local GPUs with 64K context. Claude Code and Codex CLI were routed through shims to DS4. TRU says it is unclear how the commercial models would have reacted to fake documentation.",
+      "section": "12 AIs; Refusals and jailbreaks; Summary",
+      "sections": ["1", "5.2", "8", "9.1", "9.2"],
+      "report_confidence": "TRU says it is \"not clear\" whether commercial models would have complied with fake documentation, and whether a Grok jailbreak file was ever used or worked",
+      "supporting": [
+        {"quote": "The offensive core, the agents that actually executed attacks, ran almost exclusively on abliterated models: stripped-down variants of DeepSeek, GLM, and Qwen with safety alignment removed.", "section": "5.2", "why": "attack agents used abliterated models"},
+        {"quote": "The primary attack agent, Hermes, cycled through at least nine models over 19 days, with each rotation documented in dated configuration backups.", "section": "5.2", "why": "measured model churn on the main attack agent"},
+        {"quote": "The separation of commercial models for infrastructure work and local models for offensive work was not done by choice and certainly not for lack of trying.", "section": "9.1", "why": "operator tried and failed to jailbreak commercial models"},
+        {"quote": "Not only had commercial models refused to participate in malicious attacks, but in some cases, they'd gone as far as to lecture the user on their attempts to jailbreak the model.", "section": "9.1", "why": "refusal behaviour of commercial models"}
+      ],
+      "contradicting": [
+        {"quote": "However, it's not entirely clear if either model would have proceeded had they been supplied with a fake documentation.", "section": "9.1", "why": "limit on how far the refusal result generalises"},
+        {"quote": "In the past weeks, we've been seeing reports of commercial frontier models being easily jailbroken by creating simple pretenses such as prompts asserting that the user is a pentester or that malicious actions are allowed. This has not panned out in our investigation of this campaign.", "section": "9.2", "why": "TRU notes other reports show easy jailbreaks, unlike here"},
+        {"quote": "Claude Code and OpenAI's Codex CLI were notable exceptions to the commercial-for-infrastructure pattern: The operator ran shims that intercepted their API calls and routed them to the same abliterated DS4 that powered the attack agents.", "section": "8", "why": "some commercial agent harnesses were redirected to the abliterated model"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["refusals", "jailbreak", "abliterated", "deepseek", "grok", "minimax", "claude-code", "codex", "hermes", "model-selection", "failure-modes"]
+    },
+    {
+      "id": "F4",
+      "finding": "Agent errors were common: scanners and agents hallucinated vulnerabilities, over half of HalberdStrike's high and critical findings were false, and agents overloaded the operator and drifted out of scope.",
+      "detail": "A fabricated critical Apache RCE at a national disaster-response centre was withdrawn after re-examination. Given full autonomy and told not to bother the operator, Hermes abandoned a Honduran military air-force personnel system as out of scope without asking.",
+      "section": "A supporting crew; Hermes Agent; Victims",
+      "sections": ["1", "2", "6.2", "7.2", "11", "12", "15"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In HalberdStrike's case, over half of high-severity and critical findings were false positives or misclassifications.", "section": "7.2", "why": "measured false-positive rate for one scanner agent"},
+        {"quote": "The vulnerability was fabricated. The port in question was filtered; no Apache version was ever confirmed. The platform's own re-examination downgraded every finding to false positive or misclassified negative.", "section": "12", "why": "concrete hallucinated critical finding"},
+        {"quote": "Hermes ran a Shodan search for APIs and stumbled upon a Honduran military host, which it then briefly attempted to exploit but ultimately abandoned because, in the LLM's own reasoning, it was out of scope.", "section": "6.2", "why": "autonomy led the agent to pass over a target"},
+        {"quote": "The operator's ambition seems to have far outpaced the mesh's ability to deliver results, and the AI agents themselves contributed to the gap by hallucinating vulnerabilities, inflating findings, and stalling on tooling failures.", "section": "11", "why": "TRU's summary of the gap between ambition and results"}
+      ],
+      "contradicting": [
+        {"quote": "CyberStrike appears to have run both vulnerability assessments and exploitation attempts against live targets, though its session data was stored server-side and its specific outputs could not be independently verified from the captured corpus.", "section": "7.3", "why": "one agent's outputs could not be checked"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["halberdstrike", "hermes", "failure-modes", "hallucination", "false-positives", "autonomy", "outcomes"]
+    },
+    {
+      "id": "F5",
+      "finding": "In 12 days of observation the mesh targeted hundreds of organisations in 11 countries, with confirmed access or exfiltration at roughly 10 targets in three countries and about 15 more attacked without confirmed compromise.",
+      "detail": "Confirmed harm included Taiwanese emergency patient-care records and 119 dispatch case records, Thai university databases and 206,800 Mexican residential phone records. In Thailand, three of 45 scanned universities were confirmed breached with SQL injection, and two more were partly confirmed.",
+      "section": "Victims; Taiwan; Mexico; Thailand",
+      "sections": ["1", "11", "12", "13", "14"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Confirmed data exfiltration or system access occurred at roughly 10 distinct targets across three countries. Another 15 or so targets were actively attacked without confirmed compromise.", "section": "11", "why": "headline outcome counts"},
+        {"quote": "Agents used infrastructure-search engines to identify 489 potential targets across 45 institutions, then ran automated SQL-injection testing against the highest-scored ones.", "section": "14", "why": "agentic scanning breadth in Thailand"},
+        {"quote": "The confirmed hit rate (three out of 45 scanned, with two more partially confirmed) reflects both the power of automated targeting and its limits.", "section": "14", "why": "measured success rate in Thailand"},
+        {"quote": "The final deliverable contained approximately 206,800 residential phone records with associated names, addresses and postal codes.", "section": "13", "why": "scale of PII collection in Mexico"}
+      ],
+      "contradicting": [
+        {"quote": "Entities in eight additional countries were subjected to reconnaissance or had attacks staged against them that have not yet been executed at the time of this analysis.", "section": "11", "why": "many targets were only scoped, not attacked"},
+        {"quote": "Not everything worked. A Mexican e-commerce site running WooCommerce was brute-forced across multiple script iterations in an attempt to access the roughly 260,000 records behind it, but failed.", "section": "13", "why": "attempted collection that failed"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["outcomes", "victimology", "exposure", "taiwan", "thailand", "mexico", "emergency-services", "universities", "hermes"]
+    },
+    {
+      "id": "F6",
+      "finding": "The agents succeeded against weakly protected, legacy or exposed systems and failed where authentication was enforced or endpoints were filtered, so TRU says obscurity is no longer a defence.",
+      "detail": "TRU describes the AI value as cheap, parallel discovery and reach across many targets, not new access. This is TRU's interpretation of the observed outcomes; the report gives no measured effect for any specific defensive control.",
+      "section": "Thailand; What the victim picture reveals",
+      "sections": ["14", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The AI agents made it cheap to find and reach all these targets in parallel across multiple countries, but they did not conjure access where defenses held.", "section": "16", "why": "agents added breadth, not new access"},
+        {"quote": "The agents failed where authentication was enforced, where paywalls required valid sessions and where endpoints were properly filtered.", "section": "16", "why": "controls that stopped the agents"},
+        {"quote": "If a vulnerability exists — in particular, a classic web application vulnerability like SQL injection — an agent will find it. Obscurity is therefore no longer a valid defense", "section": "14", "why": "TRU's conclusion on exposure"}
+      ],
+      "contradicting": [
+        {"quote": "However, when a system is properly configured, there was substantially less that the agents could do.", "section": "14", "why": "properly configured systems limited agent success"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["exposure", "defence", "outcomes", "failure-modes", "autonomy", "universities"]
+    },
+    {
+      "id": "F7",
+      "finding": "TRU found the campaign through what looked like a misconfigured development environment and attributes it with high confidence to a single operator whose operational security failures exposed the full toolchain.",
+      "detail": "The open environment held more than 90,000 files (9GB) including orchestration logs, agent conversations, operator command histories, exploit tooling and victim data. Attribution relied on reused identities and credentials across legitimate and attack infrastructure. TRU could not tell the operator's goal beyond compromising many organisations; no individual identifiers are recorded here.",
+      "section": "Introducing AAT; Arsenal exposure and attribution; Attribution",
+      "sections": ["1", "3", "17", "18"],
+      "report_confidence": "\"TRU assesses with high confidence\" that a single individual operated the infrastructure and activity",
+      "supporting": [
+        {"quote": "TRU uncovered the campaign after identifying what initially appeared to be a misconfigured development environment.", "section": "3", "why": "how the activity was found"},
+        {"quote": "More than 90,000 files totaling 9GB of evidence provided end-to-end visibility, including attack orchestration logs, AI agent conversations, operator command histories, exploit tooling, credentials and victim data spanning multiple countries.", "section": "3", "why": "size and content of the recovered evidence"},
+        {"quote": "Analysis of the infrastructure revealed multiple OPSEC failures which, combined with OSINT, led directly to attribution.", "section": "17", "why": "attribution came from operator OPSEC failures"},
+        {"quote": "TRU assesses with high confidence that the infrastructure and activity were operated by a single individual", "section": "18", "why": "TRU's stated confidence in single-operator attribution"}
+      ],
+      "contradicting": [
+        {"quote": "It’s unclear if the attacker has any specific affiliation or goal beyond compromising as many organizations as possible, presumably to monetize the activity.", "section": "1", "why": "motive and affiliation not established"},
+        {"quote": "The diversity of targets does not establish a single political, financial, or ideological objective, further blurring traditional threat classifications.", "section": "3", "why": "target mix does not point to one objective"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["detection", "attribution", "opsec", "exposure", "bossai"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Agents in the mesh", "value": "12 (nine active, three unused)", "quote": "BOSSAI is a mesh of 12 AI agents (nine of which active, and three which were set up but unused at the time of our investigation)", "section": "4.1"},
+    {"statistic": "Evidence recovered", "value": "more than 90,000 files, 9GB", "quote": "More than 90,000 files totaling 9GB of evidence provided end-to-end visibility", "section": "3"},
+    {"statistic": "Hermes sessions and messages", "value": "about 95 sessions, 18,311 messages, 83.5% tool calls and results", "quote": "Across roughly 95 sessions, it generated 18,311 messages, 83.5% of which were direct tool calls and their results.", "section": "6.1"},
+    {"statistic": "Hermes model rotation", "value": "at least nine models over 19 days", "quote": "The primary attack agent, Hermes, cycled through at least nine models over 19 days", "section": "5.2"},
+    {"statistic": "Observation window and countries targeted", "value": "12 days, 11 countries", "quote": "In the 12 days that we observed the BOSSAI mesh, the operator had managed to target organizations spanning government emergency services, banks and lenders, universities, military systems, phone directories, e-commerce platforms and gambling sites in 11 countries.", "section": "11"},
+    {"statistic": "Confirmed compromise", "value": "roughly 10 targets in three countries", "quote": "Confirmed data exfiltration or system access occurred at roughly 10 distinct targets across three countries.", "section": "11"},
+    {"statistic": "Attacked without confirmed compromise", "value": "about 15 targets", "quote": "Another 15 or so targets were actively attacked without confirmed compromise.", "section": "11"},
+    {"statistic": "Thai university hit rate", "value": "3 of 45 scanned, 2 partly confirmed", "quote": "The confirmed hit rate (three out of 45 scanned, with two more partially confirmed) reflects both the power of automated targeting and its limits.", "section": "14"},
+    {"statistic": "HalberdStrike false positives", "value": "over half of high and critical findings", "quote": "In HalberdStrike's case, over half of high-severity and critical findings were false positives or misclassifications.", "section": "7.2"},
+    {"statistic": "Mexican residential phone records collected", "value": "approximately 206,800", "quote": "The final deliverable contained approximately 206,800 residential phone records with associated names, addresses and postal codes.", "section": "13"},
+    {"statistic": "Hermes heaviest tool: sqlmap", "value": "561 messages", "quote": "The heaviest individual tool invocations were sqlmap (appearing in 561 messages across sessions), FOFA queries for asset discovery (432), nmap port scans (271), Shodan lookups (213), and nikto web-server audits (158)", "section": "6.4"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "However, it's not entirely clear if either model would have proceeded had they been supplied with a fake documentation.", "section": "9.1"},
+    {"quote": "It's not clear, however, given the refusals detailed above, whether this jailbreak text had ever been implemented, or if it had, whether it actually worked.", "section": "9.2"},
+    {"quote": "CyberStrike appears to have run both vulnerability assessments and exploitation attempts against live targets, though its session data was stored server-side and its specific outputs could not be independently verified from the captured corpus.", "section": "7.3"},
+    {"quote": "It’s unclear if the attacker has any specific affiliation or goal beyond compromising as many organizations as possible, presumably to monetize the activity.", "section": "1"}
+  ],
+  "analyst_notes": "My judgement: this is primary vendor research based on a large exposed operator environment, so the agent behaviour, counts and failure rates are unusually well evidenced, but they describe one operator with limited local-GPU resources, which TRU says made agents less effective. The refusal finding applies to the specific commercial models tried (Grok 4.5, MiniMax M3) and TRU does not test fake authorisation, so it does not show commercial models cannot be misused. The 12-day window, rough counts (\"roughly 10\", \"15 or so\") and some unverifiable outputs (CyberStrike) limit precision. The page's IOC list was not captured by the conversion, so no indicators are recorded here. No ATT&CK IDs are printed in the text, so attack_techniques is empty. The source attributes the activity to a single operator with high confidence, and personal identifiers used in that attribution are deliberately left out of this extraction. Published date 2026-11-04 comes from page metadata, not printed in the text.",
+  "quotes_worth_keeping": [
+    {"quote": "Novelly, the attacker built a mesh of 12 AI agents, each fulfilling separate, though at times overlapping, roles, working together to achieve compromise and making use of open source, agentic pentesting platforms.", "section": "1"},
+    {"quote": "An area that's severely underreported and misunderstood is the failure rate of AI agents and the challenges they present.", "section": "2"},
+    {"quote": "Each agent operates within a different context, and oftentimes, agents don't have the full picture of the entire operation.", "section": "5.1"},
+    {"quote": "This separation of abliterated offensive models and commercial infrastructure building models raises questions about the potential for others to be able to build similar attack meshes on their own", "section": "8"},
+    {"quote": "As a result, the operator was forced to turn to locally run abliterated models, which were less effective and resource constrained.", "section": "1"},
+    {"quote": "Skills self-extended: Each run could patch its own instructions and accumulate captured data, building a persistent, growing offensive memory that survived across sessions and across model swaps.", "section": "6.4"}
+  ]
+}

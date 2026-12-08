@@ -1,0 +1,37 @@
+{
+ "v": 1,
+ "draft": "main",
+ "kind": "direct",
+ "state": "applied",
+ "at": "2026-12-07T01:00:00.000Z",
+ "by": "Claude",
+ "why": {
+  "reason": "Lead with the evidence.",
+  "request": "tighten",
+  "relies": [
+   "F-01"
+  ]
+ },
+ "snapshot": "main~1",
+ "suggestion": null,
+ "sections": [
+  {
+   "id": "18vxg7dm",
+   "title": "Edge devices",
+   "before": {
+    "paras": [
+     "Old."
+    ],
+    "cards": []
+   },
+   "after": {
+    "paras": [
+     "New."
+    ],
+    "cards": [
+     "F-01"
+    ]
+   }
+  }
+ ]
+}

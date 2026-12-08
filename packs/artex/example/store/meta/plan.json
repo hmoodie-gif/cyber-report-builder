@@ -1,0 +1,531 @@
+{
+ "v": 1,
+ "base": "2lc3j6",
+ "why": {
+  "hyp": "AI attack frameworks are interchangeable tools that make weak internet-facing edges cheap to find; they are not a new kind of threat.",
+  "kj": "We assess with moderate confidence that AI attack frameworks are interchangeable tools, not separate threats. They add reach and speed, not new ways in, and they get through only where the internet-facing edge is already weak.",
+  "conf": "Moderate",
+  "basis": "The success and failure record rests on a handful of vendor write-ups (Acronis, Unit 42, Gambit, NorForge, TrendAI, Microsoft, CrowdStrike), mostly read from attackers' own exposed servers; no post-incident review names the control that stopped an agent.",
+  "intent": "Help defenders spend effort on the edge, not on tracking framework names.",
+  "audience": "People in cybersecurity: security leads, CTI analysts, SOC and detection engineers, and application owners who have seen ARTEX, Cairn or CyberStrikeAI named in vendor reports.",
+  "decision": "Where to spend defensive effort against AI attack frameworks.",
+  "action": "Find every login page, API and admin interface exposed to the internet, development and staging included, and prove each enforces authentication and rate limits.",
+  "actions": [
+   {
+    "id": "a-1",
+    "text": "Find every login page, API and admin interface exposed to the internet, development and staging included, and prove each enforces authentication and rate limits.",
+    "priority": true
+   },
+   {
+    "id": "a-2",
+    "text": "Walk one attack path from an internet-facing system to a privileged identity, and time it.",
+    "priority": false
+   },
+   {
+    "id": "a-3",
+    "text": "Alert on log spikes (authentication failures, password resets, API errors) and decide which alerts block or revoke without waiting for a person.",
+    "priority": false
+   },
+   {
+    "id": "a-4",
+    "text": "Hunt behaviour and infrastructure (new-address cloud key use, servers calling LLM endpoints), not framework names.",
+    "priority": false
+   },
+   {
+    "id": "a-5",
+    "text": "Give the agent nothing useful and something misleading: generic errors, silent throttling, canaries trialled in a lab.",
+    "priority": false
+   },
+   {
+    "id": "a-6",
+    "text": "Shorten the test, fix and retest cycle to days, not months.",
+    "priority": false
+   }
+  ],
+  "questions": [
+   {
+    "id": "q-1",
+    "text": "Is ARTEX the one to track?",
+    "sec": "sp-wild"
+   },
+   {
+    "id": "q-2",
+    "text": "Do they bring new ways in?",
+    "sec": "sp-compare"
+   },
+   {
+    "id": "q-3",
+    "text": "Where do they get through?",
+    "sec": "sp-edge"
+   },
+   {
+    "id": "q-4",
+    "text": "Can we see them?",
+    "sec": "sp-loud"
+   },
+   {
+    "id": "q-5",
+    "text": "Will there be more attempts?",
+    "sec": "sp-compare"
+   }
+  ],
+  "whyNow": "At least eight frameworks were named in real intrusions in 2026, about 3,000 consoles were exposed on 16 November 2026, and an attempt now costs tens of dollars.",
+  "format": "Long report",
+  "hist": [
+   {
+    "text": "ARTEX is the best known of a growing set of open-source AI attack frameworks, and the same few themes let defenders deal with all of them.",
+    "at": "2026-11-16T00:00:00.000Z",
+    "note": "Replaced on 8 December 2026 by the author's key judgement: interchangeable tools that add reach and speed, not new ways in."
+   }
+  ]
+ },
+ "notes": [
+  {
+   "title": "Top of the framework",
+   "md": "# Report framework: AI attack frameworks: more reach, no new ways in\n\n**Draft 5 rebuild, 8 December 2026.** Rebuilt from Draft 3 (its density, tables and five themes) with the key judgement and edge argument from Draft 4, using the report-writing skills and two independent review rounds. The author's calls of 8 December 2026: key judgement word for word, moderate confidence, audience is people in cybersecurity, more than one action, long report ending on the Get in touch callout, hosting detail tables in an appendix, one forward claim, and a section on log spikes and misleading the agent. Earlier frameworks (9, 13 and 16 November) are in the hypothesis history.\n\n---"
+  },
+  {
+   "title": "Goals",
+   "md": "1. Show how many AI attack frameworks are in real use, and which.\n2. Compare them at a high level: what each asks of the operator and what it brings.\n3. Show that they get through only where the internet-facing edge is already weak, and that they are loud and steerable.\n4. Show how many are visible on the internet and how they are hosted.\n5. Say what defenders should do, in order, with a first job."
+  },
+  {
+   "title": "What the evidence does and doesn't show",
+   "md": "- All 250 findings had a single-pass check: 112 upheld, 138 qualified, none refuted. See L-1.\n- ATT&CK IDs are not validated, so the report carries none. See L-2.\n- Scope is 40 sources; 181 candidates are untriaged. See L-3.\n- Much of the evidence comes from attackers' exposed servers, which shows what was tried and recorded, not always what succeeded.\n- No source is a post-incident review naming the control that stopped an agent in progress."
+  },
+  {
+   "title": "Title options",
+   "md": "Chosen: AI attack frameworks: more reach, no new ways in."
+  },
+  {
+   "title": "Open decisions",
+   "md": "Settled on 8 December 2026: the title above; the bottom line keeps 'We assess'; phase 4 for CyberStrikeAI and PentAGI is shown as built but not tied to an intrusion, with a paragraph saying why; the README citation was dropped. The two Visual elements stay as suggestions for whoever builds them.\n\nStill open: Acronis gives both 'dozens' and 'hundreds' of organisations for BOSSAI; the table notes both."
+  }
+ ],
+ "sections": [
+  {
+   "id": "sp-wild",
+   "heading": "1. Eight frameworks, one kind of tool",
+   "kind": "judgement",
+   "purpose": "Show that at least eight AI attack frameworks are in real use and that operators swap and combine them, so a name is neither a detection nor an attribution.",
+   "judgements": [
+    {
+     "id": "j-wild-1",
+     "text": "At least eight AI attack frameworks have been named in real intrusions in 2026, and operators treat them as parts they swap and combine. We have high confidence in this judgement, because several unrelated vendors and government agencies report operators running more than one framework.",
+     "conf": "High",
+     "like": ""
+    }
+   ],
+   "adds": "change",
+   "closing": "A control or detection built for ARTEX leaves the other seven frameworks untouched, and a framework name on a server says nothing about who is behind it. Plan for the class of tool, not the name. A source tying one framework to one operator through more than shared tooling would change this.",
+   "evidence": [
+    "gambit2026retailers F4",
+    "gambit2026retailers F2",
+    "gambit2026retailers F7",
+    "gambit2026retailers F5",
+    "gtig2026artexandfriends F1",
+    "gtig2026artexandfriends",
+    "elastic2026agenticframeworks F2",
+    "zscaler2026globalaicampaign F1",
+    "censys2026artex F1",
+    "gtig2026artexandfriends F2",
+    "unit422026redteamingtools F1",
+    "norforge2026insidecairn F1",
+    "norforge2026insidecairn F2",
+    "norforge2026insidecairn F3",
+    "gambit2026retailers F1",
+    "jpcert2026at260030 F1",
+    "jpcert2026at260030 F2",
+    "unit422026hermesdeepseek F1",
+    "acronis2026bossai F2",
+    "unit422026hermesdeepseek F4",
+    "trendai2026japanattackbases F2",
+    "talos2026artexandbeyond F1",
+    "talos2026artexandbeyond F2",
+    "acronis2026bossai F1",
+    "censys2026artex F5",
+    "acronis2026bossai F4",
+    "acronis2026bossai",
+    "CEN-COLOC",
+    "nextron2026beyondsignatures F3",
+    "FW-MIXED",
+    "FW-CAIRN",
+    "FW-HERMES",
+    "FW-CYBERSTRIKEAI",
+    "FW-STRIX",
+    "FW-PENTAGI",
+    "CL-A",
+    "CL-B",
+    "CL-C",
+    "CL-D",
+    "CL-E"
+   ],
+   "steps": [
+    {
+     "label": "Opening moment",
+     "text": "The retail operation: Strix found, Cairn exploited, Hermes ran it; 600,000+ card records at $25.46 a target (Gambit)."
+    },
+    {
+     "label": "Elements",
+     "text": "Framework profile cards (FW-*), Mixed stacks card, five Activity cluster cards (CL-A to CL-E) as supporting; one Table element (the eight frameworks)."
+    }
+   ],
+   "notes": "",
+   "fwKey": "wild",
+   "look": "Framework profile and Activity cluster cards; gambit2026retailers; gtig2026artexandfriends §4 to §8"
+  },
+  {
+   "id": "sp-compare",
+   "heading": "2. They add reach and speed, not new ways in",
+   "kind": "judgement",
+   "purpose": "Compare what each framework asks of its operator and show the techniques are known; what changes is reach and speed. Carries the report's one forward claim.",
+   "judgements": [
+    {
+     "id": "j-compare-1",
+     "text": "The frameworks ask the same of their operators and reuse techniques defenders already know. What they change is how many targets one person can reach and how fast an intrusion moves. We have moderate confidence in this, because the sources agree but most describe a few operations each.",
+     "conf": "Moderate",
+     "like": ""
+    },
+    {
+     "id": "j-compare-2",
+     "text": "It is likely that attempts against internet-facing services will keep rising through 2027.",
+     "conf": "Moderate",
+     "like": "Likely"
+    }
+   ],
+   "adds": "change",
+   "closing": "It is likely that attempts against internet-facing services will keep rising through 2027. We have moderate confidence in this judgement, because it rests on one operation's costs and on Roth's expectation that inference will keep getting cheaper [roth2026tippingpoint, §4], not on a measured trend. GTIG separately assesses with high confidence that cybercrime actors will keep adopting autonomous offensive tools [gtig2026artexandfriends, §10]. A source showing one of these frameworks finding a new class of entry point, rather than a known one faster, would change the 'no new ways in' part of our bottom line.",
+   "evidence": [
+    "censys2026artex F1",
+    "asec2026artexautonomouspentest F4",
+    "gtig2026artexandfriends F5",
+    "norforge2026insidecairn F1",
+    "gambit2026retailers F3",
+    "norforge2026insidecairn F7",
+    "elastic2026agenticframeworks F2",
+    "trendai2026japanattackbases F2",
+    "gtig2026artexandfriends",
+    "unit422026hermesdeepseek F4",
+    "gambit2026retailers F4",
+    "unit422026redteamingtools F6",
+    "trendai2026japanattackbases F7",
+    "microsoft2026storm0940artex F5",
+    "microsoft2026storm0940artex F6",
+    "gambit2026retailers F7",
+    "roth2026tippingpoint F4",
+    "roth2026tippingpoint F6",
+    "acronis2026bossai F5",
+    "microsoft2026storm0940artex F1",
+    "microsoft2026storm0940artex F4",
+    "crowdstrike2026vaporpanda F5",
+    "acronis2026bossai F4",
+    "checkpoint2026artexcybercrime F5",
+    "gtig2026artexandfriends F7",
+    "AS-3",
+    "AS-2"
+   ],
+   "steps": [
+    {
+     "label": "Forward claim",
+     "text": "Likely (moderate confidence): attempts against internet-facing services keep rising through 2027 (approved, 8 December 2026)."
+    },
+    {
+     "label": "Elements",
+     "text": "Wide comparison Table (Kill Chain phases, seen against built); Visual element for the stage-by-stage matrix; AS-2 and AS-3 as supporting."
+    }
+   ],
+   "notes": "",
+   "fwKey": "compare",
+   "look": "unit422026redteamingtools §11.1; trendai2026japanattackbases §9, §10; gtig2026artexandfriends §11; microsoft2026storm0940artex"
+  },
+  {
+   "id": "sp-edge",
+   "heading": "3. They get through only where the edge is already weak",
+   "kind": "judgement",
+   "purpose": "The heart of the key judgement: attempts against results, and where the agents stopped.",
+   "judgements": [
+    {
+     "id": "j-edge-1",
+     "text": "In every operation our sources describe in enough detail, the agents got in through weaknesses that were already there. Acronis, the one source that describes where agents stopped, reports that they failed where a basic control held. We have moderate confidence in this, because the pattern holds across seven operations but no source describes an agent meeting a working control in a defender's own words.",
+     "conf": "Moderate",
+     "like": ""
+    }
+   ],
+   "adds": "change",
+   "closing": "Obscurity no longer protects an internet-facing service, and the controls that decide the outcome are the basic ones: authentication on every write endpoint, rate limits on self-service flows, and nothing an outsider can read without logging in. A post-incident review showing an agent getting past a working control would change this judgement; across 40 sources we found none, which is an absence, not proof.",
+   "evidence": [
+    "acronis2026bossai F6",
+    "unit422026redteamingtools F4",
+    "gambit2026retailers F3",
+    "unit422026hermesdeepseek F4",
+    "norforge2026insidecairn F5",
+    "gambit2026retailers F5",
+    "acronis2026bossai F5",
+    "trendai2026japanattackbases F2",
+    "microsoft2026storm0940artex F1",
+    "microsoft2026storm0940artex F4",
+    "crowdstrike2026vaporpanda F1",
+    "AS-6"
+   ],
+   "steps": [
+    {
+     "label": "Elements",
+     "text": "Attempts-against-results Table built from AS-6 (Check Point row left out, per the Draft 4 note); Acronis and Unit 42 cards; AS-6 as supporting."
+    }
+   ],
+   "notes": "",
+   "fwKey": "edge",
+   "look": "acronis2026bossai §12, §14, §16; AS-6"
+  },
+  {
+   "id": "sp-loud",
+   "heading": "4. They are loud, and they believe what they read",
+   "kind": "judgement",
+   "purpose": "the author's addition (8 December 2026): the agents' noise shows as log spikes defenders can watch for, and agents act on what a target returns, so misleading them is part of the defence. Deception rests on one vendor paper, so low confidence.",
+   "judgements": [
+    {
+     "id": "j-loud-1",
+     "text": "The agents work in machine-speed bursts that show up in logs as spikes, and they decide each step from what the target returns. Both give defenders a way in.",
+     "conf": "Moderate",
+     "like": ""
+    },
+    {
+     "id": "j-loud-2",
+     "text": "Misleading the agent (generic errors, canaries, planted detail) works outside a lab.",
+     "conf": "Low",
+     "like": ""
+    }
+   ],
+   "adds": "watch",
+   "closing": "Watch for log spikes on internet-facing systems and identity providers, and pair them with responses that block or revoke without waiting for a person. Treat what your systems tell an unauthenticated client as part of your defence. A second independent test of deception against these agents, outside the vendor's own range, would raise our confidence in it.",
+   "evidence": [
+    "gtig2026artexandfriends F5",
+    "unit422026redteamingtools F6",
+    "wiz2026artexstorm0940 F5",
+    "nextron2026beyondsignatures F5",
+    "gtig2026artexandfriends F7",
+    "gambit2026retailers F7",
+    "trendai2026japanattackbases F7",
+    "tracebit2026contextbombs F2",
+    "norforge2026cairnsubversion F2",
+    "tracebit2026contextbombs F4",
+    "tracebit2026contextbombs F6",
+    "AS-7"
+   ],
+   "steps": [
+    {
+     "label": "Elements",
+     "text": "GTIG, Unit 42 and Wiz cards for the bursts; Tracebit, TrendAI and NorForge subversion cards for deception; AS-7 as supporting."
+    }
+   ],
+   "notes": "",
+   "fwKey": "loud",
+   "look": "gtig2026artexandfriends §6.2; unit422026redteamingtools §8, §9; wiz2026artexstorm0940 §1.3; tracebit2026contextbombs"
+  },
+  {
+   "id": "sp-hosting",
+   "heading": "5. Thousands of consoles on ordinary rented servers",
+   "kind": "judgement",
+   "purpose": "How many consoles are exposed, where and how they are hosted, and what that is good for (hunting and warning targets, not counting operators).",
+   "judgements": [
+    {
+     "id": "j-hosting-1",
+     "text": "The frameworks' consoles are findable, mostly rented on ordinary VPS and cloud networks, often built from shared templates and short-lived. That makes the infrastructure useful for hunting and for warning named targets, but not for counting operators. We have high confidence in this judgement, because three scanners and several vendors find the same rented networks and templates, though every count is a lower bound for one day.",
+     "conf": "High",
+     "like": ""
+    }
+   ],
+   "adds": "watch",
+   "closing": "Sweep published indicators on the day they appear, then hunt for behaviour and for the provisioning networks, which last longer than any single address. A name-based blocklist will not keep up: 'Because the framework is open source and widely forked, indicator-based detection will not keep up.' [unit422026redteamingtools, §11.1] A second Censys run showing a sustained rise or fall would tell us whether exposure is growing; two points a day apart (2,998, then 3,090) are not a trend.",
+   "evidence": [
+    "CEN-METHOD",
+    "unit422026redteamingtools F2",
+    "checkpoint2026artexcybercrime F7",
+    "rstcloud2026aiharnesses F1",
+    "rstcloud2026aiharnesses F5",
+    "censys2026artex F4",
+    "CEN-COLOC",
+    "ahnlab2026artexevolution F2",
+    "CEN-TOTAL",
+    "rstcloud2026aiharnesses F2",
+    "CEN-STALE",
+    "rstcloud2026aiharnesses",
+    "censys2026artex F2",
+    "censys2026artex F6",
+    "norforge2026insidecairn F6",
+    "unit422026redteamingtools F6",
+    "CEN-ARTEX",
+    "CEN-CYBERSTRIKEAI",
+    "CEN-PENTAGI",
+    "CEN-CAIRN",
+    "CEN-SMALL",
+    "CEN-HOSTING"
+   ],
+   "steps": [
+    {
+     "label": "Elements",
+     "text": "Censys measurement cards (CEN-*); how-many Table and wide share-a-server Table in the body; the ten-networks and countries tables in Appendix B; Visual element for the hosting explorer."
+    }
+   ],
+   "notes": "",
+   "fwKey": "hosting",
+   "look": "CEN-* cards; tia2026censysartex; rstcloud2026aiharnesses; censys2026artex §7"
+  },
+  {
+   "id": "sp-meaning",
+   "fwKey": "meaning",
+   "heading": "What to do",
+   "kind": "judgement",
+   "purpose": "Six actions with What, Why, When and Who, starting with the edge, then one small first job. The five Draft 3 themes plus the author's log-spike and deception additions and the test cycle from Draft 4.",
+   "judgements": [
+    {
+     "id": "j-meaning-1",
+     "text": "Harden and prove the internet-facing edge first; detection, hunting, deception and a shorter test cycle buy time and visibility.",
+     "conf": "Moderate",
+     "like": ""
+    }
+   ],
+   "adds": "implication",
+   "closing": "",
+   "evidence": [
+    "unit422026redteamingtools F6",
+    "jpcert2026at260030 F5",
+    "gtig2026artexandfriends F5",
+    "censys2026artex F5",
+    "csa2026artexkoreanbanks F7",
+    "tracebit2026contextbombs F2"
+   ],
+   "steps": [
+    {
+     "label": "Ask",
+     "text": "Find every login page, API and admin interface exposed to the internet and prove each enforces authentication and rate limits."
+    },
+    {
+     "label": "First job",
+     "text": "100 requests in a minute against the most exposed password reset page, in an approved window, against a test account."
+    }
+   ],
+   "notes": "",
+   "look": "Appendix C checklist"
+  },
+  {
+   "id": "sp-unknown",
+   "fwKey": "unknown",
+   "heading": "What we don't know",
+   "kind": "none",
+   "purpose": "Gaps that would change the assessment: no post-incident review of an agent meeting a working control; autonomy of the damaging intrusions; which models; whether exposure is growing; whether deception holds.",
+   "judgements": [],
+   "adds": "",
+   "closing": "",
+   "evidence": [
+    "huntress2026connectwiseai F6",
+    "zscaler2026globalaicampaign F2",
+    "CF-5",
+    "L-3"
+   ],
+   "steps": [],
+   "notes": "",
+   "look": ""
+  },
+  {
+   "id": "sp-method",
+   "fwKey": "method",
+   "heading": "Methodology, confidence ratings and appendices",
+   "kind": "none",
+   "purpose": "Methodology and collection gaps; About our confidence ratings (FIRST CTI SIG); Appendix A sources per framework; Appendix B hosting tables; Appendix C Inspect, Test, Record checklist; Update history.",
+   "judgements": [],
+   "adds": "",
+   "closing": "",
+   "evidence": [
+    "L-1",
+    "L-2",
+    "L-3",
+    "L-4",
+    "CEN-METHOD"
+   ],
+   "steps": [],
+   "notes": "",
+   "look": ""
+  }
+ ],
+ "links": [
+  {
+   "id": "l-jhq8vwco",
+   "from": "microsoft2026storm0940artex",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-9ykppe7k",
+   "from": "crowdstrike2026vaporpanda",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-6jy0z5my",
+   "from": "crowdstrike2026artexkorea",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-p9tn5czq",
+   "from": "csa2026artexkoreanbanks",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-zatbkihc",
+   "from": "csa2026artexkoreanbanks F1",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-x4rsiwmw",
+   "from": "crowdstrike2026artexkorea F1",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-txnlsikm",
+   "from": "huntress2026connectwiseai F7",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-0ly47dct",
+   "from": "rstcloud2026aiharnesses F3",
+   "to": "sp-wild",
+   "kind": "supports"
+  },
+  {
+   "id": "l-kj-wild",
+   "from": "j-wild-1",
+   "to": "KJ",
+   "kind": "supports"
+  },
+  {
+   "id": "l-kj-compare",
+   "from": "j-compare-1",
+   "to": "KJ",
+   "kind": "supports"
+  },
+  {
+   "id": "l-kj-edge",
+   "from": "j-edge-1",
+   "to": "KJ",
+   "kind": "supports"
+  },
+  {
+   "id": "l-kj-loud",
+   "from": "j-loud-1",
+   "to": "KJ",
+   "kind": "supports"
+  },
+  {
+   "id": "l-kj-hosting",
+   "from": "j-hosting-1",
+   "to": "KJ",
+   "kind": "supports"
+  }
+ ],
+ "updatedAt": "2026-12-08T11:45:00.000Z"
+}

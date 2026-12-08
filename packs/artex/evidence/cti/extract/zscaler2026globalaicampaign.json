@@ -1,0 +1,214 @@
+{
+  "citekey": "zscaler2026globalaicampaign",
+  "short_name": "Zscaler: inside a global AI-assisted hacking campaign (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign",
+  "file_md": "zscaler2026globalaicampaign.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-21",
+  "title": "Inside a Global AI-Assisted Hacking Campaign",
+  "publisher": "Zscaler ThreatLabz",
+  "authors": [],
+  "published": "2026-10-21",
+  "published_page": "not stated",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Zscaler ThreatLabz found that the ARTEX operator previously reported against South Korean banks ran a multi-model AI workspace (ARTEX, Claude Code, Codex, Grok) against targets in 19 countries and many sectors, apparently for financial gain, and points to a Chinese-speaking operator.",
+  "summary": "Zscaler ThreatLabz says the AI-assisted intrusions first reported against South Korean financial institutions went much wider. Using a recovered ARTEX deployment, its configurations, synchronisation scripts and a Claude Code prompt history covering 4 August to 4 October 2026 (UTC), ThreatLabz describes one operator who ran a customised ARTEX build alongside Claude Code, Codex and Grok workspaces. ARTEX was set to request a DeepSeek model through an OpenAI-compatible gateway (xcai.pro); other workspaces requested GLM and Grok, and the operator had GLM review DeepSeek's work. ThreatLabz stresses that model names are requested IDs only and that some sessions may have used Anthropic's Claude models. The operator kept per-target project files, context hooks and sync scripts so AI sessions could resume each other's work, told the AI that all targets were preauthorised, and allowed some autonomous actions. Prompts reference targets in 19 countries across dating, SMS, crypto, payments, retail, education, logistics and legal settlement sectors. Requests for bulk PII, phone numbers and where to sell Korean data suggest financial motivation. Language and time-zone clues point to a Chinese-speaking operator. The jump server (38.244.50.120) matches earlier Recorded Future reporting.",
+  "period_covered": "Prompt history 4 August to 4 October 2026 (UTC); investigation October 2026",
+  "sectors": ["financial services (South Korea)", "social and dating services", "SMS providers", "cryptocurrency and digital assets", "payment platforms", "gift-card portals", "gambling", "retail", "education", "logistics", "legal settlement / claims administration", "investment services"],
+  "regions": ["Canada", "China", "Cuba", "Hong Kong", "India", "Indonesia", "Japan", "Kazakhstan", "Kenya", "Malaysia", "Nigeria", "South Africa", "South Korea", "Taiwan", "Thailand", "United Arab Emirates", "United Kingdom", "United States", "Vietnam"],
+  "threat_actors": [
+    {"name": "unnamed Chinese-speaking operator (no tracking name given by Zscaler)", "aliases_in_report": [], "sections": ["2", "4", "13"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX (customised local build, image artex-local:perf2-20261003)", "sections": ["3", "8", "9.1", "10"]},
+    {"name": "Claude Code", "sections": ["3", "4", "7", "9.1", "9.2"]},
+    {"name": "Codex", "sections": ["3", "9.1", "10"]},
+    {"name": "Grok (native terminal application and via grok2api bridge)", "sections": ["3", "7", "9.1", "9.2"]},
+    {"name": "grok2api", "sections": ["9.2"]},
+    {"name": "tools/sync-all.sh", "sections": ["7"]},
+    {"name": "sync-memory.sh", "sections": ["7"]},
+    {"name": "tools/sync-cc-users.sh", "sections": ["7"]},
+    {"name": "tools/project_context_hook.py", "sections": ["10"]},
+    {"name": "nmap", "sections": ["8"]},
+    {"name": "sqlmap", "sections": ["8"]},
+    {"name": "nuclei", "sections": ["8"]},
+    {"name": "httpx", "sections": ["8"]},
+    {"name": "jadx", "sections": ["8"]},
+    {"name": "apktool", "sections": ["8"]},
+    {"name": "frida-tools", "sections": ["8"]},
+    {"name": "xcai-shim.py", "sections": ["17"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Docker Compose", "PostgreSQL 16", "OpenAI-compatible API gateway (xcai.pro)", "DeepSeek API", "DeepSeek (deepseek-v4.1-flash, deepseek-v4-pro)", "GLM (glm-5.3, glm-5.3-flash)", "Grok (grok-4.7-xhigh, grok-4.7-build-fast)", "SSH", "rsync", "SSH tunnels", "SOCKS proxies", "Backblaze B2", "Android application analysis"],
+  "attack_techniques": [
+    {"id": "AML.T0040", "name": "AI Agent Tool Integration", "sections": ["17"]},
+    {"id": "AML.T0043", "name": "Autonomous AI Reconnaissance & Exploitation", "sections": ["17"]},
+    {"id": "AML.T0048", "name": "Multi-Model LLM Routing & Delegation", "sections": ["17"]},
+    {"id": "AML.T0051", "name": "LLM Peer Review & Verification", "sections": ["17"]},
+    {"id": "AML.T0054", "name": "AI Guardrail Bypass / System Prompt Engineering", "sections": ["17"]},
+    {"id": "AML.T0052", "name": "Persistent AI Context & State Management", "sections": ["17"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "Inside a Global AI-Assisted Hacking Campaign"},
+    {"pages": "2", "section": "Introduction"},
+    {"pages": "3", "section": "Key Takeaways"},
+    {"pages": "4", "section": "Background"},
+    {"pages": "5", "section": "Operator Infrastructure"},
+    {"pages": "6", "section": "Technical Analysis"},
+    {"pages": "7", "section": "Work server and jump server"},
+    {"pages": "8", "section": "Customized ARTEX deployment"},
+    {"pages": "9.1", "section": "AI model setup"},
+    {"pages": "9.2", "section": "AI model setup (part 2)"},
+    {"pages": "10", "section": "Persistent project state"},
+    {"pages": "11", "section": "Proxy exits, tunnels, and cloud backup"},
+    {"pages": "12", "section": "Target profile and objectives"},
+    {"pages": "13", "section": "Threat Attribution"},
+    {"pages": "14", "section": "Conclusion"},
+    {"pages": "15", "section": "Zscaler Coverage"},
+    {"pages": "16", "section": "Indicators Of Compromise (IOCs)"},
+    {"pages": "17", "section": "Network indicators (also contains the MITRE ATLAS Framework Mapping table under an empty heading)"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "The operator combined a customised ARTEX deployment with Claude Code, Codex and Grok workspaces, using custom scripts to share instructions and hand work between AI sessions.",
+      "detail": "The recovered build ran ARTEX in Docker with PostgreSQL 16, a custom image tag and added web, network and Android tooling, and replaced the original ARTEX program with the operator's own version. ARTEX's planner-and-worker design breaks an operator goal into AI-executed tasks.",
+      "section": "Key Takeaways; Customized ARTEX deployment",
+      "sections": ["3", "7", "8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In October 2026, ThreatLabz discovered information about an AI-assisted attack combining a customized ARTEX deployment with Claude Code, Codex, and Grok workspaces.", "section": "3", "why": "Headline statement of the combined toolset"},
+        {"quote": "Its planner-and-worker architecture lets an operator define a goal, which AI agents break down into tasks, execute using tools, and document by retaining assets and findings for review.", "section": "8", "why": "Describes ARTEX's architecture"},
+        {"quote": "The ARTEX container uses a custom image tagged artex-local:perf2-20261003. The corresponding Dockerfile adds tools including nmap, sqlmap, nuclei, httpx, jadx, apktool, and frida-tools.", "section": "8", "why": "Concrete evidence of a customised local ARTEX build"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "tool-architecture", "claude-code", "codex", "grok", "customisation"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX was configured to request a DeepSeek model through an OpenAI-compatible gateway, while other workspaces requested DeepSeek, GLM and Grok; the underlying models were not verified and some sessions may have used Anthropic's Claude models.",
+      "detail": "The ARTEX config requested deepseek-v4.1-flash via xcai.pro; Codex requested deepseek-v4-pro via api.deepseek.com; Claude Code accounts requested GLM, DeepSeek or Grok (via a grok2api bridge). Account names such as gemini did not match the models configured.",
+      "section": "AI model setup",
+      "sections": ["3", "9.1", "9.2"],
+      "report_confidence": "not stated (explicit caveat: model names are requested IDs, not independently verified)",
+      "supporting": [
+        {"quote": "ARTEX was configured to use a DeepSeek model through an OpenAI-compatible gateway, but other configurations also specified DeepSeek, GLM, and Grok.", "section": "3", "why": "Summary of model routing"},
+        {"quote": "The model field requests deepseek-v4.1-flash, while the base URL routes requests to xcai.pro.", "section": "9.1", "why": "Specific ARTEX model and gateway configuration"},
+        {"quote": "For the Claude Code integration, the operator installed a bridge service called grok2api on the jump server.", "section": "9.2", "why": "Shows Claude Code client pointed at Grok"}
+      ],
+      "contradicting": [
+        {"quote": "These settings identify the requested model and gateway endpoint, but do not confirm which underlying model the gateway actually served.", "section": "9.1", "why": "Configured model is not proof of served model"},
+        {"quote": "However, since the underlying model responding to each session could not be independently verified, it's possible that some sessions used Anthropic’s Claude models.", "section": "9.2", "why": "Leaves open that Claude models were used"},
+        {"quote": "The prompt history shows repeated requests to modify this configuration, but the specific setup used for each task could not be confirmed.", "section": "9.2", "why": "Per-task setup unknown"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["models", "deepseek", "glm", "grok", "claude-code", "llm-gateway", "harness"]
+    },
+    {
+      "id": "F3",
+      "finding": "The workflow was designed to let AI sessions continue investigations with reduced approval, but under the operator's direction: models split tasks, reviewed each other's work, and resumed from saved project state.",
+      "detail": "GLM was told to review DeepSeek and its subagents' work; specialist agents handled API discovery, code review and Android analysis; a hook injected project context into every prompt. The AI was told to treat all targets as preauthorised and some settings allowed autonomous actions.",
+      "section": "AI model setup; Persistent project state; Conclusion",
+      "sections": ["7", "9.1", "10", "14"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "When DeepSeek says it has exhausted all attack surfaces and I say to start a GLM review, GLM should review DeepSeek's previous work and its subagents' work.", "section": "9.1", "why": "Operator prompt setting up cross-model review"},
+        {"quote": "The instructions directed the AI to assume that all supplied targets were preauthorized. Some application settings also permitted autonomous actions without requiring explicit operator approval for each step.", "section": "10", "why": "Degree of autonomy granted to AI"},
+        {"quote": "This setup divided work between the two servers, with the operator providing oversight and direction.", "section": "7", "why": "Human operator remained in control"}
+      ],
+      "contradicting": [
+        {"quote": "...created a workflow designed to continue investigations across AI sessions under the operator’s direction.", "section": "14", "why": "Frames autonomy as operator-directed, not fully autonomous"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["autonomy", "human-in-the-loop", "multi-agent", "context-persistence", "tradecraft"]
+    },
+    {
+      "id": "F4",
+      "finding": "Targeting went well beyond South Korean financial institutions, spanning many sectors and organisations in 19 listed countries, which ThreatLabz says suggests an opportunistic approach.",
+      "detail": "Prompts referenced dating apps, SMS providers, crypto and payment platforms, gift-card portals, gambling, retail, education, logistics and legal settlement systems, across Asia, Africa, the Middle East, Europe and the Americas. Counts of victims or confirmed compromises are not given.",
+      "section": "Introduction; Target profile and objectives",
+      "sections": ["2", "12"],
+      "report_confidence": "suggesting an opportunistic approach",
+      "supporting": [
+        {"quote": "The prompt history showed targeting beyond South Korean financial institutions, including dating applications, SMS providers, cryptocurrency and payment platforms, gift-card portals, gambling sites, retail platforms, educational services, logistics companies, and legal settlement systems.", "section": "12", "why": "Sector breadth from prompt history"},
+        {"quote": "The recorded prompts included requests to scan or investigate organizations in Canada, China, Cuba, Hong Kong, India, Indonesia, Japan, Kazakhstan, Kenya, Malaysia, Nigeria, South Africa, South Korea, Taiwan, Thailand, the United Arab Emirates (UAE), the United Kingdom, the United States, and Vietnam.", "section": "12", "why": "Country list (19 entries)"}
+      ],
+      "contradicting": [
+        {"quote": "The recorded prompts included requests to scan or investigate organizations in Canada, China, Cuba, Hong Kong", "section": "12", "why": "Requests to scan or investigate, not confirmed compromises"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["victimology", "targeting", "geography", "sectors", "opportunistic"]
+    },
+    {
+      "id": "F5",
+      "finding": "Requests for bulk personal and transaction data and questions about selling stolen data led ThreatLabz to assess the attacks were likely financially motivated.",
+      "detail": "The operator prioritised structured PII and mobile phone numbers, asked AI to decrypt fields, parse transactions and translate schemas into Chinese, and warned the AI not to make direct withdrawals to avoid alerts.",
+      "section": "Target profile and objectives; Conclusion",
+      "sections": ["3", "12", "14"],
+      "report_confidence": "suggest the attacks were financially motivated; indicating the attacks were likely financially motivated",
+      "supporting": [
+        {"quote": "In one instance, the operator stated that database dumps lacking phone number fields were of no value and requested alternative injection methods.", "section": "12", "why": "Focus on phone-number data"},
+        {"quote": "The threat actor instructed AI models to decrypt encrypted fields, parse transaction histories, translate database schemas into Chinese, and remove irrelevant metadata. These requests suggest an intent to prepare datasets for monetization.", "section": "12", "why": "Data preparation for sale"},
+        {"quote": "If hackers compromise Korean data, where do they usually sell it?", "section": "12", "why": "Operator asking about data marketplaces"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["motivation", "financial", "pii", "data-theft", "monetisation"]
+    },
+    {
+      "id": "F6",
+      "finding": "The recovered records point to a Chinese-speaking operator.",
+      "detail": "Clues are linguistic and configuration-based: prompts mainly in Chinese, Chinese as default response language, China Standard Time, Chinese translation of exported fields, Chinese services called 'domestic', and a mainland China-format phone number. Zscaler gives no actor name or state attribution.",
+      "section": "Threat Attribution",
+      "sections": ["13"],
+      "report_confidence": "point to (no formal confidence level stated)",
+      "supporting": [
+        {"quote": "The operator wrote predominantly in Chinese, requested Chinese as the default response language, specified China Standard Time, and instructed the AI to translate exported data fields into Chinese.", "section": "13", "why": "Language and time-zone indicators"},
+        {"quote": "In discussions about SMS services and app downloads, the operator referred to Chinese services and applications as “domestic.”", "section": "13", "why": "Self-referential indicator of Chinese location"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["attribution", "chinese-speaking", "operator-profile"]
+    },
+    {
+      "id": "F7",
+      "finding": "The operator used a work server and a jump server (38.244.50.120), per-project proxy exits, SSH tunnels and Backblaze B2 storage; the work/jump server detail matches Recorded Future's earlier reporting and CrowdStrike reported related ARTEX infrastructure.",
+      "detail": "Zscaler lists five work-server IPs (23.248.226.250-254), the jump server, a proxy pool API and two upstream SOCKS proxies as IOCs. The jump server was the default route to targets and also hosted AI sessions.",
+      "section": "Background; Work server and jump server; Proxy exits, tunnels, and cloud backup; Network indicators",
+      "sections": ["4", "7", "11", "17"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "As Recorded Future detailed in their recent blog post, the operator's work server stored project files, scripts, AI settings, and a local ARTEX deployment. The jump server, 38.244.50.120, served as the default route for connections to targets.", "section": "7", "why": "Infrastructure roles, explicitly relayed from Recorded Future"},
+        {"quote": "CrowdStrike separately reported on related ARTEX infrastructure and the targeting of South Korean financial organizations on October 7, 2026.", "section": "4", "why": "Links this cluster to CrowdStrike reporting"},
+        {"quote": "Additional proxy configurations provided separate outbound IP addresses for individual projects, helping limit direct connections between the primary work server and target environments.", "section": "11", "why": "Per-project proxy exit tradecraft"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["infrastructure", "iocs", "jump-server", "proxies", "vendor-overlap", "recorded-future", "crowdstrike"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Prompt history time span", "value": "4 August to 4 October 2026 (UTC)", "quote": "The recorded prompts spanned August 4 through October 4, 2026 (UTC).", "section": "4"},
+    {"statistic": "Countries referenced in prompts", "value": "19 listed", "quote": "The recorded prompts included requests to scan or investigate organizations in Canada, China, Cuba, Hong Kong, India, Indonesia, Japan, Kazakhstan, Kenya, Malaysia, Nigeria, South Africa, South Korea, Taiwan, Thailand, the United Arab Emirates (UAE), the United Kingdom, the United States, and Vietnam.", "section": "12"},
+    {"statistic": "Records returned by one demographic SQL query", "value": "approximately 300", "quote": "In another prompt, the operator questioned why a specific SQL query targeting demographic data for female users over 30 returned only approximately 300 records.", "section": "12"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Model names are reproduced as requested IDs and were not independently verified.", "section": "9.1"},
+    {"quote": "These settings identify the requested model and gateway endpoint, but do not confirm which underlying model the gateway actually served.", "section": "9.1"},
+    {"quote": "However, since the underlying model responding to each session could not be independently verified, it's possible that some sessions used Anthropic’s Claude models.", "section": "9.2"},
+    {"quote": "The prompt history shows repeated requests to modify this configuration, but the specific setup used for each task could not be confirmed.", "section": "9.2"}
+  ],
+  "analyst_notes": "My judgement: The core of this source is primary — ThreatLabz analysed a recovered ARTEX deployment, configs, sync scripts and a Claude Code prompt history — so the tool, model-routing and targeting detail is first-hand. The work/jump server roles and 38.244.50.120 are explicitly relayed from Recorded Future, and Zscaler links to CrowdStrike's South Korean finance reporting as 'related ARTEX infrastructure'; the source does not mention Hunt.io or give any vendor tracking name, so treat it as the same operator as the CrowdStrike/Recorded Future South Korea cluster on Zscaler's say-so, not by a stated naming overlap. Targeting comes from prompts ('requests to scan or investigate'), not confirmed victims, so the 19 countries are intent rather than compromise counts. Attribution rests on language and configuration clues only, with no formal confidence level.",
+  "quotes_worth_keeping": [
+    {"quote": "Initial reporting of the incident identified the targeting of South Korean financial institutions. However, ThreatLabz discovered additional information about the attack, which went far beyond South Korea.", "section": "2"},
+    {"quote": "The records establish the use of the Claude Code application, with configurations specifying DeepSeek, GLM, and Grok.", "section": "9.2"},
+    {"quote": "To reduce the risk of detection, the threat actor explicitly warned AI models not to initiate direct account withdrawals, noting that unauthorized financial transactions could trigger security alerts or create traceable records.", "section": "12"},
+    {"quote": "The recovered records point to a Chinese-speaking operator.", "section": "13"},
+    {"quote": "The synchronization scripts were designed to update model references within specialist agent instructions to match the destination account, allowing the workspaces to use shared instructions with different model configurations.", "section": "7"}
+  ]
+}

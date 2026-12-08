@@ -1,0 +1,9 @@
+dist/
+# the ChatGPT plugin installs from GitHub as committed, so its built files are tracked (#142)
+!openai-plugin/**/dist/
+tests/out/
+fonts-local/
+packs/*/data-snapshot.json
+__pycache__/
+packs/*/card-ids.md
+archive/*/card-ids.md

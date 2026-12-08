@@ -1,0 +1,217 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/hmoodie-gif/report-builder/main/schema/draft.schema.json",
+ "title": "Report Builder draft",
+ "description": "One draft, a drafts/<id> document (DATA-MODEL.md, \"drafts/<id>\"), as a runtime builder reads it: a card element's ref only has to be a card id (an unknown one is kept as \"no longer in the library\"). Older drafts may hold a section's elements as items, and a card's text as note: both are still read. This file is the published contract (schema/, #51). The page's own readers (rtCard, rtTable, rtManifest, sanitize in engine/template.html) and validate_pack.py follow the same rules, and tests/test_schema.py holds all three to the same answers on tests/fixtures/schema/. Where the page can read a document that breaks a rule here, it drops or shortens the part named and says why with a reason code (schema/reasons.json). Lengths count characters as JavaScript does (UTF-16 code units).",
+ "type": "object",
+ "required": [
+  "sections"
+ ],
+ "properties": {
+  "v": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "Format version of drafts/*; missing means 1. A draft from a newer builder opens read-only."
+  },
+  "sections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "claim": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "fw": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+     },
+     "done": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,40}$"
+      }
+     },
+     "elements": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/element"
+      }
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/element"
+      },
+      "description": "Older drafts: the elements, read when elements is missing."
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "$defs": {
+  "element": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "card",
+      "note",
+      "visual",
+      "table",
+      "image"
+     ]
+    },
+    "uid": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "card"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "ref": {
+        "type": "string",
+        "pattern": "^(?=.{1,64}$)[A-Za-z0-9](?:[A-Za-z0-9._:-]| (?=[A-Za-z0-9._:-]))*$"
+       },
+       "text": {
+        "description": "The card's text in the report."
+       },
+       "details": {
+        "description": "true: the card's details go in the report too."
+       },
+       "detailsText": {
+        "type": "string",
+        "maxLength": 20000
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "note"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "text": {
+        "description": "The paragraph."
+       },
+       "uses": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+         "type": "string",
+         "pattern": "^(?=.{1,64}$)[A-Za-z0-9](?:[A-Za-z0-9._:-]| (?=[A-Za-z0-9._:-]))*$"
+        },
+        "description": "The cards the paragraph uses (each once)."
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "visual"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "title": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "goal": {
+        "type": "string",
+        "maxLength": 4000
+       },
+       "instructions": {
+        "type": "string",
+        "maxLength": 20000
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "table"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "md": {
+        "type": "string",
+        "maxLength": 20000
+       },
+       "caption": {
+        "type": "string",
+        "maxLength": 300
+       },
+       "wide": {
+        "description": "true: the table spans the page."
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "image"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "asset"
+      ],
+      "properties": {
+       "asset": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{32}$"
+       },
+       "caption": {
+        "type": "string",
+        "maxLength": 300
+       },
+       "alt": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

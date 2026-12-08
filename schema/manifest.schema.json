@@ -1,0 +1,352 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/hmoodie-gif/report-builder/main/schema/manifest.schema.json",
+ "title": "Report Builder manifest",
+ "description": "The keys a report's manifest may set: a runtime builder's pack/manifest document, the pack of an imported pack file, and the shared part of pack.json (pack.schema.json adds what a folder pack must have). Every key is optional here; the page uses its own default for one that is missing or left out. Type keys, filter ids and tab ids are each used once (JSON Schema can't say this; the page keeps the first). The Jira link ends in /<key> (the same). This file is the published contract (schema/, #51). The page's own readers (rtCard, rtTable, rtManifest, sanitize in engine/template.html) and validate_pack.py follow the same rules, and tests/test_schema.py holds all three to the same answers on tests/fixtures/schema/. Where the page can read a document that breaks a rule here, it drops or shortens the part named and says why with a reason code (schema/reasons.json). Lengths count characters as JavaScript does (UTF-16 code units).",
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "pageTitle": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "subtitle": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "unknownRefHint": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "citedByTitle": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "built": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "formatVersion": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1,
+   "description": "The pack format (desktop/lib/formats.js, 'pack/manifest'); missing means 1."
+  },
+  "exportSlug": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,40}$"
+  },
+  "quoteCite": {
+   "enum": [
+    "none",
+    "card"
+   ]
+  },
+  "idPattern": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300,
+   "format": "regex"
+  },
+  "frameworkExpand": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300,
+   "format": "regex"
+  },
+  "jira": {
+   "anyOf": [
+    {
+     "enum": [
+      null,
+      "",
+      false,
+      0
+     ]
+    },
+    {
+     "type": "object",
+     "required": [
+      "key",
+      "url"
+     ],
+     "properties": {
+      "key": {
+       "type": "string",
+       "pattern": "^[A-Z][A-Z0-9]+-[0-9]+$"
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https://[^\\s\\\"'<>]+$",
+       "maxLength": 2000
+      }
+     }
+    }
+   ],
+   "description": "Optional: {key, url}, an https link ending in /<key>."
+  },
+  "style": {
+   "type": "object",
+   "description": "The builder's default style (#69): who writes, in what voice and spelling, the date format, the uncertainty and reliability scales and the header mark. Every field is optional; a field left out, or one the page doesn't know, uses the default (reason codes style-field, style-value).",
+   "additionalProperties": false,
+   "properties": {
+    "author": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "voice": {
+     "enum": [
+      "name",
+      "we",
+      "none"
+     ]
+    },
+    "language": {
+     "enum": [
+      "en-AU",
+      "en-GB",
+      "en-US"
+     ]
+    },
+    "dateFormat": {
+     "type": "string",
+     "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$",
+     "description": "A BCP 47 locale the browser knows (the page checks it with Intl)."
+    },
+    "uncertaintyScale": {
+     "enum": [
+      "first-cti-sig",
+      "icd-203",
+      "phia",
+      "none"
+     ]
+    },
+    "reliabilityScale": {
+     "enum": [
+      "admiralty",
+      "none"
+     ]
+    },
+    "mark": {
+     "type": "string",
+     "maxLength": 24
+    }
+   }
+  },
+  "types": {
+   "type": "array",
+   "maxItems": 16,
+   "items": {
+    "type": "object",
+    "required": [
+     "k",
+     "colour",
+     "label"
+    ],
+    "properties": {
+     "k": {
+      "type": "string",
+      "pattern": "^(?!(?:note|gone)$)[A-Za-z][A-Za-z0-9_-]{0,23}$",
+      "description": "Not 'note' or 'gone', which the page keeps for itself."
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "\\S"
+     },
+     "colour": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+     },
+     "role": {
+      "enum": [
+       "quote",
+       "incident",
+       "finding",
+       "entity",
+       "defence",
+       "analysis",
+       "limit",
+       "source",
+       "vulnerability"
+      ]
+     },
+     "glyph": {
+      "enum": [
+       "square",
+       "diamond",
+       "triangle",
+       "disc",
+       "quote",
+       "hexagon",
+       "target",
+       "ring",
+       "half",
+       "bracket",
+       "shield"
+      ]
+     }
+    }
+   }
+  },
+  "filters": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "field"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$"
+     },
+     "field": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+      "not": {
+       "enum": [
+        "body",
+        "bodyFormat",
+        "cardTitle",
+        "chips",
+        "citation",
+        "cites",
+        "cloc",
+        "cquote",
+        "cquoteFooter",
+        "detailFacts",
+        "drawer",
+        "drawerTitle",
+        "facts",
+        "gone",
+        "id",
+        "itemSnip",
+        "links",
+        "loc",
+        "meta",
+        "ord",
+        "quote",
+        "quoteFooter",
+        "quoteLabel",
+        "quotes",
+        "refs",
+        "search",
+        "snip",
+        "source",
+        "sub",
+        "title",
+        "type"
+       ]
+      },
+      "description": "A card field of its own: not one the card format uses."
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "aria": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "options": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "required": [
+        "k"
+       ],
+       "properties": {
+        "k": {
+         "type": "string",
+         "maxLength": 200,
+         "minLength": 1
+        },
+        "label": {
+         "type": "string",
+         "maxLength": 200
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "tabs": {
+   "type": "array",
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+      "not": {
+       "enum": [
+        "build",
+        "framework",
+        "howto"
+       ]
+      }
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "tables": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$"
+      }
+     }
+    }
+   }
+  },
+  "imports": {
+   "type": "object",
+   "description": "Runtime builders: the saved column mapping of the last spreadsheet import, under `csv` (#52, DATA-MODEL.md \"CSV import\"). Written by the page; read through its own cleaner (csvMapRead), which keeps what it knows and ignores the rest, so nothing here makes the page drop a card or the manifest.",
+   "properties": {
+    "csv": {
+     "type": "object",
+     "properties": {
+      "v": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "at": {
+       "type": "string"
+      },
+      "headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "fields": {
+       "type": "object",
+       "description": "Card field (id, type, title, body, quote, source, loc, citation, cites, link, date, tags, or f:<filter field>) to {col: heading}, {text: fixed text or pattern with {Heading}}, or for type {type: key}.",
+       "additionalProperties": {
+        "type": "object"
+       }
+      },
+      "replace": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

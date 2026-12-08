@@ -1,0 +1,51 @@
+{
+ "name": "Draft 1",
+ "sections": [
+  {
+   "id": "18vxg7dm",
+   "title": "Edge devices",
+   "elements": [
+    {
+     "uid": "3ktk4klc",
+     "kind": "note",
+     "text": "Eleven incidents started at the edge.",
+     "uses": [
+      "F-01"
+     ]
+    },
+    {
+     "uid": "vm98mie0",
+     "kind": "card",
+     "ref": "F-01",
+     "text": "My text about it.",
+     "details": true,
+     "detailsText": "Edited details."
+    },
+    {
+     "uid": "wn9msjzj",
+     "kind": "visual",
+     "title": "A chart",
+     "goal": "Show the split",
+     "instructions": "Bar chart"
+    },
+    {
+     "uid": "img1",
+     "kind": "image",
+     "asset": "0123456789abcdef0123456789abcdef",
+     "caption": "A picture",
+     "alt": "Alt text"
+    }
+   ],
+   "claim": "Edge devices were the way in.",
+   "fw": "sp-1",
+   "done": [
+    "j-1-1"
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-08T06:05:51.156Z",
+ "page": {
+  "tab": "l6s8m66kzg",
+  "sig": "4081c3e4-fg"
+ }
+}

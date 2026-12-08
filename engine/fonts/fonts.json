@@ -1,0 +1,13 @@
+{
+  "about": "The Report Builder Console fonts, inlined into every built page as @font-face data URIs by build.py (and by mcp/build.js for the inline card view), so a page loads no fonts from the network (#76). Files: IBM's own Latin1 subsets (fonts/split/woff2 in the npm packages @ibm/plex-sans-condensed 3.0.0 and @ibm/plex-mono 2.5.0, from https://github.com/IBM/plex). Licence: SIL Open Font License 1.1, OFL.txt in this folder.",
+  "notice": "IBM Plex Sans Condensed and IBM Plex Mono: Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\". SIL Open Font License 1.1 (https://openfontlicense.org); full text in engine/fonts/OFL.txt of https://github.com/hmoodie-gif/report-builder",
+  "faces": [
+    {"family": "IBM Plex Sans Condensed", "weight": 400, "file": "IBMPlexSansCondensed-Regular-Latin1.woff2"},
+    {"family": "IBM Plex Sans Condensed", "weight": 500, "file": "IBMPlexSansCondensed-Medium-Latin1.woff2"},
+    {"family": "IBM Plex Sans Condensed", "weight": 600, "file": "IBMPlexSansCondensed-SemiBold-Latin1.woff2"},
+    {"family": "IBM Plex Sans Condensed", "weight": 700, "file": "IBMPlexSansCondensed-Bold-Latin1.woff2"},
+    {"family": "IBM Plex Mono", "weight": 400, "file": "IBMPlexMono-Regular-Latin1.woff2"},
+    {"family": "IBM Plex Mono", "weight": 500, "file": "IBMPlexMono-Medium-Latin1.woff2"},
+    {"family": "IBM Plex Mono", "weight": 600, "file": "IBMPlexMono-SemiBold-Latin1.woff2"}
+  ]
+}

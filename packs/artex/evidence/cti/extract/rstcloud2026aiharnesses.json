@@ -1,0 +1,215 @@
+{
+  "file_md": "rstcloud2026aiharnesses.md",
+  "file_pdf": "",
+  "citekey": "rstcloud2026aiharnesses",
+  "short_name": "RST Cloud: hunting AI harnesses (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-11-02",
+  "title": "Tempo, not technique: hunting the AI harnesses behind today’s intrusions",
+  "publisher": "RST Cloud",
+  "authors": ["RST Labs"],
+  "published": "2026-11-02",
+  "published_page": 1,
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "RST Cloud counted 1,341 internet-exposed consoles for the Cairn, ARTEX and PentAGI AI pentest harnesses on 2 November 2026 (834 of them ARTEX) and argues defenders should hunt harness behaviour and forks, not titles or exploits.",
+  "summary": "Bottom line: AI attack harnesses are easy to find on the internet, and ARTEX is by far the most exposed. On 2 November 2026 RST Cloud passively counted 1,341 unique IPs running Cairn, ARTEX or PentAGI consoles across Shodan and Netlas, including 834 ARTEX hosts. About 300 ARTEX consoles sit in one network (AS54600), 55% are hosted in the US, about 35% run only on non-default ports and 96 answer only with an HTTP Basic auth challenge. RST stresses that every count is a lower bound, that hosting country is not operator location, and that an exposed console is not proof of malicious use or attribution. The post relays other vendors' reporting on who uses the tools: Microsoft's Storm-0940 and CrowdStrike's VAPOR PANDA with ARTEX, Google's observations of ARTEX bursts and probe markers, and Cairn intrusions reported by ReliaQuest, VULONE and NorForge. It compares the harnesses to Cobalt Strike: dual-use, forked widely, and not stopped by the ARTEX author hiding the repository in October. Its hunting advice is to weight behaviour (machine cadence, self-correcting payloads, fixed-size exfiltration, webhook callbacks) over static markers, and notes VirusTotal scores track hosting rather than the tool.",
+  "period_covered": "intrusion reporting from autumn 2026 (VAPOR PANDA from 17 October); internet scan snapshot as of 2 November 2026",
+  "sectors": ["government (Cairn campaign relayed from VULONE)", "Microsoft cloud tenants (Storm-0940, relayed from Microsoft)", "not stated for VAPOR PANDA victims"],
+  "regions": ["Vietnam, Taiwan, Indonesia, India (Cairn campaign victims)", "console hosting: United States, China, Hong Kong, Japan, Netherlands, Iran, Germany", "not stated for ARTEX victims"],
+  "threat_actors": [
+    {"name": "Storm-0940", "aliases_in_report": [], "sections": ["2", "5"]},
+    {"name": "VAPOR PANDA", "aliases_in_report": [], "sections": ["2", "5"]},
+    {"name": "AIA0009", "aliases_in_report": [], "sections": ["5"]},
+    {"name": "AIA0010", "aliases_in_report": [], "sections": ["5"]},
+    {"name": "unnamed China-linked, financially motivated Cairn operator (VULONE)", "aliases_in_report": [], "sections": ["2", "5"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["2", "3", "4", "5", "7.1", "7.2", "8", "11", "12", "13", "14.1"]},
+    {"name": "ScopeWeaver (ARTEX fork)", "sections": ["3", "4", "5", "7.2", "13", "14.1"]},
+    {"name": "ARTEX PRO", "sections": ["5"]},
+    {"name": "ARTEX v2 (Agent Security Workbench)", "sections": ["3", "7.1", "7.2", "13", "14.1"]},
+    {"name": "AegisLoop", "sections": ["3", "13"]},
+    {"name": "Cairn", "sections": ["2", "3", "5", "7.1", "7.2", "9", "11", "12", "13", "14.1"]},
+    {"name": "VulnFlow IoT, Zero, WorkerAnt, cf作战平台 (Cairn derivatives)", "sections": ["3", "7.1", "7.2", "13", "14.1"]},
+    {"name": "PentAGI", "sections": ["2", "3", "7.1", "11", "12", "13", "14.1"]},
+    {"name": "BLOODALCHEMY", "sections": ["5"]},
+    {"name": "Poseidon", "sections": ["5"]},
+    {"name": "Cobalt Strike (comparison only)", "sections": ["4"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Shodan", "Netlas", "Censys", "VirusTotal", "HTTP Basic auth (realm ARTEX)", "Next.js behind nginx", "Python/uvicorn", "Microsoft Graph", "Microsoft Entra sign-ins", "ConnectWise", "Spring Batch", "MySQL", "webhook.site", "CodeBuddy credits", "LLM API keys", "EDR"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Tempo, not technique: hunting the AI harnesses behind today’s intrusions"},
+    {"pages": "2", "section": "The speed problem"},
+    {"pages": "3", "section": "What the harnesses are"},
+    {"pages": "4", "section": "The Cobalt Strike pattern"},
+    {"pages": "5", "section": "How they are used"},
+    {"pages": "6", "section": "Hunting guide"},
+    {"pages": "7.1-7.2", "section": "Internet exposure"},
+    {"pages": "8", "section": "Victim telemetry"},
+    {"pages": "9", "section": "Harnesses hijacked"},
+    {"pages": "10", "section": "What the internet shows"},
+    {"pages": "11", "section": "Exposed consoles, 2 November 2026"},
+    {"pages": "12", "section": "Where they run"},
+    {"pages": "13", "section": "What the numbers say"},
+    {"pages": "14.1-14.2", "section": "Reputation of what we found"},
+    {"pages": "15", "section": "Methodology"},
+    {"pages": "16", "section": "Defensive takeaways"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "On 2 November 2026 RST Cloud counted more than 1,300 internet-exposed consoles (1,341 unique IPs) for Cairn, ARTEX and PentAGI, verified and deduplicated across Shodan and Netlas; ARTEX accounts for 834 of them.",
+      "detail": "Verified hosts were Cairn 56, ARTEX 834 and PentAGI 459. Censys alone showed nearly 1,800 more tagged hosts that RST could not deduplicate and left out, and RST says every figure is a lower bound.",
+      "section": "Exposed consoles, 2 November 2026",
+      "sections": ["2", "11", "13"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "On 2 November 2026 we counted more than 1,300 internet-exposed consoles for these three harnesses, verified and deduplicated across Shodan and Netlas.", "section": "2", "why": "headline count and the two scan sources used"},
+        {"quote": "ARTEX 834 754 28 52 PentAGI 459 242 59 158 Total (unique IPs) 1,341", "section": "11", "why": "per-harness verified counts and unique-IP total"},
+        {"quote": "A host is counted only if a family-specific query found it, or if a title/port match also had a family marker in its stored body, favicon or certificate.", "section": "15", "why": "counting rule requires a family-specific marker"}
+      ],
+      "contradicting": [
+        {"quote": "No scanner sees everything. For the same ARTEX title, Netlas found 37 hosts, Shodan 708 and Censys 1,223. Each figure here is a lower bound.", "section": "13", "why": "counts are minimums; scanners disagree widely"},
+        {"quote": "For comparison, Censys alone shows 1,261 hosts tagged with ARTEX software, 506 PentAGI consoles and 30 Cairn consoles (2 Nov 2026), nearly 1,800 in all. We could not deduplicate these against our data, so they are not included in the totals.", "section": "11", "why": "a larger Censys population sits outside the headline total"},
+        {"quote": "Many will belong to testers. Some don’t, and from the outside the consoles look the same.", "section": "2", "why": "exposed consoles are not all malicious"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["internet-exposure", "artex", "cairn", "pentagi", "scan-counts", "primary-research"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX console hosting is concentrated: roughly 300 ARTEX consoles, more than a third of the total, sit in a single network (AS54600), and 55% of ARTEX consoles are hosted in the US.",
+      "detail": "ARTEX top hosting countries were US 55%, CN 14%, HK 9% and JP 6%; about 35% run only on non-default ports and 96 hosts expose only an HTTP Basic auth challenge with realm ARTEX. RST reads the AS54600 concentration as pointing to a reseller or VPS provider, not Cogent itself, and warns hosting country is not operator location.",
+      "section": "Where they run",
+      "sections": ["12", "13"],
+      "report_confidence": "\"the concentration points to a reseller or VPS provider rather than Cogent itself\"",
+      "supporting": [
+        {"quote": "Roughly 300 ARTEX consoles, more than a third of the total, sit in a single network (AS54600), and about 90 PentAGI consoles sit in another (AS398823).", "section": "12", "why": "network concentration of ARTEX consoles"},
+        {"quote": "Both blocks are registered to Cogent in WHOIS, but neither is announced by Cogent’s own network, so the concentration points to a reseller or VPS provider rather than Cogent itself.", "section": "12", "why": "RST's reading of who actually hosts the block"},
+        {"quote": "96 ARTEX hosts answer only with an HTTP Basic auth challenge (realm “ARTEX”), so a title or body search never sees them.", "section": "13", "why": "title-less ARTEX hosts found only via auth header"}
+      ],
+      "contradicting": [
+        {"quote": "Country is where the server is hosted, not where the operator sits. The US leads because that’s where the cloud capacity is.", "section": "12", "why": "hosting geography says nothing about operator location"},
+        {"quote": "An exposed console is not proof of malicious use, and tool presence is not attribution.", "section": "15", "why": "exposure data cannot group or attribute operators"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "infrastructure", "hosting", "asn", "primary-research"]
+    },
+    {
+      "id": "F3",
+      "finding": "Relaying other vendors, the post names two actors using ARTEX: Microsoft's Storm-0940 after a ConnectWise supply-chain compromise, and CrowdStrike's VAPOR PANDA against more than 200 organisations from 17 October.",
+      "detail": "Storm-0940 used ARTEX for sign-in attempts at more than 2,250 tenants and Microsoft Graph reconnaissance, reaching privileged cloud access within three hours in several intrusions; VAPOR PANDA sought hosts without EDR and deployed BLOODALCHEMY. Google's team separately described ARTEX bursts, probe markers and ScopeWeaver and \"ARTEX PRO\" variants without naming an actor in this post. The post does not link Storm-0940 and VAPOR PANDA to each other.",
+      "section": "How they are used",
+      "sections": ["2", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Microsoft links Storm-0940 to ARTEX after a ConnectWise supply-chain compromise. ARTEX drove sign-in attempts at more than 2,250 tenants and Microsoft Graph reconnaissance, and in several intrusions reached privileged cloud access within three hours of initial targeting.", "section": "5", "why": "Storm-0940 ARTEX use, scale and tempo (relayed from Microsoft)"},
+        {"quote": "CrowdStrike reports VAPOR PANDA using ARTEX against more than 200 organisations, with operator instructions marked by 【人类指令】 (“human instruction”) tags.", "section": "5", "why": "VAPOR PANDA ARTEX use and scale (relayed from CrowdStrike)"},
+        {"quote": "The actor looked specifically for hosts without an EDR agent, and deployed BLOODALCHEMY afterwards", "section": "5", "why": "distinctive VAPOR PANDA targeting and follow-on malware"}
+      ],
+      "contradicting": [
+        {"quote": "A separate password-spraying campaign against eight organisations produced no successful sign-ins", "section": "5", "why": "not all Storm-0940-related activity succeeded"},
+        {"quote": "Public reporting is weighted towards China-nexus actors, but they are the most visible users, not the only ones.", "section": "4", "why": "named actors are a visibility-biased sample of users"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "attribution", "storm-0940", "vapor-panda", "relayed-reporting", "cloud-identity"]
+    },
+    {
+      "id": "F4",
+      "finding": "RST describes all three harnesses as planning, running tools, reading output and choosing the next step without a human in the loop, with the operator setting the target and rules.",
+      "detail": "RST frames the threat as tempo rather than new exploits: none of the cited campaigns needed a new exploit. CrowdStrike's reported 【人类指令】 (\"human instruction\") tags show operators still inject instructions into ARTEX runs, so the source itself shows some human direction.",
+      "section": "What the harnesses are",
+      "sections": ["2", "3", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "All three plan, run tools, read the output and decide the next step without a human in the loop. The operator sets the target and the rules; the harness supplies the tempo.", "section": "3", "why": "RST's description of harness autonomy"},
+        {"quote": "None of these campaigns needed a new exploit. They needed an orchestrator that could take a goal, split it into tasks, hand them to LLM agents, and keep going around the clock.", "section": "2", "why": "tempo, not novel capability, is the threat"},
+        {"quote": "Machine cadence. Commands or requests arriving seconds apart, around the clock, with no human pauses. ARTEX bursts land 2 to 25 seconds apart", "section": "8", "why": "observable timing consistent with automation"}
+      ],
+      "contradicting": [
+        {"quote": "CrowdStrike reports VAPOR PANDA using ARTEX against more than 200 organisations, with operator instructions marked by 【人类指令】 (“human instruction”) tags.", "section": "5", "why": "human instructions are injected into ARTEX runs"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["autonomy", "human-in-the-loop", "artex", "tempo", "tool-architecture"]
+    },
+    {
+      "id": "F5",
+      "finding": "ARTEX's author hid the original repository in October 2026 after reports of abuse, but mirrors and forks (including ScopeWeaver, an English translation, ARTEX v2, Korean builds and AegisLoop) keep it available and harder to find by name.",
+      "detail": "RST compares the harnesses to Cobalt Strike: built for red teams, dual-use by default, and widely forked. One English-translation fork adds a browser extension that captures the operator's authenticated sessions so agents can reuse a login after one MFA prompt. The upstream is AGPL-licensed and runs on Next.js behind nginx on default port 8787.",
+      "section": "The Cobalt Strike pattern",
+      "sections": ["3", "4", "5", "13"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX’s author hid the original repository in October after reports of abuse", "section": "4", "why": "the takedown event and its trigger"},
+        {"quote": "That changed who maintains ARTEX, not who can run it. Renamed mirrors don’t show up in name searches, just as rebranded consoles don’t show up in title searches.", "section": "4", "why": "takedown did not stop availability"},
+        {"quote": "...fork adds a browser extension that captures the operator’s authenticated sessions, so agents can reuse a login after one MFA prompt.", "section": "4", "why": "forks add capability, not just translation"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "forks", "takedown", "dual-use", "tool-lineage"]
+    },
+    {
+      "id": "F6",
+      "finding": "RST advises weighting behavioural telemetry over static markers, because behaviour survives changes of model, prompt and branding while markers like ArtexProbe are easy for a fork to remove.",
+      "detail": "ARTEX-specific markers include artex-probe-* files, ArtexProbe accounts, artx/artex strings in command lines and paths, and rotating webhook.site callbacks (GTIG counted 491). Behavioural signs include 2 to 25 second bursts, self-correcting payloads, machine-formatted output, fixed-size exfiltration chunks and, in cloud, sign-ins followed within minutes by Graph enumeration.",
+      "section": "Victim telemetry",
+      "sections": ["5", "8", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Static markers are the easiest to hunt and the easiest for a fork to remove. Behaviour survives changes of model, prompt and branding, so weight it more heavily.", "section": "8", "why": "core hunting principle"},
+        {"quote": "Google’s threat intelligence team saw ARTEX activity arrive in bursts 2 to 25 seconds apart, ArtexProbe markers, MySQL log poisoning and 491 webhook.site callback URLs.", "section": "5", "why": "ARTEX tradecraft observed by GTIG (relayed)"},
+        {"quote": "Hunt the harness, not the exploit. Burst timing, probe markers, webhook callbacks and fixed-size exfiltration chunks survive changes of model and prompt.", "section": "16", "why": "restates the behavioural focus as a takeaway"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["detection", "hunting", "artex", "tradecraft", "behavioural-indicators"]
+    },
+    {
+      "id": "F7",
+      "finding": "VirusTotal scores did not separate hunted (renamed, forked or multi-harness) consoles from stock ones; the detection count tracks hosting more than the tool.",
+      "detail": "Scores ranged up to 8/92 for hunted hosts and up to 15/92 for stock consoles, while live confirmed consoles, including a running Cairn fork, sat at 0/92. RST says a VirusTotal zero means unreported, not safe.",
+      "section": "Reputation of what we found",
+      "sections": ["14.1", "14.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The detection count tracks the hosting more than the tool: the highest scores here are on abused or shared VPS ranges that would score high whatever they ran, and a console on a clean provider scores zero even when it is live and findable.", "section": "14.2", "why": "reputation reflects hosting, not tool"},
+        {"quote": "A VirusTotal zero does not mean safe; it means unreported.", "section": "14.2", "why": "zero detections is not a clean bill"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["reputation", "virustotal", "infrastructure", "primary-research"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Exposed ARTEX consoles (verified, unique IPs)", "value": "834", "quote": "ARTEX 834 754 28 52 PentAGI 459 242 59 158 Total (unique IPs) 1,341", "section": "11"},
+    {"statistic": "ARTEX consoles in one network", "value": "roughly 300 (AS54600)", "quote": "Roughly 300 ARTEX consoles, more than a third of the total, sit in a single network (AS54600), and about 90 PentAGI consoles sit in another (AS398823).", "section": "12"},
+    {"statistic": "ARTEX hosts visible only via Basic auth header", "value": "96", "quote": "96 ARTEX hosts answer only with an HTTP Basic auth challenge (realm “ARTEX”), so a title or body search never sees them.", "section": "13"},
+    {"statistic": "Hosts on non-default ports only", "value": "about 35% ARTEX, 31% PentAGI", "quote": "About 35% of ARTEX and 31% of PentAGI hosts run only on non-default ports, and PentAGI has large clusters on 8666 and 8765.", "section": "13"},
+    {"statistic": "Storm-0940 ARTEX sign-in attempts", "value": "more than 2,250 tenants", "quote": "Microsoft reported that Storm-0940 used ARTEX to attempt sign-ins to more than 2,250 tenants following the ConnectWise compromise.", "section": "2"},
+    {"statistic": "VAPOR PANDA ARTEX targeting", "value": "more than 200 organisations from 17 October", "quote": "CrowdStrike tracked VAPOR PANDA, also running ARTEX, across more than 200 organisations from 17 October", "section": "2"},
+    {"statistic": "Cairn operator token use", "value": "roughly 36.7 billion tokens, 66 projects, four countries", "quote": "One Cairn operator studied by VULONE burned through roughly 36.7 billion tokens running 66 projects against government targets in four countries", "section": "2"},
+    {"statistic": "Censys tagged hosts (not in totals)", "value": "1,261 ARTEX, 506 PentAGI, 30 Cairn", "quote": "For comparison, Censys alone shows 1,261 hosts tagged with ARTEX software, 506 PentAGI consoles and 30 Cairn consoles (2 Nov 2026), nearly 1,800 in all.", "section": "11"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "An exposed console is not proof of malicious use, and tool presence is not attribution.", "section": "15"},
+    {"quote": "No scanner sees everything. For the same ARTEX title, Netlas found 37 hosts, Shodan 708 and Censys 1,223. Each figure here is a lower bound.", "section": "13"},
+    {"quote": "We did not set out to find them all, and the examples below are a sample, not a census", "section": "13"},
+    {"quote": "Data was collected passively from Shodan, Netlas and Censys. No console was accessed.", "section": "15"},
+    {"quote": "The durable fingerprints are in the page code, and we are deliberately not publishing them.", "section": "7.1"}
+  ],
+  "analyst_notes": "My judgement: the internet-scan counts, hosting analysis, fork discovery and VirusTotal comparison (sections 7, 11-15) are RST's primary research; everything about who used ARTEX (Microsoft's Storm-0940, CrowdStrike's VAPOR PANDA, GTIG's ARTEX observations) and about Cairn intrusions (ReliaQuest, VULONE, NorForge clusters AIA0009 and AIA0010) is relayed from other vendors, and the clipping drops the reference list that identifies them. The post does not say whether Storm-0940 and VAPOR PANDA overlap, so it adds no grouping evidence of its own; exposure counts cannot separate testers from criminal or state operators, as RST itself says. RST has a commercial interest (it sells the fork-aware tracking via its threat feed and withholds the durable fingerprints), which limits independent reproduction. The post never mentions Claude Code or which LLMs ARTEX operators used.",
+  "quotes_worth_keeping": [
+    {"quote": "The intrusions making headlines this autumn are not clever. They are fast.", "section": "2"},
+    {"quote": "Public reporting is weighted towards China-nexus actors, but they are the most visible users, not the only ones.", "section": "4"},
+    {"quote": "GTIG also names ScopeWeaver and an “ARTEX PRO” variant", "section": "5"},
+    {"quote": "NorForge documents two clusters, AIA0009 and AIA0010, hijacking exposed Cairn panels to steal API keys and SSH keys and to deploy Poseidon", "section": "5"},
+    {"quote": "Plan for tempo. Hours, not weeks, from first touch to privileged access. Automate containment for password-spray and Graph-recon patterns.", "section": "16"},
+    {"quote": "Forks are a bigger blind spot than renaming.", "section": "7.2"}
+  ]
+}

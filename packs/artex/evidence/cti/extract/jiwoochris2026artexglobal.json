@@ -1,0 +1,166 @@
+{
+  "citekey": "jiwoochris2026artexglobal",
+  "short_name": "ARTEX Global Edition fork README (jiwoochris)",
+  "source_kind": "web-clipping",
+  "source_url": "https://github.com/jiwoochris/artex-global",
+  "file_md": "jiwoochris2026artexglobal.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "not stated",
+  "title": "ARTEX — Global Edition",
+  "publisher": "jiwoochris (GitHub repository jiwoochris/artex-global)",
+  "authors": ["jiwoochris"],
+  "published": "not stated",
+  "published_page": 1,
+  "report_type": "tool documentation",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers",
+  "one_line_takeaway": "The main surviving public ARTEX fork describes a Go/PostgreSQL multi-agent LLM pentest system (planner, workers, human-in-the-loop chat) whose upstream repo, SDK and Docker image are gone, and relays Korean press reports that upstream ARTEX was linked to breaches of Korean financial institutions.",
+  "summary": "This is the README of jiwoochris/artex-global, a localised fork of the Chinese open-source project Autumn-27/ARTEX (AGPL-3.0). The bottom line for grouping work: it is tool documentation, not threat reporting. Its only intrusion claim is relayed: in October 2026 several Korean news outlets reported indications that upstream ARTEX was used in personal-data breaches targeting Korean financial institutions, with the investigation ongoing. The README says the upstream repository, the norma agent SDK and the online demo were unreachable when checked in October 2026, and the upstream Docker Hub image autumn27/artex has been taken down; the fork now publishes its own image to GitHub Container Registry. ARTEX is a single Go binary with an embedded Next.js frontend over PostgreSQL. Goal, planner, worker and human-in-the-loop agents share an asset graph and a per-task exploration graph; workers run real tools through a recording MITM proxy and an approval gate, and a persistent planner todolist sequences multi-step attack chains. The default model is claude-opus-4-8, with any OpenAI-compatible endpoint supported. The fork forces user-facing output into five languages, keeps the original reasoning prompts, and ships Sigma, Suricata and IoC detection material.",
+  "period_covered": "n/a (tool documentation; references October 2026 events)",
+  "sectors": ["financial services"],
+  "regions": ["Republic of Korea"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX (upstream Autumn-27/ARTEX)", "sections": ["1.1", "1.2", "3", "11", "16", "23"]},
+    {"name": "ARTEX — Global Edition (jiwoochris/artex-global fork)", "sections": ["1.1", "1.2", "5"]},
+    {"name": "norma SDK (Autumn-27/norma)", "sections": ["11", "12", "17", "23"]},
+    {"name": "nmap", "sections": ["5"]},
+    {"name": "Kali", "sections": ["14"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Go", "Next.js", "PostgreSQL", "Docker / Docker Compose", "GitHub Container Registry", "Docker Hub", "MITM recording proxy", "SSE", "JWT", "MCP", "Anthropic API", "OpenAI API", "OpenAI-compatible endpoints", "claude-opus-4-8", "gpt-4o", "gpt-4o-mini", "Sigma", "Suricata", "MISP", "MITRE ATT&CK Navigator"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "0", "section": "Lead"},
+    {"pages": "1.1", "section": "ARTEX — Global Edition"},
+    {"pages": "1.2", "section": "ARTEX — Global Edition (part 2)"},
+    {"pages": "2", "section": "Read first — authorized use and legal notice"},
+    {"pages": "3", "section": "Why a global edition"},
+    {"pages": "4", "section": "Screenshots"},
+    {"pages": "5", "section": "Quick start (Docker Compose)"},
+    {"pages": "6", "section": "Other installation methods"},
+    {"pages": "7", "section": "Configuration"},
+    {"pages": "8", "section": "Model selection and output language"},
+    {"pages": "9", "section": "First-run protection (setup token and bind address)"},
+    {"pages": "10", "section": "Reverse-proxy deployment (HTTPS / expose only 443)"},
+    {"pages": "11", "section": "System architecture"},
+    {"pages": "12", "section": "Overall layers"},
+    {"pages": "13", "section": "The dual graph: exploration graph + asset graph"},
+    {"pages": "14", "section": "The engine and the intent lifecycle (one closed exploration loop)"},
+    {"pages": "15", "section": "Process-level information exchange between workers"},
+    {"pages": "16", "section": "The planner's multi-round shared todolist → a stable attack chain"},
+    {"pages": "17", "section": "Defense and detection material"},
+    {"pages": "18", "section": "Development"},
+    {"pages": "19", "section": "License and disclaimer"},
+    {"pages": "20", "section": "Open-source license"},
+    {"pages": "21", "section": "Usage restrictions"},
+    {"pages": "22", "section": "Disclaimer"},
+    {"pages": "23", "section": "Upstream project"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "The fork relays that, in October 2026, several Korean news outlets reported indications that upstream ARTEX was used in personal-data breaches targeting Korean financial institutions, with the investigation ongoing.",
+      "detail": "This is the README's only reference to real-world misuse; it gives no victim names, counts, actors or dates beyond October 2026, and it attributes the claim to news reporting rather than its own analysis. It frames ARTEX as able to run reconnaissance to exfiltration with little human involvement.",
+      "section": "ARTEX — Global Edition",
+      "sections": ["1.1"],
+      "report_confidence": "not stated (relayed as news reports of 'indications'; 'the related investigation is ongoing')",
+      "supporting": [
+        {"quote": "In October 2026, several Korean news outlets reported that investigators had found indications the upstream ARTEX was used in personal-data breaches targeting Korean financial institutions; the related investigation is ongoing.", "section": "1.1", "why": "Relays Korean press reports linking upstream ARTEX to financial-sector breaches"},
+        {"quote": "ARTEX is an autonomous offensive tool powerful enough to carry an attack from reconnaissance through intrusion to data exfiltration with little human involvement, so the harm from misuse is correspondingly large.", "section": "1.1", "why": "Fork's own characterisation of ARTEX's end-to-end offensive capability"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["misuse", "south-korea", "financial-sector", "data-breach", "relayed-reporting"]
+    },
+    {
+      "id": "F2",
+      "finding": "The fork is a localised edition of the Chinese open-source project Autumn-27/ARTEX (AGPL-3.0); the upstream repository, the norma SDK and the demo were unreachable when checked in October 2026, and the upstream Docker Hub image has been taken down.",
+      "detail": "The fork publishes its own image, ghcr.io/jiwoochris/artex-global, to GitHub Container Registry on every release tag and no longer uses the upstream autumn27/artex image. This positions the fork as the main surviving public distribution point after the upstream takedown.",
+      "section": "ARTEX — Global Edition (part 2); Quick start (Docker Compose); Upstream project",
+      "sections": ["1.2", "5", "11", "6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "This repository is a localized edition of the Chinese open-source project Autumn-27/ARTEX (AGPL-3.0 · upstream repository currently unreachable, checked 2026-10), adapted so that users and teams worldwide can adopt it as-is.", "section": "1.2", "why": "Names the upstream developer project, licence and unreachable status"},
+        {"quote": "Upstream's original image autumn27/artex has been taken down from Docker Hub and is no longer used.", "section": "5", "why": "Upstream container image removed from Docker Hub"},
+        {"quote": "...pulls ghcr.io/jiwoochris/artex-global, the global-edition image this repository publishes to GitHub Container Registry on every release tag (v*).", "section": "5", "why": "Fork now distributes its own container image"}
+      ],
+      "contradicting": [
+        {"quote": "Upstream provides several methods: an install script (./install.sh), precompiled binaries (Releases), and a single-binary build from source.", "section": "6", "why": "Present tense about upstream releases sits oddly with upstream being unreachable"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["tool-provenance", "fork", "takedown", "distribution", "autumn-27"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX is a multi-agent LLM system in which agents break goals down, execute real tools, and record discovered assets and vulnerabilities into a dual graph, with a persistent planner todolist that sequences multi-step attack chains.",
+      "detail": "A single Go binary with an embedded Next.js frontend runs over PostgreSQL; goals, planner, worker and mainagent (human-in-the-loop) roles share a global asset graph and a per-task exploration graph. Workers run tools through a recording MITM proxy and approval gate, can search other workers' traces, and the planner dispatches chain steps such as injection, credentials, lateral movement and privilege escalation one at a time.",
+      "section": "System architecture; The dual graph; The planner's multi-round shared todolist",
+      "sections": ["1.2", "4", "11", "12", "13", "14", "15", "16"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is a system in which several LLM-driven agents autonomously run a penetration test: they break goals down on their own, execute real tools, and accumulate discovered assets and vulnerabilities into a graph as they go.", "section": "1.2", "why": "Core description of autonomous agent behaviour"},
+        {"quote": "A real attack chain is often an ordered sequence of mutually dependent steps (e.g., find an injection point → obtain credentials → lateral movement → privilege escalation), and dispatching them all in parallel at once would tangle them.", "section": "16", "why": "Shows the attack-chain sequencing the planner is built for"},
+        {"quote": "support — the recording MITM proxy, the approval gate, async enrichment, and MCP / skills / memory / report.", "section": "12", "why": "Lists the supporting subsystems including the tool approval gate"}
+      ],
+      "contradicting": [
+        {"quote": "Chat — a human steps into the autonomous run to inject hints while the agent summarizes the attack chain in English.", "section": "4", "why": "Shows runs are designed to accept human steering, not full autonomy only"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["architecture", "multi-agent", "autonomy", "human-in-the-loop", "attack-chain"]
+    },
+    {
+      "id": "F4",
+      "finding": "ARTEX runs on Anthropic or OpenAI API keys, defaults to the model claude-opus-4-8, and can be pointed at any OpenAI-compatible endpoint, including domestic or open models.",
+      "detail": "The fork's validation run found claude-opus-4-8 and gpt-4o held the selected output language with no refusals across planner, worker, reporter and an authorised-sandbox planning request, while gpt-4o-mini fell back to the original language. Worker concurrency defaults to three agents per task.",
+      "section": "Configuration; Model selection and output language; Why a global edition",
+      "sections": ["3", "5", "7", "8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In a short validation run that applied only the production directive against a local isolated sandbox, the default model claude-opus-4-8 kept user-facing output in Korean across all four roles — planner, worker, reporter, and an authorized-sandbox planning request — with no refusals.", "section": "8", "why": "Names the default model and its no-refusal validation result"},
+        {"quote": "To use a domestic or open model, point ARTEX_LLM_BASE_URL at an OpenAI-compatible endpoint.", "section": "7", "why": "Model backend is swappable to any OpenAI-compatible endpoint"},
+        {"quote": "the number of worker agents spawned per task is adjustable under \"System settings\" (default 3).", "section": "7", "why": "Default worker-agent concurrency per task"}
+      ],
+      "contradicting": [
+        {"quote": "A cheaper, smaller model (for example gpt-4o-mini), by contrast, let the report fall back to the original language.", "section": "8", "why": "Output quality depends on model capability; validation was short"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["llm-models", "claude", "openai", "configuration", "harness"]
+    },
+    {
+      "id": "F5",
+      "finding": "The fork forces user-facing output into five languages while keeping upstream's original-language reasoning prompts, and ships detection material built on fingerprints ARTEX itself emits.",
+      "detail": "Upstream prompts, UI and documentation were entirely in Chinese; the fork appends a code-fixed language directive rather than translating prompts. Defaults include the frontend/API on 127.0.0.1:8787 and a traffic-recording proxy on 8788, and detection content covers Sigma, Suricata rules for the enrich prober and norma SDK WebFetch User-Agents, an IoC CSV/MISP event and a host triage script.",
+      "section": "Why a global edition; Configuration; Defense and detection material",
+      "sections": ["1.2", "3", "7", "9", "17"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Upstream ARTEX has its prompts, UI, and documentation entirely in Chinese, which made it cumbersome for anyone who does not read Chinese to read the results and share them with a team.", "section": "3", "why": "Upstream was Chinese-language throughout"},
+        {"quote": "...the internal reasoning prompts (the behavioral instruction body) that drive the agents' judgment are not translated.", "section": "3", "why": "Fork keeps upstream reasoning prompts unchanged"},
+        {"quote": "-addr is the frontend and API, -proxy is the traffic-recording proxy port. -addr defaults to 127.0.0.1:8787 (local connections only)", "section": "7", "why": "Default listening port and proxy role"},
+        {"quote": "...the network layer as Suricata rules targeting the enrich prober and norma SDK WebFetch User-Agents.", "section": "17", "why": "Network fingerprints usable to detect ARTEX traffic"}
+      ],
+      "contradicting": [
+        {"quote": "...every finding is a triage lead carrying the same caveat as its indicator row, never an attribution on its own.", "section": "17", "why": "Fork warns its indicators do not attribute activity alone"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["fork-changes", "localisation", "detection", "default-ports", "fingerprints"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Default worker agents per task", "value": "3", "quote": "the number of worker agents spawned per task is adjustable under \"System settings\" (default 3).", "section": "7"},
+    {"statistic": "Default frontend/API bind address", "value": "127.0.0.1:8787", "quote": "-addr is the frontend and API, -proxy is the traffic-recording proxy port. -addr defaults to 127.0.0.1:8787 (local connections only)", "section": "7"},
+    {"statistic": "Output languages supported by the fork", "value": "five (English default, Korean, Chinese, Spanish, Japanese)", "quote": "This fork makes the product usable in five languages — English (default), Korean, Chinese, Spanish, and Japanese — selectable in Settings.", "section": "1.2"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "So how consistently the output stays in the selected language depends on the model's capability, the role, and the context.", "section": "8"},
+    {"quote": "...every finding is a triage lead carrying the same caveat as its indicator row, never an attribution on its own.", "section": "17"}
+  ],
+  "analyst_notes": "My judgement: this is primary evidence only for tool facts (architecture, defaults, model support, distribution status) as the fork maintainer describes them, and it is a self-interested, defence-framed README rather than a neutral analysis. The Korean financial-sector misuse claim is relayed from unnamed Korean news outlets, with no victims, counts, actors or vendor tracking names; the README names no threat actors and does not overlap any vendor clusters. The README says its maintainers are based in Korea and that validation figures were measured while Korean was the default, which suggests the fork began as a Korean edition; treat the fork's timeline as not stated. The default model claude-opus-4-8 and the 'no refusals' result describe the fork's sandbox test, not observed intrusions.",
+  "quotes_worth_keeping": [
+    {"quote": "In October 2026, several Korean news outlets reported that investigators had found indications the upstream ARTEX was used in personal-data breaches targeting Korean financial institutions; the related investigation is ongoing.", "section": "1.1"},
+    {"quote": "This lets the attack chain progress reliably even in an \"event-driven + stateless session\" environment — without duplication and without going out of order. This is the core of how ARTEX completes multi-step attack chains autonomously.", "section": "16"},
+    {"quote": "Upstream's original image autumn27/artex has been taken down from Docker Hub and is no longer used.", "section": "5"}
+  ]
+}

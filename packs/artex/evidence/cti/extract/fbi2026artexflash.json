@@ -1,0 +1,236 @@
+{
+  "file_md": "fbi2026artexflash.md",
+  "file_pdf": "fbi2026artexflash.pdf",
+  "citekey": "fbi2026artexflash",
+  "short_name": "FBI FLASH: ARTEX autonomous penetration testing framework (2026)",
+  "source_kind": "pdf",
+  "source_url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+  "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework (FLASH-20261113-001)",
+  "publisher": "Federal Bureau of Investigation (FBI)",
+  "authors": [],
+  "published": "2026-11-13",
+  "published_page": 1,
+  "report_type": "guidance",
+  "pdf_pages": 13,
+  "printed_page_offset": "no printed page numbers",
+  "one_line_takeaway": "The FBI says a variety of malicious actors have used the open-source, LLM-driven ARTEX framework since at least August 2026 to run fast, multi-sector intrusions, and that forks and a commercial version keep it available after its GitHub repository was removed.",
+  "summary": "Bottom line: the FBI warns that ARTEX, an open-source, LLM-driven agentic penetration testing framework, has been weaponised by a range of actors since at least August 2026 to automate intrusions from reconnaissance to exfiltration, across sectors that include energy and manufacturing. The FLASH says some intrusions went from initial targeting to privileged access in under three hours, and that the tool lets low-skilled actors run complex, multi-target campaigns. Two campaigns are named: financially motivated attacks on South Korean financial institutions (about 67,000 individuals) and a supply chain compromise reaching more than 2,250 ConnectWise Cloud Backup downstream tenants. The developer pulled the GitHub repository in October 2026, but forks, archived copies and a commercial version (ARTEX PRO) persist, and over 1,600 exposed consoles were seen in early November. ARTEX has no model of its own; Chinese models, led by DeepSeek Flash, are reported as most prevalent. The document maps observed activity to ATT&CK phases, lists IOCs and detection signals, and gives mitigations. Nearly every factual claim is footnoted to third-party reporting rather than FBI casework.",
+  "period_covered": "since at least August 2026; indicators active to 6 November 2026",
+  "sectors": ["financial services", "government", "technology", "defence", "semiconductor", "energy", "healthcare", "manufacturing", "telecommunications", "legal"],
+  "regions": ["global", "South Korea"],
+  "threat_actors": [
+    {"name": "Storm-3358 (campaign infrastructure only)", "aliases_in_report": [], "pages": [7]},
+    {"name": "Autumn-27 (ARTEX developer, not a threat actor)", "aliases_in_report": [], "pages": [2]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "pages": [1, 2, 3, 6, 7, 8, 9, 10, 11]},
+    {"name": "ARTEX PRO", "pages": [1]},
+    {"name": "WISP", "pages": [4, 7, 8]},
+    {"name": "vshell", "pages": [4, 8]},
+    {"name": "AdaptixC2", "pages": [4, 8]},
+    {"name": "BLOODALCHEMY", "pages": [6, 8]},
+    {"name": "Chisel", "pages": [6]},
+    {"name": "SoftEther", "pages": [6]},
+    {"name": "CLIProxyAPI", "pages": [8]},
+    {"name": "New API", "pages": [8]}
+  ],
+  "vulnerabilities": [
+    {"id": "ConnectWise Cloud Backup supply chain compromise (no CVE given)", "pages": [1, 10, 11]},
+    {"id": "Unsigned SAML assertions, XXE, SSRF, SSTI, SQL injection, IDOR and command injection flaws in victim applications (no CVEs given)", "pages": [3, 4]}
+  ],
+  "protocols_technologies": ["Go", "LLM APIs (Anthropic Claude, OpenAI GPT, DeepSeek, GLM, Grok, Kimi)", "Azure Kudu/SCM", "Microsoft Entra", "Microsoft Graph API", "SAML", "Active Directory", "Kerberos", "AWS IAM", "AWS EC2", "Tor", "residential proxy services", "CrowdStrike Falcon", "webhook.site"],
+  "attack_techniques": [
+    {"id": "T1595", "name": "Active Scanning", "pages": [3]},
+    {"id": "T1580", "name": "Cloud Infrastructure Discovery", "pages": [3]},
+    {"id": "T1087.004", "name": "Account Discovery: Cloud Account", "pages": [3]},
+    {"id": "T1069.003", "name": "Permission Groups Discovery: Cloud Groups", "pages": [3]},
+    {"id": "T1526", "name": "Cloud Service Discovery", "pages": [3]},
+    {"id": "T1190", "name": "Exploit Public-Facing Application", "pages": [3, 5]},
+    {"id": "T1078", "name": "Valid Accounts", "pages": [3]},
+    {"id": "T1133", "name": "External Remote Services", "pages": [3]},
+    {"id": "T1195", "name": "Supply Chain Compromise", "pages": [3]},
+    {"id": "T1199", "name": "Trusted Relationship", "pages": [3]},
+    {"id": "T1606.002", "name": "Forge Web Credentials: SAML Tokens", "pages": [3, 4]},
+    {"id": "T1552.001", "name": "Unsecured Credentials: Credentials in Files", "pages": [3]},
+    {"id": "T1505.003", "name": "Server Software Component: Web Shell", "pages": [4]},
+    {"id": "T1078.004", "name": "Valid Accounts: Cloud Accounts", "pages": [4]},
+    {"id": "T1098.001", "name": "Account Manipulation: Additional Cloud Credentials", "pages": [4]},
+    {"id": "T1574.001", "name": "Hijack Execution Flow: DLL", "pages": [4]},
+    {"id": "T1036.005", "name": "Masquerading", "pages": [4]},
+    {"id": "T1105", "name": "Ingress Tool Transfer", "pages": [4]},
+    {"id": "T1059", "name": "Command and Scripting Interpreter", "pages": [4, 6]},
+    {"id": "T1134.001", "name": "Access Token Manipulation", "pages": [4]},
+    {"id": "T1098.003", "name": "Account Manipulation: Additional Cloud Roles", "pages": [4]},
+    {"id": "T1552.005", "name": "Unsecured Credentials: Cloud Instance Metadata API", "pages": [4]},
+    {"id": "T1606", "name": "Forge Web Credentials", "pages": [5]},
+    {"id": "T11558.003", "name": "Steal or Forge Kerberos Tickets: Kerberoasting", "pages": [5]},
+    {"id": "T1518.001", "name": "Software Discovery: Security Software Discovery", "pages": [5]},
+    {"id": "T1555", "name": "Credentials from Password Stores", "pages": [5]},
+    {"id": "T1087.002", "name": "Account Discovery: Domain Account", "pages": [5]},
+    {"id": "T1552.006", "name": "Group Policy Preferences", "pages": [5]},
+    {"id": "T1059.001", "name": "Command and Scripting Interpreter: PowerShell", "pages": [5]},
+    {"id": "T1550.003", "name": "Use Alternate Authentication Material: Pass the Ticket", "pages": [5]},
+    {"id": "T1550.002", "name": "Use Alternate Authentication Material: Pass the Hash", "pages": [5]},
+    {"id": "T1021.006", "name": "Remote Services: Windows Remote Management (WinRM)", "pages": [5]},
+    {"id": "T1557.001", "name": "Adversary-in-the-Middle: LLMNR/NBT-NS Poisoning and SMB Relay", "pages": [5]},
+    {"id": "T1114.002", "name": "Email Collection: Remote Email Collection", "pages": [5]},
+    {"id": "T1555.006", "name": "Cloud Secrets Management Stores", "pages": [5]},
+    {"id": "T1530", "name": "Data from Cloud Storage", "pages": [5]},
+    {"id": "T1005", "name": "Data from Local System", "pages": [5]},
+    {"id": "T1074.001", "name": "Data Staged: Local Data Staging", "pages": [5]},
+    {"id": "T1074.002", "name": "Data Staged: Remote Data Staging", "pages": [6]},
+    {"id": "T1090", "name": "Proxy", "pages": [6]},
+    {"id": "T1090.003", "name": "Proxy: Multi-hop Proxy", "pages": [6]},
+    {"id": "T1572", "name": "Protocol Tunneling", "pages": [6]},
+    {"id": "T1071.001", "name": "Application Layer Protocol: Web Protocols", "pages": [6]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "Summary"},
+    {"pages": "2-3", "section": "Threat; Observed Capabilities and Potential Uses"},
+    {"pages": "3-6", "section": "Observed Tactics, Techniques, and Procedures"},
+    {"pages": "6-8", "section": "Indicators (IP addresses, domains, network and behavioural indicators)"},
+    {"pages": "8-9", "section": "Information Requested"},
+    {"pages": "9-11", "section": "Recommendations"},
+    {"pages": "12", "section": "Notes (reference list)"},
+    {"pages": "13", "section": "Reporting Notice; Administrative Note"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Since at least August 2026 a variety of malicious cyber actors have used ARTEX against organisations worldwide across at least ten sectors, including energy, manufacturing and defence.",
+      "detail": "The FLASH names no actors in the summary or threat sections beyond two campaigns and Storm-3358 infrastructure in the IOC tables. The sector and actor-range claim carries five footnotes (Akamai, Microsoft, Google Threat Intelligence Group, Censys, Mandiant), not FBI casework; ARTEX is described as open-source, LLM-driven and agentic.",
+      "section": "Summary",
+      "pages": [1, 2],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Since at least August 2026, a variety of malicious cyber actors have used ARTEX to conduct campaigns targeting organizations globally across multiple sectors, including financial services, government, technology, defense, semiconductor, energy, healthcare, manufacturing, telecommunications, and legal industries.", "page": 1, "why": "Core claim on actor range and sector spread"},
+        {"quote": "Reduced Barrier to Entry: ARTEX lowers technical barriers for conducting complex intrusions, enabling threat actors with minimal expertise to execute sophisticated campaigns.", "page": 2, "why": "Explains why the actor range is broad"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "threat-actors", "sectors", "energy", "manufacturing", "third-party-sourced"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX compresses the time to chain attack techniques, with some intrusions progressing from initial targeting to privileged access in under three hours.",
+      "detail": "The under-three-hours figure is footnoted to Microsoft (reference 2) and is not tied to a named victim or incident in the FLASH. The document also says the speed leaves defenders little time to respond, even though the traffic is forensically noisy.",
+      "section": "Summary; Observed Capabilities and Potential Uses",
+      "pages": [1, 3],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX significantly reduces the time required to chain attack techniques, with some intrusions progressing from initial targeting to privileged access in under three hours.", "page": 1, "why": "Headline speed claim"},
+        {"quote": "The framework enables threat actors with minimal technical expertise to conduct complex, multi-target operations simultaneously, fundamentally accelerating attack velocity and expanding operational scale.", "page": 1, "why": "Scale and velocity claim alongside speed"},
+        {"quote": "ARTEX generates high volumes of forensically noisy traffic that may trigger alerts, but attack speed provides limited time for coordinated defender response before objective completion.", "page": 3, "why": "Speed shrinks the detection window"}
+      ],
+      "contradicting": [
+        {"quote": "ARTEX generates high volumes of forensically noisy traffic that may trigger alerts, but attack speed provides limited time for coordinated defender response before objective completion.", "page": 3, "why": "Noisy traffic means detection is possible, only time is short"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "speed", "time-to-privilege", "detection-window", "third-party-sourced"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX has no model of its own and plugs into external LLM providers, and attacker-controlled instances mostly use Chinese models, with DeepSeek Flash family models dominating.",
+      "detail": "The FLASH lists frontier and Chinese-origin providers but gives no counts or sample size for the instance analysis. Both the integration list and the prevalence claim rest on footnotes to Zscaler, Check Point and others (references 3, 6, 7, 9). It lists outbound API hosts for Anthropic, DeepSeek, Zhipu and xAI as network indicators.",
+      "section": "Threat; Indicators",
+      "pages": [2, 7],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX does not include its own SI model but integrates with external LLM providers, including frontier models (Anthropic Claude, OpenAI GPT) and open-source or Chinese-origin models (DeepSeek, GLM, Grok, Kimi).", "page": 2, "why": "Provider range ARTEX connects to"},
+        {"quote": "Analysis of attacker-controlled ARTEX instances shows Chinese models are most prevalent, with DeepSeek Flash family models dominating usage due to their balance of capabilities, relatively low cost, and lack of observable guardrails when framed for penetration testing.", "page": 2, "why": "Prevalence claim and stated reasons"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "llm-providers", "deepseek", "chinese-models", "guardrails", "third-party-sourced"]
+    },
+    {
+      "id": "F4",
+      "finding": "Removing the ARTEX GitHub repository did not stop its spread: forks, archived copies and a commercial version (ARTEX PRO) persist, and over 1,600 exposed consoles were identified by early November 2026.",
+      "detail": "The 1,600 figure comes from Censys (reference 4) and is a floor for internet-exposed consoles only; the FLASH says true deployments are likely much higher. The developer pulled the repository on 8 October 2026 after abuse reports, having released it in July 2026.",
+      "section": "Summary; Threat",
+      "pages": [1, 2],
+      "report_confidence": "total deployments 'likely significantly higher'",
+      "supporting": [
+        {"quote": "However, the framework continues to proliferate through community forks, localized variations, archived copies, and a commercial version (ARTEX PRO), ensuring continued availability to threat actors.", "page": 1, "why": "Proliferation routes after takedown"},
+        {"quote": "As of early November 2026, researchers identified over 1,600 publicly exposed ARTEX console instances, with total deployments likely significantly higher when including systems behind firewalls or in private networks.", "page": 1, "why": "Exposed console count and caveat"}
+      ],
+      "contradicting": [
+        {"quote": "The developer stated the tool was intended for authorized security testing within defined scopes and made the repository unavailable on October 8, 2026, following reports of threat actor abuse.", "page": 2, "why": "Developer says intended use was authorised testing"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "proliferation", "forks", "artex-pro", "exposed-consoles", "third-party-sourced"]
+    },
+    {
+      "id": "F5",
+      "finding": "Two campaigns are named as notable: financially motivated attacks on South Korean financial institutions affecting about 67,000 individuals, and a supply chain compromise reaching more than 2,250 downstream ConnectWise Cloud Backup tenants.",
+      "detail": "Both rest wholly on cited reporting: the South Korea case on CrowdStrike, Zscaler and CERT-EU (references 6 to 8), the ConnectWise case on Microsoft (reference 2). The FLASH offers no FBI victim data or attribution.",
+      "section": "Summary",
+      "pages": [1, 2],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "financially motivated attacks against South Korean financial institutions resulting in exfiltration of personal information from approximately 67,000 individuals", "page": 1, "why": "Scale of the South Korea campaign"},
+        {"quote": "and a supply chain compromise affecting ConnectWise Cloud Backup customers that enabled access to more than 2,250 downstream tenants.", "page": 1, "why": "Scale of the ConnectWise supply chain case"}
+      ],
+      "contradicting": [
+        {"quote": "Based on observed capabilities and ongoing threat actor adoption, ARTEX presents the following risks:", "page": 2, "why": "Capability section is framed as risk, not confirmed outcomes"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "south-korea", "connectwise", "supply-chain", "financial", "third-party-sourced"]
+    },
+    {
+      "id": "F6",
+      "finding": "Observed ARTEX activity spans the full intrusion chain, from cloud permission mapping and web-application exploitation to web shells, open-source RATs, Kerberoasting, DCSync, data staging and proxied command and control.",
+      "detail": "A table maps activity to ATT&CK phases and techniques but does not say which victim or campaign each row came from. The IOCs are sourced entirely to CrowdStrike, Censys, Microsoft and Zscaler, and the FBI tells readers to vet them before blocking.",
+      "section": "Observed Tactics, Techniques, and Procedures; Indicators",
+      "pages": [3, 4, 5, 6, 7],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The following table maps observed ARTEX activity to MITRE ATT&CK phases:", "page": 3, "why": "Introduces the phase-by-phase TTP table"},
+        {"quote": "Deployed JSP and PHP web shells (including via MySQL log poisoning)", "page": 4, "why": "Example persistence tradecraft in the table"},
+        {"quote": "The FBI recommends organizations investigate or vet IOCs prior to taking action, such as blocking.", "page": 6, "why": "FBI handling advice for the indicator tables"}
+      ],
+      "contradicting": [
+        {"quote": "Accordingly, these indicators should be interpreted as historically observed infrastructure within the activity window and should be corroborated with current network telemetry or additional intelligence sources when used for defensive or investigative purposes.", "page": 6, "why": "IOCs are historic and may be reassigned"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "ttps", "iocs", "attack-mapping", "cloud", "active-directory", "third-party-sourced"]
+    },
+    {
+      "id": "F7",
+      "finding": "The FBI's mitigations focus on shrinking the external attack surface, hardening identity and access, adding application guardrails, and preserving evidence, with several steps specific to ConnectWise and Microsoft 365.",
+      "detail": "ARTEX is said to favour overlooked peripheral systems such as partner portals and legacy services, so the first action is a full inventory of internet-facing applications. Each recommendation is footnoted to Akamai, Microsoft, Mandiant or Zscaler guidance.",
+      "section": "Observed Capabilities and Potential Uses; Recommendations",
+      "pages": [2, 9, 10, 11],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX excels at identifying and exploiting peripheral systems receiving less security attention than flagship applications, including partner and supplier portals, mobile backends, employee applications, sales-support systems, legacy services, third-party integrations, and applications created across different business units.", "page": 2, "why": "Why peripheral systems are the priority"},
+        {"quote": "Inventory all internet-facing applications, including peripheral systems: partner and supplier portals, mobile backends, employee applications, sales-support systems, legacy services, third-party integrations, and applications created across different business units.", "page": 9, "why": "First recommended immediate action"},
+        {"quote": "Apply least privilege to multi-tenant application permissions and consent grants.", "page": 9, "why": "Identity hardening for multi-tenant apps"}
+      ],
+      "contradicting": [
+        {"quote": "Review every Microsoft 365 tenant where affected ConnectWise applications are currently or were previously installed or authorized, even if integration no longer in use; search by application ID rather than display name.", "page": 10, "why": "Some advice is specific to one incident, not general"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "mitigations", "attack-surface", "identity", "connectwise", "third-party-sourced"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Time from initial targeting to privileged access (some intrusions)", "value": "under three hours", "quote": "ARTEX significantly reduces the time required to chain attack techniques, with some intrusions progressing from initial targeting to privileged access in under three hours.", "page": 1},
+    {"statistic": "Individuals whose personal information was exfiltrated (South Korea campaign)", "value": "approximately 67,000", "quote": "financially motivated attacks against South Korean financial institutions resulting in exfiltration of personal information from approximately 67,000 individuals", "page": 1},
+    {"statistic": "Downstream tenants accessed (ConnectWise Cloud Backup)", "value": "more than 2,250", "quote": "and a supply chain compromise affecting ConnectWise Cloud Backup customers that enabled access to more than 2,250 downstream tenants.", "page": 1},
+    {"statistic": "Publicly exposed ARTEX console instances (early November 2026)", "value": "over 1,600", "quote": "As of early November 2026, researchers identified over 1,600 publicly exposed ARTEX console instances, with total deployments likely significantly higher when including systems behind firewalls or in private networks.", "page": 1},
+    {"statistic": "GitHub stars within 10 weeks of release", "value": "1,500-2,000 (estimated)", "quote": "ARTEX gained rapid adoption, reaching an estimated 1,500–2,000 GitHub stars within 10 weeks.", "page": 2}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "total deployments likely significantly higher when including systems behind firewalls or in private networks.", "page": 1},
+    {"quote": "The FBI recognizes that infrastructure used for malicious activity may be hosted on cloud or virtualized platforms where IP addresses can be dynamically or temporarily assigned.", "page": 6},
+    {"quote": "Individual indicators included in this document should always be evaluated in light of your complete information security situation.", "page": 13}
+  ],
+  "analyst_notes": "My judgement: this is a secondary compilation, not FBI casework. The FLASH never says the FBI investigated an incident; almost every factual claim carries a superscript to vendor reporting: sector spread (refs 1-5), under-three-hours speed (ref 2), South Korea campaign and 67,000 individuals (refs 6-8), ConnectWise 2,250 tenants (ref 2), repository removal and forks (refs 3, 10), 1,600 exposed consoles and GitHub stars (ref 4), model usage and Chinese-model dominance (refs 3, 6, 7, 9), overlooked attack surfaces (ref 1), supply chain via iOS distribution (ref 9), and every IOC row (CrowdStrike, Censys, Microsoft, Zscaler). Uncited are the 'Accelerated Multi-Target Operations' bullet, the TTP table rows (no per-row source or victim), and the forward-looking trust-mapping sentence in the supply chain bullet. Treat the FLASH as a useful single citation for the consolidated picture, but cite the originals for numbers. Note the ATT&CK ID 'T11558.003' on page 5 is a typo as printed, and reference 10 is dated only 'November 2026'. Reference list (page 12): 1 Akamai, 'What ARTEX Reveals About Overlooked Attack Surfaces', 23 Oct 2026; 2 Microsoft Security Research and Microsoft Threat Intelligence, 'AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise', 21 Oct 2026; 3 Google Threat Intelligence Group, 'ARTEX and Friends: Enter Agentic Offensive Frameworks', 30 Oct 2026; 4 Censys, 'ARTEX: Agentic Asbestos', 5 Nov 2026; 5 Google Threat Intelligence Group and Mandiant, 'ARTEX and Friends ... Defensive Strategies from Mandiant Consulting', 30 Oct 2026; 6 CrowdStrike, 'Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance', 7 Oct 2026; 7 Zscaler ThreatLabz, 'Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions', 14 Oct 2026; 8 CERT-EU, 'From Penetration Testing to Cyber Threat: Beware of ARTEX', 5 Nov 2026; 9 Check Point Research, 'Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns', 5 Nov 2026; 10 Microsoft Threat Intelligence, 'ARTEX abuse expands as cybercriminals target financial sector', November 2026; 11 Akamai, 'What ARTEX Reveals About Overlooked Attack Surfaces - API Security Implications', 23 Oct 2026. The FLASH uses 'super intelligence (SI)' for LLM agents, which is its own terminology.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX is an open-source, large language model (LLM)-driven agentic platform that threat actors have weaponized to automate multiple phases of cyber intrusions at machine speed, from reconnaissance through data exfiltration.", "page": 1},
+    {"quote": "ARTEX excels at identifying and exploiting peripheral systems receiving less security attention than flagship applications", "page": 2},
+    {"quote": "Autonomous agents can systematically map trust relationships between organizations.", "page": 2},
+    {"quote": "small threat groups can run concurrent intrusion campaigns at a scale previously unavailable to them.", "page": 2}
+  ]
+}

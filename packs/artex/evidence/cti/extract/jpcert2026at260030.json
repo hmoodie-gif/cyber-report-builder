@@ -1,0 +1,164 @@
+{
+  "citekey": "jpcert2026at260030",
+  "short_name": "JPCERT/CC alert AT-2026-0030: serial intrusions at Japanese organisations (2026, Japanese)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.jpcert.or.jp/at/2026/at260030.html",
+  "file_md": "jpcert2026at260030.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-10-08",
+  "title": "直近で相次いでいる国内組織における不正アクセスに関する注意喚起",
+  "publisher": "JPCERT/CC (JPCERT Coordination Center)",
+  "authors": [],
+  "published": "2026-10-08",
+  "published_page": "not stated",
+  "report_type": "guidance",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "JPCERT/CC warns that a run of intrusions at Japanese organisations around September 2026 involves several attack patterns, and its 23 October update adds attempts using the AI penetration-testing platforms Cairn, CyberStrikeAI and ARTEX.",
+  "summary": "JPCERT/CC issued this alert on 8 October 2026 about a wave of unauthorised access incidents at Japanese organisations around September 2026 that led to large leaks of personal information. It says its information is limited and fragmentary, and that the alert covers an attack type separate from routine ransomware. It lists five patterns: Case A, scanning for many known vulnerabilities and misconfigurations; Case B, unauthorised operations through APIs, including analysis of public smartphone apps to find endpoints and keys; Case C, a Metabase SQL injection (CVE-2026-72898); Case D, WAR/JSP web shells on application servers; and, added on 23 October, Case E, attack attempts using AI-driven penetration-testing platforms (Cairn, CyberStrikeAI and ARTEX), including attempts against internet-facing WSUS servers. For each case it publishes source IP addresses, user agents and TLS fingerprints to check logs against. It recommends API rate limiting, access control and token hygiene, plus general measures such as patching, geographic restriction, reviewing lateral movement defences and removing unneeded public exposure. It stresses that internal systems such as BI tools and staff management systems are also being hit.",
+  "period_covered": "Late August to October 2026 (attack infrastructure dates range from 28 August to 20 October 2026)",
+  "sectors": ["not stated (Japanese organisations generally)"],
+  "regions": ["Japan"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "Cairn", "sections": ["2"]},
+    {"name": "CyberStrikeAI", "sections": ["2"]},
+    {"name": "ARTEX", "sections": ["2"]},
+    {"name": "WAR/JSP simple web shell", "sections": ["2"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2026-72898 (Metabase SQL injection)", "sections": ["2"]}
+  ],
+  "protocols_technologies": ["Metabase", "WSUS", "smartphone app APIs", "NoSQL", "WAR/JSP application servers", "Tor exit nodes", "residential proxies", "JA3/JA4 TLS fingerprints"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "0", "section": "Lead"},
+    {"pages": "1", "section": "I. 概要"},
+    {"pages": "2", "section": "II. 確認されている攻撃手法や攻撃の痕跡"},
+    {"pages": "3", "section": "III. 対策"},
+    {"pages": "4", "section": "IV. 参考情報"},
+    {"pages": "5", "section": "V. 調査依頼、情報提供等"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Since the 23 October update, JPCERT/CC reports attack attempts that abuse the AI penetration-testing platforms Cairn, CyberStrikeAI and ARTEX (Case E), mainly against internet-facing web applications.",
+      "detail": "The alert says these tools were used to probe for many vulnerabilities and for management weaknesses such as stolen configuration and backup files, and the activity included attempts against internet-facing WSUS servers. Nine source IP addresses are listed, several with observation date ranges between late September and 20 October 2026. The alert does not say which of the three tools used which address, how the tools were identified, or whether any attempt succeeded.",
+      "section": "II. 確認されている攻撃手法や攻撃の痕跡",
+      "sections": ["2"],
+      "report_confidence": "stated as confirmed (確認されています); no confidence wording",
+      "supporting": [
+        {"quote": "CairnやCyberStrikeAI、ARTEXなどのAIを用いたペネトレーションテスト基盤を悪用した攻撃試行が確認されています。", "section": "2", "why": "EN: Attack attempts abusing AI-driven penetration-testing platforms such as Cairn, CyberStrikeAI and ARTEX have been confirmed. Names the three AI platforms."},
+        {"quote": "その中には、インターネットに公開されたWSUSサーバーを標的とした攻撃試行も含まれています。", "section": "2", "why": "EN: These attempts include attacks aimed at internet-facing WSUS servers. Only named product target in Case E."}
+      ],
+      "contradicting": [
+        {"quote": "※下記IPアドレスは調査時点では正規利用されている可能性もあります。", "section": "2", "why": "EN: The listed IP addresses may be in legitimate use at the time of investigation. Warns against treating the addresses as pure attacker infrastructure."}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["cairn", "cyberstrikeai", "artex", "ai-pentest-platform", "wsus", "exposure", "ioc", "japan", "outcomes"]
+    },
+    {
+      "id": "F2",
+      "finding": "JPCERT/CC says the wave is not one shared vulnerability: Case A is per-target scanning for known vulnerabilities and misconfigurations, with no single common flaw exploited.",
+      "detail": "Attackers appear to scan each target for many known weaknesses and to try exploiting them, or to abuse poor device management such as stealing configuration and backup files. This is the same behaviour the alert later attributes to the AI platforms in Case E. One suspicious source address is given for Case A, seen around 7 October.",
+      "section": "II. 確認されている攻撃手法や攻撃の痕跡",
+      "sections": ["2"],
+      "report_confidence": "ている可能性があります (there is a possibility that)",
+      "supporting": [
+        {"quote": "一連の攻撃については、一つの共通するソフトウェアの脆弱性を悪用しているのではなく、標的ごとにさまざまな既知の脆弱性有無についてスキャンし、脆弱性を探索して悪用を試行したり、", "section": "2", "why": "EN: The attacks do not exploit one common vulnerability but scan each target for various known vulnerabilities and try to exploit them. Defines Case A."}
+      ],
+      "contradicting": [
+        {"quote": "※本項の情報は、JPCERT/CCに寄せられた情報などに基づくものです。すべての事案で同一の攻撃手法が使用されていることを示すものではありません。", "section": "2", "why": "EN: This information comes from reports to JPCERT/CC and does not mean every incident used the same method. Limits how far the cases generalise."}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["initial-access", "scanning", "known-vulnerabilities", "misconfiguration", "japan"]
+    },
+    {
+      "id": "F3",
+      "finding": "Case B describes unauthorised API operations: attackers analyse public smartphone apps to find API endpoints and keys, then attack internal APIs that screen operation cannot reach, or use API keys stolen from other compromised systems.",
+      "detail": "Reported actions include changing user privileges, creating rogue accounts, probing authentication responses with and without headers or with malformed tokens, and blind NoSQL injection to find account details. The alert lists suspicious addresses with date ranges (from 28 August to 9 October 2026), notes Tor exit nodes and residential proxies used to evade IP restrictions, and gives example user agents and TLS fingerprints (JA4 and JA3). It warns the JA4 value matches a common Python HTTP client and cannot identify attackers alone.",
+      "section": "II. 確認されている攻撃手法や攻撃の痕跡",
+      "sections": ["2"],
+      "report_confidence": "multiple reports received (複数の報告を受けています); no confidence wording",
+      "supporting": [
+        {"quote": "（a）一般公開しているスマートフォンアプリを解析しAPIのエンドポイントやキーを特定する", "section": "2", "why": "EN: (a) Analyse a publicly released smartphone app to identify API endpoints and keys. First step of the Case B chain."},
+        {"quote": "NoSQLインジェクションによるブラインド探索によってアカウント情報を特定する", "section": "2", "why": "EN: Identify account information through blind probing using NoSQL injection. One of the internal-API attack methods."},
+        {"quote": "※下記IPアドレス以外にも、IPアドレス制限の回避やアクセスの多重化を目的としてTor出口ノードやレジデンシャルプロキシ経由でのアクセスを確認しています。", "section": "2", "why": "EN: Beyond the listed IPs, access via Tor exit nodes and residential proxies to evade IP limits and multiplex access has been seen. Evasion tradecraft."}
+      ],
+      "contradicting": [
+        {"quote": "※上記のJA4は一般的なPythonのHTTPクライアントと同じであり、単独では識別に使えません。他と組み合わせて調査に活用ください。", "section": "2", "why": "EN: The JA4 above matches a common Python HTTP client and cannot identify attackers alone; combine it with other indicators. Limits the fingerprint's value."}
+      ],
+      "evidence_status": "supported",
+      "tags": ["api-abuse", "mobile-app", "nosql-injection", "tor", "residential-proxy", "ja4", "ioc", "japan"]
+    },
+    {
+      "id": "F4",
+      "finding": "Two further patterns are listed: Case C exploits the Metabase SQL injection CVE-2026-72898 through unauthorised API requests, and Case D plants WAR files whose JSP content acts as a simple web shell on application servers reachable from public web servers.",
+      "detail": "For Case C, JPCERT/CC points to its earlier alert of 14 August 2026 (AT-2026-0023) and lists three suspicious addresses used from early August to early September. For Case D, the shell runs shell commands taken from a query parameter, and one address repeatedly made GET and POST requests to it around September.",
+      "section": "II. 確認されている攻撃手法や攻撃の痕跡",
+      "sections": ["2"],
+      "report_confidence": "stated as confirmed (確認しています); no confidence wording",
+      "supporting": [
+        {"quote": "本脆弱性も、APIへの不正なリクエストを通じて悪用されるものです。", "section": "2", "why": "EN: This vulnerability is also exploited through unauthorised requests to the API. Ties Metabase to the API theme."},
+        {"quote": "公開Webサーバーからアクセス可能なアプリケーションサーバー上にWARファイル（.war）が設置される事案を確認しています。", "section": "2", "why": "EN: Incidents have been confirmed where a WAR file is placed on an application server reachable from a public web server. Case D delivery."},
+        {"quote": "Webシェルは特定のクエリパラメーターを取得しシェルコマンドとして実行する機能を持ちます。", "section": "2", "why": "EN: The web shell takes a specific query parameter and runs it as a shell command. How the shell works."}
+      ],
+      "contradicting": [
+        {"quote": "※下記IPアドレスは8月上旬から9月上旬までの間に悪用されていたものです。調査時点では正規利用されている可能性もあります。", "section": "2", "why": "EN: These addresses were abused from early August to early September and may be in legitimate use at investigation time. Time-bound indicators."}
+      ],
+      "evidence_status": "supported",
+      "tags": ["metabase", "cve-2026-72898", "web-shell", "war-jsp", "initial-access", "ioc", "japan"]
+    },
+    {
+      "id": "F5",
+      "finding": "JPCERT/CC recommends API-focused controls (rate limits, per-endpoint access control, least-privilege and expiring tokens, fast revocation) plus general measures including patching, geographic restriction, lateral-movement review, detection review and removing unneeded public exposure.",
+      "detail": "The general measures also cover customer-facing secondary-harm warnings such as multi-factor authentication, taking down unnecessary admin functions from the internet, and deleting data past its retention period. The alert refers readers to OWASP guidance for API detail and says internal systems such as BI tools and staff systems need the same checks.",
+      "section": "III. 対策",
+      "sections": ["3", "1"],
+      "report_confidence": "recommendation (推奨します)",
+      "supporting": [
+        {"quote": "APIへのアクセスには単位時間あたりのリクエスト件数を制限し、短時間に繰り返されるアクセスや大量実行を防止する", "section": "3", "why": "EN: Limit requests per unit time to the API to stop repeated or bulk access. First listed API control."},
+        {"quote": "非公開APIを含む各APIエンドポイントでアクセス制御を実施し、許可された利用者やHTTPメソッドからのアクセスのみを受け付ける", "section": "3", "why": "EN: Apply access control on every API endpoint, including private ones, accepting only permitted users and HTTP methods. Targets hidden-API abuse."},
+        {"quote": "APIトークンには適切な有効期限を設定し、長期間有効なトークンの使用を避ける", "section": "3", "why": "EN: Set suitable expiry on API tokens and avoid long-lived tokens. Token hygiene control."},
+        {"quote": "業務上必要のないサービスや機能（管理機能など）がインターネットに公開されている場合、公開を停止する", "section": "3", "why": "EN: Stop exposing services or functions not needed for business, such as admin features, to the internet. Exposure reduction."}
+      ],
+      "contradicting": [
+        {"quote": "繰り返しになりますが、管理・運用側で不特定多数の利用者からのアクセスを想定していないシステム（従業員向け、BIツールなど）が被害に遭うケースもあります。", "section": "3", "why": "EN: Systems not meant for public access, such as staff-facing and BI tools, have also been hit. Controls cannot be limited to public apps."}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["mitigation", "api-security", "rate-limiting", "token-hygiene", "exposure", "detection", "japan"]
+    },
+    {
+      "id": "F6",
+      "finding": "JPCERT/CC states its technical information is limited and fragmentary, covers an attack type separate from routine ransomware, and was revised on 9 and 23 October 2026 as new details emerged.",
+      "detail": "The alert gives no victim count, no actor attribution, no data-loss figures and no success rate for any case. The 23 October revision added Case E, added Case B indicators, and reorganised Section II. The page also lists related third-party reports, including one on AI-agent attacks, without summarising them.",
+      "section": "I. 概要 / 改訂履歴",
+      "sections": ["1", "5"],
+      "report_confidence": "limited and fragmentary information (限定的かつ断片的)",
+      "supporting": [
+        {"quote": "複数の製品やサービスで被害が発生している中、技術的な情報の共有が不足しており、把握している情報は限定的かつ断片的であるものの、攻撃被害の拡大等の状況に鑑み、下記のとおり注意を促す次第です。", "section": "1", "why": "EN: Damage is occurring across several products and services; technical sharing is lacking and what we know is limited and fragmentary, but we are issuing this warning. States the source's own limits."},
+        {"quote": "「ケースE：AIを用いたペネトレーションテスト基盤を悪用した攻撃試行」を追加", "section": "1", "why": "EN: Added 'Case E: attack attempts abusing AI-driven penetration-testing platforms'. Dates the AI platform content to the 23 October update."},
+        {"quote": "2026-10-23 「I. 概要」「II. 確認されている攻撃手法や攻撃の痕跡」「IV. 参考情報」に情報を追記", "section": "5", "why": "EN: 2026-10-23: information added to Sections I, II and IV. Revision history entry for the Case E update."}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["limitations", "revision-history", "ai-pentest-platform", "japan", "data-leak"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "AI penetration-testing platforms named (Case E)", "value": "3 (Cairn, CyberStrikeAI, ARTEX)", "quote": "CairnやCyberStrikeAI、ARTEXなどのAIを用いたペネトレーションテスト基盤を悪用した攻撃試行が確認されています。", "section": "2"},
+    {"statistic": "Suspicious source addresses listed for Case E", "value": "9 addresses (observation dates 23 September to 20 October 2026 where given; table lines not quoted)", "quote": "なお、現時点までに次の不審なアクセス元IPアドレスが確認されています。", "section": "2"},
+    {"statistic": "Alert revision dates", "value": "8 Oct (published), 9 Oct, 23 Oct 2026", "quote": "2026-10-09 「I. 概要」「II. 確認されている攻撃手法や攻撃の痕跡」に情報を追記", "section": "5"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "複数の製品やサービスで被害が発生している中、技術的な情報の共有が不足しており、把握している情報は限定的かつ断片的であるものの、攻撃被害の拡大等の状況に鑑み、下記のとおり注意を促す次第です。", "section": "1"},
+    {"quote": "※本項の情報は、JPCERT/CCに寄せられた情報などに基づくものです。すべての事案で同一の攻撃手法が使用されていることを示すものではありません。", "section": "2"},
+    {"quote": "※括弧内に記載の日付は確認されている攻撃の観測日または攻撃インフラの稼働が推定される日付（JST）です。なお、当該期間以外でも攻撃が試行されている可能性があります。", "section": "2"}
+  ],
+  "analyst_notes": "My judgement: This is a national CERT alert built from incident reports, so it gives breadth (five patterns, indicators, controls) but no victim numbers, no actor attribution and no outcomes per case. The AI platform content is a single short paragraph plus nine addresses; it names Cairn, CyberStrikeAI and ARTEX together without saying which address belongs to which tool or how the tools were identified, so the AI cases should not be read as proven to cause the data leaks. The alert does not say that Cases A to D were AI-driven, although Case A's behaviour matches Case E's description. Published date and update date are both printed in the text (2026-10-08 and 2026-10-23); the conversion dropped the IP address tables' formatting but the lines appear intact, with indicator addresses escaped as defanged text.",
+  "quotes_worth_keeping": [
+    {"quote": "CairnやCyberStrikeAI、ARTEXなどのAIを用いたペネトレーションテスト基盤を悪用した攻撃試行が確認されています。", "section": "2"},
+    {"quote": "一連の攻撃については、一つの共通するソフトウェアの脆弱性を悪用しているのではなく、標的ごとにさまざまな既知の脆弱性有無についてスキャンし、脆弱性を探索して悪用を試行したり、", "section": "2"}
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "id": "base",
+  "design": "console",
+  "runtime": true,
+  "title": "Report builder",
+  "pageTitle": "Report Builder Base",
+  "subtitle": "Base template",
+  "storage": "rb-base",
+  "exportSlug": "report",
+  "idPattern": "\\b[A-Z]{1,4}-\\d{1,4}\\b",
+  "unknownRefHint": "Not a card in this builder",
+  "citedByTitle": "Referenced by",
+  "quoteCite": "card",
+  "frameworkExpand": "^report shape",
+  "types": [
+    {
+      "k": "incident",
+      "label": "Incident",
+      "colour": "#F86F84",
+      "tint": true,
+      "role": "incident"
+    },
+    {
+      "k": "finding",
+      "label": "Finding",
+      "colour": "#FB923C",
+      "role": "finding"
+    },
+    {
+      "k": "analysis",
+      "label": "Analysis",
+      "colour": "#92E6FB",
+      "role": "analysis"
+    },
+    {
+      "k": "source",
+      "label": "Source",
+      "colour": "#B985FF",
+      "role": "source"
+    },
+    {
+      "k": "limit",
+      "label": "Limit",
+      "colour": "#E3F26D",
+      "role": "limit"
+    },
+    {
+      "k": "module",
+      "label": "Module",
+      "colour": "#5EEAD4",
+      "role": "entity"
+    },
+    {
+      "k": "conflict",
+      "label": "Conflict",
+      "colour": "#F472B6",
+      "role": "limit",
+      "glyph": "diamond"
+    },
+    {
+      "k": "vuln",
+      "label": "Vulnerability",
+      "colour": "#8C9EFF",
+      "role": "vulnerability"
+    }
+  ],
+  "filters": [],
+  "tabs": []
+}

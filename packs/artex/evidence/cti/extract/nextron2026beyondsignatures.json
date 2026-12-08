@@ -1,0 +1,161 @@
+{
+  "citekey": "nextron2026beyondsignatures",
+  "short_name": "Nextron: Beyond framework signatures (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.nextron-systems.com/2026/10/29/beyond-framework-signatures-understanding-ai-driven-intrusions/",
+  "file_md": "nextron2026beyondsignatures.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-29",
+  "title": "Beyond Framework Signatures: Understanding AI-Driven Intrusions",
+  "publisher": "Nextron Systems",
+  "authors": ["Florian Roth"],
+  "published": "2026-10-29",
+  "published_page": "not stated",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Nextron argues that agentic attack frameworks such as ARTEX and Cairn leave only a small detectable footprint of their own, make behaviour a weaker actor fingerprint, and speed attacks up, so post-compromise artefact hunting matters more.",
+  "summary": "Bottom line: Nextron says detecting ARTEX itself is a small part of the problem. ARTEX and Cairn run on the attacker's side and automate decisions during an intrusion (picking tools, reading results, choosing the next step); what reaches the victim is ordinary activity such as commands, scripts, webshells and payloads. Because the model, prompts, skills and tools are all swappable, two ARTEX operators can produce very different intrusions and different frameworks can produce the same one. The author expects behaviour generated during an intrusion to become a less dependable actor fingerprint on its own, with infrastructure, targeting, custom tooling and operational mistakes still mattering for linking activity. Nextron has written eight detection rules for implementation traces (default binary filename, HTTP client identifiers from ARTEX and the underlying Norma agent engine, executable and Docker configuration markers), and notes Norma is neither exclusive to ARTEX nor malicious. Agents can be noisy yet still progress before defenders respond. The article examined a Global Edition fork of ARTEX. It names no actors, victims, dates of intrusions or models used.",
+  "period_covered": "not stated",
+  "sectors": [],
+  "regions": [],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "5", "8"]},
+    {"name": "ARTEX Global Edition (fork)", "sections": ["2"]},
+    {"name": "Cairn", "sections": ["1", "2", "3", "8"]},
+    {"name": "Norma", "sections": ["5"]},
+    {"name": "THOR", "sections": ["8"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["LLM-driven multi-agent frameworks", "HTTP user agents / client identifiers", "proxy logs", "Docker / container configuration", "web interface", "webshells"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "Beyond Framework Signatures: Understanding AI-Driven Intrusions"},
+    {"pages": "2", "section": "What are ARTEX and Cairn?"},
+    {"pages": "3", "section": "The framework is not the payload"},
+    {"pages": "4", "section": "The attribution problem"},
+    {"pages": "5", "section": "The small implementation footprint we can detect"},
+    {"pages": "6", "section": "Noisy attacks can still succeed"},
+    {"pages": "7", "section": "Why I expect the near future to get worse first"},
+    {"pages": "8", "section": "What this means for post-compromise detection"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "ARTEX and Cairn are not payloads: they run on the attacker's side and automate attacker decisions, while what reaches the victim is ordinary activity.",
+      "detail": "The frameworks investigate targets, choose tools, interpret results and decide next steps; victims see requests, commands, scripts, payloads and system changes. Nextron frames the main shift as delegation of intrusion decisions to software.",
+      "section": "The framework is not the payload",
+      "sections": ["1", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "They automate parts of the attacker’s work: investigating a target, choosing tools, interpreting results and deciding how to continue.", "section": "1", "why": "Defines the frameworks' role as automating attacker decisions"},
+        {"quote": "In this setup, the framework runs on the attacker’s side. What reaches the victim is the resulting activity: requests, commands, scripts, payloads and changes to the system.", "section": "3", "why": "Framework sits with attacker; victim sees only resulting activity"},
+        {"quote": "A webshell does not become an ARTEX-specific artifact because an ARTEX agent chose to deploy it. The relevant implementation is still the webshell itself.", "section": "3", "why": "Deployed artefacts are not ARTEX-specific"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["tool-architecture", "agentic-ai", "detection"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX is an open-source autonomous penetration-testing system built around multiple LLM-driven agents, with a planner/worker split and an operator web interface; Nextron examined a Global Edition fork.",
+      "detail": "A planner picks avenues, worker agents test them with real tools, results feed the next planning round; operators set objectives and give guidance via a web UI, and the system supports reusable skills and external tools. Cairn is described separately as a general-purpose state-space search engine with shared Facts, Intents and Hints.",
+      "section": "What are ARTEX and Cairn?",
+      "sections": ["2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an open-source autonomous penetration-testing system built around multiple LLM-driven agents.", "section": "2", "why": "Core description of ARTEX"},
+        {"quote": "It separates planning from execution: a planner identifies promising avenues, worker agents investigate them with real tools, and their results feed back into the next round of planning.", "section": "2", "why": "Planner/worker architecture"},
+        {"quote": "The Global Edition repository examined for this article is a fork of the original ARTEX project.", "section": "2", "why": "Identifies which ARTEX variant Nextron analysed"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tool-architecture", "artex", "fork", "agentic-ai"]
+    },
+    {
+      "id": "F3",
+      "finding": "Because models, prompts, skills and tools are interchangeable, behaviour generated during an intrusion is expected to become a less dependable actor fingerprint on its own.",
+      "detail": "Two ARTEX operators can produce very different intrusions, different frameworks can produce the same commands and malware, unrelated actors may follow similar paths, and one actor may become harder to link after a configuration change. Infrastructure, targeting, custom tooling and operational mistakes still matter.",
+      "section": "The attribution problem",
+      "sections": ["3", "4"],
+      "report_confidence": "author's expectation, no formal confidence level ('My expectation is that...'; 'could')",
+      "supporting": [
+        {"quote": "This means that two operators using ARTEX can produce very different intrusions, while operators using different frameworks can execute the same commands and deploy the same malware.", "section": "3", "why": "Tool use and behaviour decouple from operator"},
+        {"quote": "But a sequence of commands selected by an agent may tell us more about a shared skill, the available tools or the model’s preferred approach than about the person directing it.", "section": "4", "why": "Agent-chosen commands reflect skills/model, not the person"},
+        {"quote": "My expectation is that the behavior generated during an intrusion will become a less dependable actor fingerprint on its own.", "section": "4", "why": "Author's stated expectation on attribution"}
+      ],
+      "contradicting": [
+        {"quote": "Conversely, activity from the same actor could become harder to link after a configuration change. Infrastructure, targeting, custom tooling and operational mistakes still matter.", "section": "4", "why": "Other clustering signals remain useful; claim limited to behaviour 'on its own'"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["attribution", "grouping", "clustering", "agentic-ai"]
+    },
+    {
+      "id": "F4",
+      "finding": "ARTEX leaves a small, detectable implementation footprint, and Nextron has written eight rules for it, including for the underlying Norma agent engine, which is neither exclusive to ARTEX nor malicious.",
+      "detail": "Traces include the default build filename, HTTP client identifiers from enrichment and self-update components (proxy logs), executable implementation markers and Docker deployment configuration markers. Nextron stresses these do not define the wider attack.",
+      "section": "The small implementation footprint we can detect",
+      "sections": ["1", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Predefined HTTP tools may use characteristic client identifiers, and the framework’s own executable and configuration files contain implementation markers.", "section": "5", "why": "Types of ARTEX implementation traces"},
+        {"quote": "At Nextron, we have written the following rules. Some address HTTP traces in logs; others identify files belonging to the framework on a machine where it is present.", "section": "5", "why": "Nextron's rule coverage: logs and on-disk files"},
+        {"quote": "Norma, which appears in several entries, is the underlying general-purpose agent engine. It is neither exclusive to ARTEX nor malicious on its own.", "section": "5", "why": "Norma hits are not ARTEX-specific or malicious"}
+      ],
+      "contradicting": [
+        {"quote": "We have found a few implementation fingerprints and written rules for them. Those are useful, but they are a small part of the story.", "section": "1", "why": "Author limits the value of framework-level rules"},
+        {"quote": "These are concrete detection opportunities, even though they do not define the wider attack.", "section": "5", "why": "Rules detect the framework, not the intrusion"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["detection", "detection-rules", "user-agent", "norma", "artex"]
+    },
+    {
+      "id": "F5",
+      "finding": "Agent-driven attacks can be loud and trigger valid detections yet still make progress before defenders respond, because the agent keeps trying alternatives without waiting for a human.",
+      "detail": "Agents start with familiar, generic techniques and switch tools, scripts or routes on failure; while an analyst triages the first alert, the agent may already have moved on.",
+      "section": "Noisy attacks can still succeed",
+      "sections": ["6"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "An agent can begin with a familiar, generic technique and try alternatives when it encounters a problem.", "section": "6", "why": "Describes agent retry behaviour"},
+        {"quote": "But recognizable activity does not guarantee timely intervention. While an analyst reviews an alert from the first failed attempt, the agent can already be working through alternatives.", "section": "6", "why": "Speed outpaces analyst triage"},
+        {"quote": "An attack can therefore be loud, trigger valid detections and still make progress before the organization responds.", "section": "6", "why": "Core claim about noisy but effective attacks"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["speed", "autonomy", "detection", "agentic-ai"]
+    },
+    {
+      "id": "F6",
+      "finding": "Defenders should focus on what the attack left behind: reused infrastructure, loaders, webshells, naming conventions and generic compromise artefacts, without needing to identify the model or prompt.",
+      "detail": "Nextron positions THOR compromise assessments as the response, arguing faster attacks make post-compromise investigation more important. The article also expects the near future to get worse first, as attackers adopt better models faster than defenders fix legacy software.",
+      "section": "What this means for post-compromise detection",
+      "sections": ["7", "8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "A campaign may reuse infrastructure, a particular loader, a webshell or a naming convention. Those details can support detection and investigation without being properties of ARTEX or Cairn.", "section": "8", "why": "Campaign-level artefacts, not framework, support linking"},
+        {"quote": "We do not need to identify the model or prompt before recognizing a malicious artifact. Faster attacks make that investigation more important, not less.", "section": "8", "why": "Artefact detection independent of model or prompt"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["post-compromise", "detection", "thor", "vendor-product"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Nextron detection rules for ARTEX/Norma", "value": "8 rules listed in table", "quote": "At Nextron, we have written the following rules. Some address HTTP traces in logs; others identify files belonging to the framework on a machine where it is present.", "section": "5"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "We have found a few implementation fingerprints and written rules for them. Those are useful, but they are a small part of the story.", "section": "1"},
+    {"quote": "These are concrete detection opportunities, even though they do not define the wider attack.", "section": "5"}
+  ],
+  "analyst_notes": "My judgement: this is a primary but analytical piece; Nextron's own contribution is the ARTEX/Norma detection rules and the observation that it examined a Global Edition fork, while everything else is the author's argument rather than case evidence. It relays nothing from other vendors and names no actors, victims, intrusion dates, models or harnesses, so it cannot place any operator in a cluster or overlap with other vendors' tracking names. Its value for the grouping assessment is as a caution: shared ARTEX tooling and agent-chosen command sequences should not be treated as linking evidence by themselves, and grouping should rest on infrastructure, targeting, custom tooling and operational mistakes. The vendor promotes THOR, and rule contents (filenames, user-agent strings) are not disclosed.",
+  "quotes_worth_keeping": [
+    {"quote": "Agentic frameworks extend that problem to decisions that previously reflected more of the human operator’s experience and habits.", "section": "4"},
+    {"quote": "Unrelated actors could end up following similar paths because their agents work from similar instructions.", "section": "4"},
+    {"quote": "Its developers describe it as a state-space search engine: given a starting point and a goal, it explores possible paths between them, with penetration testing as one application.", "section": "2"},
+    {"quote": "I also expect increasingly capable models on affordable hardware to make these workflows accessible to more operators.", "section": "7"},
+    {"quote": "An agent does not need to develop a novel exploit to make progress through those weaknesses.", "section": "7"}
+  ]
+}

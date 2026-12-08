@@ -1,0 +1,17 @@
+name: Feedback
+description: Your experience of using Report Builder, answering the questions in REQUESTED-FEEDBACK.md.
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for trying Report Builder. The ten questions are in [REQUESTED-FEEDBACK.md](https://github.com/hmoodie-gif/report-builder/blob/main/REQUESTED-FEEDBACK.md). Answer any you can, by number. Please leave out private report text and evidence.
+  - type: textarea
+    id: answers
+    attributes:
+      label: Your answers
+      description: Number each answer to match its question. Short answers are fine.
+      placeholder: |
+        1. Installing:
+        2. The example report:
+    validations:
+      required: true

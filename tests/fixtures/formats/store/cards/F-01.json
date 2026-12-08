@@ -1,0 +1,24 @@
+{
+ "id": "F-01",
+ "type": "finding",
+ "title": "Edge devices first",
+ "ord": 1,
+ "body": "What it shows.",
+ "bodyFormat": "md",
+ "quote": "Quoted words.",
+ "source": "Publisher, Title, 2026",
+ "loc": "p. 3",
+ "citation": "[pub2026, p. 3]",
+ "links": [
+  {
+   "url": "https://example.test/a",
+   "label": "Publisher"
+  }
+ ],
+ "facts": [
+  [
+   "When",
+   "2026"
+  ]
+ ]
+}

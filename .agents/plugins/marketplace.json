@@ -1,0 +1,12 @@
+{
+  "name": "tia-report-builder",
+  "interface": {"displayName": "Report Builder"},
+  "plugins": [
+    {
+      "name": "tia-report-builder",
+      "source": {"source": "local", "path": "./openai-plugin"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

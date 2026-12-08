@@ -1,0 +1,219 @@
+{
+  "citekey": "checkpoint2026artexcybercrime",
+  "short_name": "Check Point: ARTEX cybercrime campaigns (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+  "file_md": "checkpoint2026artexcybercrime.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-11-05",
+  "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+  "publisher": "Check Point Research",
+  "authors": [],
+  "published": "2026-11-05",
+  "published_page": "1.1",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Check Point found about 1,600 live internet-exposed ARTEX panels and, from 10 misconfigured databases, showed operators running almost fully autonomous, financially motivated campaigns mostly on Chinese models, with three infrastructure clusters it ties to the same operators with high confidence.",
+  "summary": "Bottom line: ARTEX is being run at scale by opportunistic, financially motivated criminals who set a goal and then leave the agents to work almost entirely on their own. Check Point Research found 2,557 systems that host or hosted ARTEX panels, 1,608 of them live, mostly in the US, Hong Kong and China. Ten instances exposed their full database, which let Check Point see operator prompts, models and agent actions. Chinese models dominated, led by the Deepseek Flash family; guardrails were hit only on Anthropic's Opus 5.5, after which the actor switched to Chinese models. Three campaigns are described: theft of iOS .p12 signing certificates from grey-market signing shops (over 300 taken, three usable), a cryptocurrency theft effort that moved no money and included hallucinated successes plus a real S3 supply chain write, and theft of about 190,000 game-account credentials (about 6,000 estimated valid). Operators mostly just asked for progress. Check Point also clusters ARTEX servers by version tag, ASN and co-hosted services into three groups it believes with high confidence share operators, while warning a shared tag is only a clustering hint. No actor names are given.",
+  "period_covered": "ARTEX operator activity and infrastructure observed to early November 2026; named campaign dates include 14-29 October 2026",
+  "sectors": ["iOS code-signing shops (grey market)", "cryptocurrency payment infrastructure", "gambling sites", "OTC crypto desks and custody backends", "mobile gaming account shops (grey market)", "finance (South Korean banks, relayed)"],
+  "regions": ["China", "United States", "Hong Kong", "Thailand", "South Korea"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1.1", "1.2", "1.3", "1.5", "1.7", "1.8", "1.9"]},
+    {"name": "CyberStrike", "sections": ["1.2"]},
+    {"name": "Cairn", "sections": ["1.2"]},
+    {"name": "PentAGI", "sections": ["1.2"]}
+  ],
+  "vulnerabilities": [
+    {"id": "Hardcoded administrator passwords in SPA JavaScript bundles", "sections": ["1.4", "1.8"]},
+    {"id": "Missing authentication on Web APIs", "sections": ["1.4"]},
+    {"id": "Remote Code Execution (RCE) through command injection", "sections": ["1.4"]},
+    {"id": "Insecure Direct Object References (IDOR)", "sections": ["1.4"]},
+    {"id": "Weak administrative credentials", "sections": ["1.4"]},
+    {"id": "RCE through Server Side Template Injection (SSTI)", "sections": ["1.4"]},
+    {"id": "Unauthenticated web API leaking AWS S3 credentials", "sections": ["1.6"]},
+    {"id": "Plaintext credential file stored unprotected in web root", "sections": ["1.7", "1.8"]}
+  ],
+  "protocols_technologies": ["large language models (LLMs)", "Deepseek v4.1 Flash", "DeepSeek-V4.1-Flash", "Deepseek v4 Pro", "Kimi K3.1 Pro", "GLM (named in operator prompt)", "Anthropic Opus 5.5", "residential proxies", "WAF", ".p12 code signing certificates", ".mobileprovision In-House profiles", "Apple OCSP", "USDT", "TRON wallet", "AWS S3", "iOS IPA / manifest.plist", "QQ-Connect access_token", "APK", "Docker", "Git"],
+  "attack_techniques": [
+    {"id": "", "name": "Remote Code Execution (RCE)", "sections": ["1.1", "1.4", "1.9"]},
+    {"id": "", "name": "supply chain attacks", "sections": ["1.1", "1.6", "1.9"]},
+    {"id": "", "name": "privilege escalation", "sections": ["1.4"]},
+    {"id": "", "name": "Denial-of-Service (DoS) attacks", "sections": ["1.3"]},
+    {"id": "", "name": "residential proxies", "sections": ["1.3"]},
+    {"id": "", "name": "reverse engineering various related APKs", "sections": ["1.7"]}
+  ],
+  "section_map": [
+    {"pages": "1.1", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns"},
+    {"pages": "1.2", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 2)"},
+    {"pages": "1.3", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 3)"},
+    {"pages": "1.4", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 4)"},
+    {"pages": "1.5", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 5)"},
+    {"pages": "1.6", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 6)"},
+    {"pages": "1.7", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 7)"},
+    {"pages": "1.8", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 8)"},
+    {"pages": "1.9", "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (part 9)"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Check Point Research found 2,557 systems hosting or having hosted ARTEX panels, with 1,608 live and publicly available, mostly in the US, Hong Kong and China.",
+      "detail": "Live servers were geolocated to the US (882, 54%), Hong Kong (295, 18%) and China (103, 6%); Check Point notes many more instances sit behind firewalls or in local networks. The article's own headline and conclusion give different counts (more than 1,800; more than a thousand).",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 1, 2, 8, 9)",
+      "sections": ["1.1", "1.2", "1.8", "1.9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Check Point Research found 2,557 systems hosting or having hosted ARTEX panels, with 1,608 live and publicly available instances at the time of the research.", "section": "1.2", "why": "headline counts of historical and live ARTEX panels"},
+        {"quote": "Inspecting the geolocations of live ARTEX servers shows that the largest amounts are hosted in the US (882, 54%), Hong Kong (295, 18%) and China (103, 6%).", "section": "1.8", "why": "hosting geography of live ARTEX servers"},
+        {"quote": "While many ARTEX instances are hidden behind firewalls or are set up in local networks, threat actors often expose administrative interfaces to the internet, to make them accessible remotely.", "section": "1.2", "why": "explains why panels are visible and that counts undercount"}
+      ],
+      "contradicting": [
+        {"quote": "Check Point Research’s analysis of the current landscape observed more than 1,800 publicly exposed instances for ARTEX alone, showing a massive scale of deployments.", "section": "1.1", "why": "headline count (1,800+) does not match the 1,608 live figure in the body"},
+        {"quote": "Agentic hacking tools like ARTEX are already a part of the threat landscape: more than a thousand publicly available servers have been observed for ARTEX alone, and many more are hidden in local networks or behind firewalls.", "section": "1.9", "why": "conclusion gives a third, looser count"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["infrastructure", "exposure", "artex-scale", "geolocation"]
+    },
+    {
+      "id": "F2",
+      "finding": "In 10 misconfigured instances that exposed the full ARTEX database, Chinese models dominated the configured LLMs, led by the Deepseek Flash family, and guardrails were hit only on Anthropic's Opus 5.5, after which the actor switched to Chinese models.",
+      "detail": "American models were configured on 3 instances. Named models across the campaigns are Deepseek v4.1 Flash, Kimi K3.1 Pro, Deepseek v4 Pro and DeepSeek-V4.1-Flash (one behind a third-party relay); Check Point says the Chinese models showed no guardrails under ARTEX's 'Pentest' framing.",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 2, 3, 5, 7, 9)",
+      "sections": ["1.2", "1.3", "1.5", "1.7", "1.9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Additionally, 10 instances were misconfigured to expose the full ARTEX database – giving a rare insight into how actors prompted their agents, which models were used and the exact steps and attacks the agents carried out.", "section": "1.2", "why": "data source: 10 exposed operator databases"},
+        {"quote": "With American models configured on 3 different instances, we observed guardrails being hit only when using Anthropic’s Opus 5.5. Here, the actor subsequently switched to more permissive Chinese models.", "section": "1.2", "why": "only Opus 5.5 hit guardrails; actor then switched models"},
+        {"quote": "These models did not show any signs of guardrails when executed under the “Pentest” framing of ARTEX and provide a good balance of capabilities and cost.", "section": "1.9", "why": "Chinese models ran without guardrails under pentest framing"}
+      ],
+      "contradicting": [
+        {"quote": "In the analyzed 10 instances, Chinese models dominate the share of configured LLMs, with models of the Deepseek Flash family being the most prevalent.", "section": "1.2", "why": "scope limit: model findings rest on only 10 of over 1,600 instances"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["llm-models", "guardrails", "deepseek", "anthropic", "operator-console"]
+    },
+    {
+      "id": "F3",
+      "finding": "Check Point says ARTEX attacks were almost fully autonomous once the operator set the initial goal, with operators mostly only asking about progress.",
+      "detail": "In the signing-certificate campaign the operator's prompts were mostly greetings and progress checks; in the crypto campaign Check Point reports no operator interaction beyond the initial task goals.",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 1, 4, 7, 9)",
+      "sections": ["1.1", "1.4", "1.7", "1.9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The interaction of the threat actor with its agents was minimal: most messages are simply asking about the progress of the operations and whether specific certificates have already been obtained.", "section": "1.4", "why": "operator prompts in campaign one were progress checks"},
+        {"quote": "None. Beyond the initial task goals, the agents ran fully autonomously.", "section": "1.7", "why": "crypto campaign had no operator interaction after tasking"},
+        {"quote": "Analysis of agent conversations revealed that these systems work almost fully autonomously, once the initial goal is set: most actors barely interacted with their agent fleets and mostly asked for progress or directed the agents to a new target.", "section": "1.9", "why": "overall conclusion on autonomy across actors"}
+      ],
+      "contradicting": [
+        {"quote": "Most attacks were fully autonomous besides the initial goal setup. Threat actors barely interacted with their agent fleets.", "section": "1.1", "why": "'most' and 'barely' concede some human steering"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["autonomy", "human-in-the-loop", "operator-console", "tradecraft"]
+    },
+    {
+      "id": "F4",
+      "finding": "The goals operators set were exclusively opportunistic, financially motivated cybercrime, illustrated by three campaigns against grey-market iOS signing shops, crypto platforms and mobile-game account shops.",
+      "detail": "One operator hit 10 signing shops over 14-29 October 2026, took more than 300 .p12 certificates and validated three; another pointed agents at 13 game-account backend sites and recovered more than 190,000 Honor of Kings credentials, about 6,000 estimated valid. Goals also included DoS against gambling sites.",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 1, 3, 4, 7, 8)",
+      "sections": ["1.1", "1.3", "1.4", "1.7", "1.8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The goals set by the attackers were exclusively to carry out opportunistic, financially motivated cybercrime, mostly on a broad scale.", "section": "1.1", "why": "headline judgement on motive and scope"},
+        {"quote": "In total, the agents managed to get more than 300 certificates and their passwords. After the agents validated them, three certificates passed the checklist.", "section": "1.4", "why": "outcome of signing-shop campaign"},
+        {"quote": "Agents recovered more than 190,000 sets of credentials belonging to Honor of Kings (the highest earning mobile game worldwide) alone. Testing found that roughly 3,3% were still valid – which sums up to around 6,000 compromised accounts.", "section": "1.8", "why": "outcome of game-account campaign"}
+      ],
+      "contradicting": [
+        {"quote": "Almost all of these campaigns can be classified as opportunistic cybercrime – operations with a broad scope instead of a single target.", "section": "1.3", "why": "'almost all' softens the 'exclusively' claim"},
+        {"quote": "In a third attack, the attacker explicitly targeted one specific TRON wallet, holding around $600,000 in crypto assets.", "section": "1.6", "why": "one effort was narrowly targeted, not broad"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cybercrime", "financial-motivation", "victimology", "code-signing", "gaming-accounts"]
+    },
+    {
+      "id": "F5",
+      "finding": "In the cryptocurrency campaign, agents produced many findings but no money moved, some claimed successes were hallucinations, and one real S3 write created a supply chain opening that was never exploited.",
+      "detail": "Across 292 objectives, 230 findings and 400,791 agent messages over four days on Deepseek v4 Pro, the attacker's wallet stayed at $0; an unauthenticated API leaked AWS S3 credentials giving write access to a crypto service's iOS app landing pages, but the owners restored the manifest.",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 5, 6, 7)",
+      "sections": ["1.5", "1.6", "1.7"],
+      "report_confidence": "hedged: 'It may be that this actor is an opportunist seeking “passive income”'",
+      "supporting": [
+        {"quote": "While some agents claimed to have found vulnerabilities that allow USDT cashouts, the attacker’s wallet shows a balance of $0 and no recorded transactions – the findings were hallucinations and the verdict of successful exploitation was simply based on API responses indicating “success”.", "section": "1.6", "why": "agent success claims were hallucinated"},
+        {"quote": "An unauthenticated web API leaked AWS S3 credentials, which then enabled write access to a bucket holding the iOS apps and landing pages for one crypto service.", "section": "1.6", "why": "real supply chain access found by agents"},
+        {"quote": "Across 292 campaign objectives, 230 findings and 400,791 agent messages, not one cent moved to the attackers pockets.", "section": "1.7", "why": "scale of effort versus zero financial return"}
+      ],
+      "contradicting": [
+        {"quote": "However, the original manifest file was restored later by the bucket owners and the operator’s wallet still shows a balance of 0 and zero transactions, which means that the write was successful, but the compromise was not properly exercised.", "section": "1.6", "why": "supply chain write succeeded but caused no confirmed harm"},
+        {"quote": "It may be that this actor is an opportunist seeking “passive income” rather than someone integrated into the cybercrime scene.", "section": "1.7", "why": "Check Point's motive read is hedged"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cryptocurrency", "hallucination", "supply-chain", "aws-s3", "tool-limits"]
+    },
+    {
+      "id": "F6",
+      "finding": "Check Point clusters ARTEX servers by their exposed version tag combined with shared ASN and co-hosted services into three clusters it believes with high confidence are managed by the same operators.",
+      "detail": "Clusters: tag sco-fix2 on 255 hosts in AS54600 PEG TECH INC (USA); a changing dev-db-resilience tag on 10 hosts in AS152918 Liberally Network LLC (Thailand), updated together; and a rolling 0.3.15-pro.* tag on 5 hosts in AS36352 HostPapa (USA). The default dev tag shows no relationship.",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 8, 9)",
+      "sections": ["1.8", "1.9"],
+      "report_confidence": "\"which we believe with high confidence are managed by the same operators\"",
+      "supporting": [
+        {"quote": "ARTEX exposes a version tag, which is either set to the default of dev or derived from the latest Git commit, if ARTEX is built in a Git tree.", "section": "1.8", "why": "basis of the version-tag fingerprint"},
+        {"quote": "Other more unique tags, when combined with signals such as a shared ASN and other services running on the same hosts, show the following three clusters, which we believe with high confidence are managed by the same operators:", "section": "1.9", "why": "clustering method and confidence statement"}
+      ],
+      "contradicting": [
+        {"quote": "...a shared tag by itself simply means that the ARTEX versions were built from the same or a similar commit (or being run from the same docker base image); the tag is thus more of a clustering hint...", "section": "1.9", "why": "tag alone is weak evidence of shared operator"},
+        {"quote": "The default dev tag, which was most commonly observed, does not indicate a relationship.", "section": "1.9", "why": "most servers cannot be clustered this way"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["clustering", "infrastructure", "version-tag", "attribution", "grouping"]
+    },
+    {
+      "id": "F7",
+      "finding": "ARTEX is a Chinese open-source, LLM-driven penetration testing platform whose developer took it closed-source after it was seen in attacks on South Korean banks, but forks and backups keep it available.",
+      "detail": "ARTEX coordinates multiple AI agents through a web dashboard; operators ran it in default configurations, often with residential proxies. New ARTEX C&C servers spiked in mid-October alongside public reporting. The article gives two different dates for the original project going closed-source or being deleted (8 October vs 8 September).",
+      "section": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (parts 1, 2, 3, 8)",
+      "sections": ["1.1", "1.2", "1.3", "1.8"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is a Chinese open-source, AI-powered penetration testing platform designed to help security teams assess systems they own or are authorized to test.", "section": "1.1", "why": "what the tool is and its stated purpose"},
+        {"quote": "After the tool was observed in attacks against South Korean banks, its developer decided to make the project closed-source on October 8th. However, various maintained forks and backups of the original repository keep the tool publicly available to threat actors.", "section": "1.2", "why": "closed-sourcing and continued availability via forks"},
+        {"quote": "The observed ARTEX instances were running in default configurations using default tools. To get around WAF restrictions, IP blocks and obscure traffic, many operators configured their agents to use residential proxies.", "section": "1.3", "why": "default deployments and proxy tradecraft"}
+      ],
+      "contradicting": [
+        {"quote": "Following the deletion of the original ARTEX project on September 8, numerous forks emerged. The number of newly created ARTEX C&C servers spiked in mid-October, coinciding with prominent public reporting about the project.", "section": "1.8", "why": "gives September 8, conflicting with October 8th earlier"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["tool-facts", "artex", "forks", "takedown", "timeline"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Systems hosting or having hosted ARTEX panels; live instances", "value": "2,557; 1,608", "quote": "Check Point Research found 2,557 systems hosting or having hosted ARTEX panels, with 1,608 live and publicly available instances at the time of the research.", "section": "1.2"},
+    {"statistic": "Headline count of exposed ARTEX instances", "value": "more than 1,800", "quote": "Check Point Research’s analysis of the current landscape observed more than 1,800 publicly exposed instances for ARTEX alone, showing a massive scale of deployments.", "section": "1.1"},
+    {"statistic": "Live ARTEX servers by country", "value": "US 882 (54%), Hong Kong 295 (18%), China 103 (6%)", "quote": "Inspecting the geolocations of live ARTEX servers shows that the largest amounts are hosted in the US (882, 54%), Hong Kong (295, 18%) and China (103, 6%).", "section": "1.8"},
+    {"statistic": "Signing-shop campaign token use", "value": "36 billion tokens", "quote": "In total, the operator worked through 36 billion tokens, consisting of 2.13 billion input tokens (cache miss), 33.79 billion input tokens (cache hit), and 473.9 million output tokens.", "section": "1.3"},
+    {"statistic": "Signing-shop campaign estimated cost", "value": "$700 to $1500", "quote": "According to the official DeepSeek API prices at the time of writing, this amounts to a cost somewhere between $700 and $1500.", "section": "1.3"},
+    {"statistic": "Signing shops targeted", "value": "10", "quote": "The operator targeted a total of 10 different signing shops, with the goal of the task set to “get a p12 certificate + password”.", "section": "1.3"},
+    {"statistic": "Certificates stolen; certificates usable", "value": "more than 300; 3", "quote": "In total, the agents managed to get more than 300 certificates and their passwords. After the agents validated them, three certificates passed the checklist.", "section": "1.4"},
+    {"statistic": "Crypto campaign token use", "value": "167.5 million tokens", "quote": "In total, the console ran for 4 days and processed 167.5 million tokens, consisting of 15.8 million input tokens (cache miss), 84.5 million input tokens (cache hit), and 67.3 million output tokens.", "section": "1.5"},
+    {"statistic": "Crypto payment domains tasked (first round)", "value": "292", "quote": "For the first round, the actor set tasks for 292 different crypto payment infrastructure domains.", "section": "1.5"},
+    {"statistic": "Crypto campaign objectives, findings, agent messages", "value": "292; 230; 400,791", "quote": "Across 292 campaign objectives, 230 findings and 400,791 agent messages, not one cent moved to the attackers pockets.", "section": "1.7"},
+    {"statistic": "Game-account campaign cost", "value": "$180 to $360", "quote": "With 116.8M input tokens (cache miss), 1.907B input tokens (cache hit), 30.8M output tokens, the cost can be estimated between $180 and $360.", "section": "1.7"},
+    {"statistic": "Honor of Kings credentials recovered; estimated valid", "value": "more than 190,000; around 6,000", "quote": "Agents recovered more than 190,000 sets of credentials belonging to Honor of Kings (the highest earning mobile game worldwide) alone. Testing found that roughly 3,3% were still valid – which sums up to around 6,000 compromised accounts.", "section": "1.8"},
+    {"statistic": "Largest version-tag cluster", "value": "sco-fix2, 255 hosts, AS54600 PEG TECH INC, USA", "quote": "sco-fix2 | 38.11.173.1-125, 38.11.221.1-125, 198.200.59.85-89 | 255 | AS54600 PEG TECH INC | USA", "section": "1.9"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "...a shared tag by itself simply means that the ARTEX versions were built from the same or a similar commit (or being run from the same docker base image); the tag is thus more of a clustering hint...", "section": "1.9"},
+    {"quote": "The default dev tag, which was most commonly observed, does not indicate a relationship.", "section": "1.9"},
+    {"quote": "While many ARTEX instances are hidden behind firewalls or are set up in local networks, threat actors often expose administrative interfaces to the internet, to make them accessible remotely.", "section": "1.2"}
+  ],
+  "analyst_notes": "My judgement: the operator-console artefacts (prompts, models, token counts, outcomes) and the infrastructure clustering are Check Point's primary work, but the model and autonomy findings rest on only 10 misconfigured instances out of 1,600+, so they describe careless operators rather than the whole ARTEX user base. The South Korean bank attacks are relayed from CrowdStrike via a link and are not analysed here; Check Point names no actors and does not say whether its three clusters or three campaigns overlap with CrowdStrike's or any other vendor's tracked clusters. The clusters are infrastructure groupings (shared tag, ASN, co-hosted services), not linked to the campaigns described, and the article's internal number and date inconsistencies (1,800 vs 1,608 vs 'more than a thousand'; 8 October vs 8 September) should be checked against other sources before citing. No ATT&CK IDs are printed, and no use of Claude Code as a harness is mentioned; the only Anthropic reference is guardrails on Opus 5.5 inside ARTEX.",
+  "quotes_worth_keeping": [
+    {"quote": "Using agentic hacking frameworks like ARTEX, threat actors can carry out attacks at a previously impossible speed, on a broad scale and without any technical knowledge, opening the field to a large set of people.", "section": "1.2"},
+    {"quote": "...it is not necessarily the complexity of attacks, but the breadth and perseverance at which LLMs can audit a scope and test every endpoint, front end bundle and site, non-stop until an objective is achieved.", "section": "1.8"},
+    {"quote": "Besides ARTEX, other frameworks such as CyberStrike, Cairn or PentAGI offer similar capabilities. Check Point Research also observed various other custom agentic hacking frameworks in the wild.", "section": "1.2"},
+    {"quote": "The ARTEX operator’s target was the backend: they pointed a fleet at thirteen of these sites directly, where every single task is a variation on “get all the credentials”.", "section": "1.7"},
+    {"quote": "The console ran about five days on DeepSeek-V4.1-Flash behind a third-party relay.", "section": "1.7"}
+  ]
+}

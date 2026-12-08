@@ -1,0 +1,14 @@
+{
+  "name": "report-builder",
+  "owner": {"name": "Threat Informed Advisory", "url": "https://github.com/hmoodie-gif/report-builder"},
+  "metadata": {"description": "Report Builder: an evidence-first report builder for CTI analysts, in Claude."},
+  "plugins": [
+    {
+      "name": "report-builder",
+      "source": "./plugin",
+      "description": "Make your own private report builder in Claude, load sources as cards with every quote checked word for word, and plan, write and review the draft from the chat. Includes the setup steps for the desktop extension that saves reports to a folder you pick.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/hmoodie-gif/report-builder"
+    }
+  ]
+}

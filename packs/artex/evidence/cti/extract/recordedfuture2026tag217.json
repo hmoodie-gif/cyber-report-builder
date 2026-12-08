@@ -1,0 +1,169 @@
+{
+  "file_md": "recordedfuture2026tag217.md",
+  "file_pdf": "",
+  "citekey": "recordedfuture2026tag217",
+  "short_name": "Recorded Future: TAG-217 targets South Korean finance with ARTEX (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.recordedfuture.com/blog/tag-217-artex-south-korean-banks",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-16",
+  "title": "TAG-217 Targets South Korean Financial Services with ARTEX",
+  "publisher": "Recorded Future (Insikt Group)",
+  "authors": ["Insikt Group"],
+  "published": "2026-10-16",
+  "published_page": "not stated",
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cited by section marker",
+  "one_line_takeaway": "Recorded Future tracks the actor behind the October 2026 AI-assisted South Korean bank breaches as TAG-217 and, using the actor's own exposed infrastructure, pushes its timeline back to mid-August 2026 and shows wider crypto, Linux and mobile ambitions.",
+  "summary": "Insikt Group tracks the actor behind the AI-assisted attacks on South Korean financial institutions, disclosed by the Financial Services Commission in early October 2026, as TAG-217. Open directories and other evidence the actor left exposed show it was testing remote-access infrastructure and scanning from 17 to 22 August 2026, weeks before the banking campaign became public. By 22 August it had tools to attack YiiMP cryptocurrency mining operations and steal wallet files, plus Linux privilege-escalation tools; by 5 September a workspace for iPhone and Android exploitation (no successful compromise shown); and by 26 September AI tools, residential proxies and scripts that copied AI working-memory files between its servers. The ARTEX link, the use of Claude Code, DeepSeek, Grok and Zhipu AI, and the victim count (at least 68,000 people across at least seven institutions) are relayed from industry and public reporting, not Recorded Future's own findings. Insikt says the evidence does not establish how much AI accelerated the attacks, frames the case as the 'jagged edge' of AI (broad capability alongside basic operational security mistakes), and assesses it is highly likely more actors will adopt ARTEX-type tools. Full IoCs are customer-only.",
+  "period_covered": "August–October 2026",
+  "sectors": ["financial services", "banking", "cryptocurrency mining", "mobile devices"],
+  "regions": ["South Korea"],
+  "threat_actors": [
+    {"name": "TAG-217", "aliases_in_report": [], "sections": ["1", "2", "3", "4", "5"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "5"]},
+    {"name": "Claude Code", "sections": ["2"]},
+    {"name": "DeepSeek", "sections": ["2"]},
+    {"name": "Grok", "sections": ["2"]},
+    {"name": "Zhipu AI", "sections": ["2"]},
+    {"name": "YiiMP (targeted platform)", "sections": ["3"]},
+    {"name": "Telegram (credential alerts)", "sections": ["3"]}
+  ],
+  "vulnerabilities": [
+    {"id": "known Linux weaknesses (unspecified)", "sections": ["3"]}
+  ],
+  "protocols_technologies": ["residential proxies", "open directories", "YiiMP", "cryptocurrency wallets", "Linux", "iPhone", "Android", "Telegram", "AI working-memory files"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "TAG-217 Targets South Korean Financial Services with ARTEX"},
+    {"pages": "2", "section": "Targeting South Korean Banks"},
+    {"pages": "3", "section": "Putting Together a More Complete Timeline for TAG-217"},
+    {"pages": "4", "section": "What This Means for AI-Enabled Attacks"},
+    {"pages": "5", "section": "What Defenders Can Do"},
+    {"pages": "6", "section": "Separate AI Hype From Reality"},
+    {"pages": "7", "section": "About Insikt Group®"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Recorded Future tracks the actor behind the AI-assisted attacks on South Korean financial institutions as TAG-217; industry sources tied those attacks to ARTEX.",
+      "detail": "South Korea's Financial Services Commission disclosed the attacks in early October 2026; each victim had different systems and data compromised. The ARTEX link comes from 'industry sources', and the victim count from public reporting, not from Insikt's own work.",
+      "section": "Targeting South Korean Banks",
+      "sections": ["1", "2"],
+      "report_confidence": "not stated (the ARTEX link is attributed to 'Industry sources'; 'likely demonstrates' used for the AI-scale inference)",
+      "supporting": [
+        {"quote": "Industry sources reported that the attacks involved the use of ARTEX, a Chinese-language, open-source AI penetration testing framework.", "section": "2", "why": "ARTEX link relayed from industry sources"},
+        {"quote": "Recorded Future investigated this infrastructure to better understand the actor’s operations and tracked this activity under the designation TAG-217.", "section": "2", "why": "Recorded Future's own tracking name for the cluster"},
+        {"quote": "Subsequent public reporting indicated that the breaches exposed personal data belonging to at least 68,000 people across at least seven financial institutions.", "section": "1", "why": "Victim count, hedged and relayed from public reporting"}
+      ],
+      "contradicting": [
+        {"quote": "The attacks had compromised different systems and allowed unauthorized access to different data at each victim entity, with one breach exposing the personal information of an outsourced developer and another resulting in the theft of customer data.", "section": "2", "why": "Impact varied widely by victim; not uniform customer-data theft"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "tracking-name", "victims", "south-korea", "financial-services", "artex"]
+    },
+    {
+      "id": "F2",
+      "finding": "Exposed evidence shows TAG-217 was testing infrastructure and assembling attack tools as early as August 2026, weeks before the banking campaign became public.",
+      "detail": "Insikt's reconstructed timeline runs from 17–22 August 2026 (remote-access infrastructure testing and internet scanning) through 5 September (mobile workspace) to 26 September (AI tools and records of reconnaissance, proxying, payload delivery and payment-process examination).",
+      "section": "Putting Together a More Complete Timeline for TAG-217",
+      "sections": ["1", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Using open directories and other evidence left exposed by TAG-217, Insikt Group identified activity beginning weeks earlier than previously reported, as well as additional attempts to carry out a variety of financially motivated operations.", "section": "3", "why": "Primary evidence base and earlier start"},
+        {"quote": "TAG-217 tested infrastructure designed to maintain remote access to computers and conducted internet scanning.", "section": "3", "why": "17–22 August 2026 activity"},
+        {"quote": "The threat actor’s working environment contained AI tools and records referencing activities such as reconnaissance, network traffic proxying, payload delivery, and the examination of payment processes.", "section": "3", "why": "State of working environment by 26 September"}
+      ],
+      "contradicting": [
+        {"quote": "Its logs recorded repeated test connections between its own servers, but did not indicate successful access to victim systems.", "section": "3", "why": "August activity was testing, not confirmed intrusion"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["timeline", "infrastructure", "open-directory", "preparation"]
+    },
+    {
+      "id": "F3",
+      "finding": "Public analysis cited by Recorded Future says the actor, suspected to be a Chinese speaker, used several AI tools including Claude Code, DeepSeek, Grok and Zhipu AI, with a primary server running ARTEX and residential proxies.",
+      "detail": "These model/harness and infrastructure details are relayed from an October 7, 2026 public analysis (linked to CrowdStrike) and other reports (linked to Plura), not Insikt's own findings; Insikt then investigated that infrastructure.",
+      "section": "Targeting South Korean Banks",
+      "sections": ["2"],
+      "report_confidence": "'suspected to be a Chinese speaker'; residential proxies 'likely to obfuscate the origin'",
+      "supporting": [
+        {"quote": "...the threat actor, suspected to be a Chinese speaker, used several AI tools as part of their campaign, including Claude Code, DeepSeek, Grok, and Zhipu AI.", "section": "2", "why": "Multiple AI models/harnesses, relayed from public analysis"},
+        {"quote": "Other reports shared network infrastructure indicators used in the campaign, including a primary server running ARTEX and the use of residential proxies, likely to obfuscate the origin of the activity.", "section": "2", "why": "ARTEX server and residential proxies, relayed"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["models", "claude-code", "deepseek", "grok", "zhipu", "artex", "residential-proxy", "relayed"]
+    },
+    {
+      "id": "F4",
+      "finding": "TAG-217's infrastructure held capabilities beyond the banking campaign: cryptocurrency theft against YiiMP mining operations, Linux exploitation, and mobile exploitation testing.",
+      "detail": "By 22 August the actor had tools to try default passwords, steal wallet configuration and key files, keep remote access and send Telegram alerts on captured credentials, plus Linux privilege tools; by 5 September an iPhone/Android workspace. Mobile work showed experimentation only.",
+      "section": "Putting Together a More Complete Timeline for TAG-217",
+      "sections": ["1", "3", "4"],
+      "report_confidence": "not stated (financial motive described as 'likely')",
+      "supporting": [
+        {"quote": "These tools could try default passwords, steal cryptocurrency wallet configuration and key files, maintain remote access, and send Telegram alerts when credentials were captured.", "section": "3", "why": "Crypto-theft tool functions"},
+        {"quote": "Additional tools targeted known Linux weaknesses to gain greater control or extract protected password data after gaining access to victim systems.", "section": "3", "why": "Linux privilege escalation and credential extraction tools"},
+        {"quote": "TAG-217’s infrastructure included capabilities for cryptocurrency theft, Linux exploitation, and mobile security testing beyond those previously associated with the aforementioned attacks on South Korean financial services.", "section": "4", "why": "Insikt's summary of wider capability set"}
+      ],
+      "contradicting": [
+        {"quote": "The log files identified by Insikt Group indicated experimentation with mobile exploitation techniques, but did not demonstrate successful compromise.", "section": "3", "why": "Mobile capability unproven in use"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["cryptocurrency", "yiimp", "linux-privesc", "mobile", "telegram", "financial-motive"]
+    },
+    {
+      "id": "F5",
+      "finding": "TAG-217 paired AI-enabled reach with basic operational security mistakes, the 'jagged edge' of AI, and those mistakes let Insikt reconstruct its operations; the evidence does not establish how far AI accelerated the attacks.",
+      "detail": "Insikt connected exposed files, scripts and servers. Tradecraft included routing traffic through residential connections and copying AI working-memory files between actor servers. Insikt explicitly does not quantify the AI-versus-human split.",
+      "section": "What This Means for AI-Enabled Attacks",
+      "sections": ["1", "3", "4", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In the case of TAG-217, operational security mistakes allowed Insikt Group to piece together how the threat actor used AI tools to amplify their intrusion attempts across multiple environments...", "section": "3", "why": "Opsec failures enabled the reconstruction"},
+        {"quote": "These routed traffic through residential internet connections, maintained links between servers, and copied AI working-memory files between servers controlled by TAG-217.", "section": "3", "why": "Distinctive concealment and AI-memory tradecraft"},
+        {"quote": "...the same AI capabilities did not prevent basic security mistakes that experienced threat actors would likely have caught.", "section": "4", "why": "Jagged-edge framing of capability versus mistakes"}
+      ],
+      "contradicting": [
+        {"quote": "The available evidence does not establish the extent to which AI accelerated these attacks, but does show the breadth of capabilities and environments the actor explored...", "section": "4", "why": "Degree of AI autonomy/acceleration unknown"},
+        {"quote": "Differentiating between agentic and human-operated attacks can be difficult, especially when skilled threat actors use AI to enhance operational effectiveness.", "section": "3", "why": "Agentic versus human activity hard to separate"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["opsec-failure", "jagged-edge", "autonomy", "ai-memory", "residential-proxy"]
+    },
+    {
+      "id": "F6",
+      "finding": "Insikt Group assesses it is highly likely that more threat actors will incorporate ARTEX and other AI penetration testing tools, which are not limited to TAG-217.",
+      "detail": "This is a forward-looking assessment; the post gives no other named ARTEX users. It underpins Insikt's defensive recommendations on exposed services, machine-speed intelligence and bounded automated response.",
+      "section": "What Defenders Can Do",
+      "sections": ["5"],
+      "report_confidence": "'Insikt Group assesses that it is highly likely'",
+      "supporting": [
+        {"quote": "Use of ARTEX and other AI penetration testing tools is not limited to TAG-217, and Insikt Group assesses that it is highly likely that more threat actors will incorporate these tools into their operations.", "section": "5", "why": "Vendor confidence statement on wider ARTEX adoption"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["assessment", "artex", "adoption", "forecast"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "People whose personal data was exposed (relayed)", "value": "at least 68,000", "quote": "Subsequent public reporting indicated that the breaches exposed personal data belonging to at least 68,000 people across at least seven financial institutions.", "section": "1"},
+    {"statistic": "Financial institutions breached (relayed)", "value": "at least seven", "quote": "Subsequent public reporting indicated that the breaches exposed personal data belonging to at least 68,000 people across at least seven financial institutions.", "section": "1"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "The available evidence does not establish the extent to which AI accelerated these attacks, but does show the breadth of capabilities and environments the actor explored...", "section": "4"},
+    {"quote": "For a complete analysis of TAG-217 activity and relevant indicators of compromise (IoCs), customers can view the note in the Recorded Future Intelligence Platform.", "section": "3"},
+    {"quote": "Its logs recorded repeated test connections between its own servers, but did not indicate successful access to victim systems.", "section": "3"}
+  ],
+  "analyst_notes": "My judgement: Recorded Future's primary contribution is the TAG-217 name and the August–September timeline and capability set drawn from the actor's exposed open directories; the ARTEX link ('industry sources'), the AI tool list (Claude Code, DeepSeek, Grok, Zhipu AI), the Chinese-speaker suspicion, the ARTEX primary server and the 68,000/seven victim figures are all relayed from others, with links pointing to CrowdStrike, Plura, The Record and the FSC. The post does not give other vendors' tracking names, but the linked CrowdStrike title describes an 'unknown threat actor', so TAG-217 likely overlaps whatever cluster CrowdStrike and Plura describe for the same campaign. It is a public summary of a customer note with no IoCs or ATT&CK IDs, so infrastructure-based grouping against other ARTEX users cannot be done from this source alone, and it does not say what ARTEX itself did versus the other AI tools.",
+  "quotes_worth_keeping": [
+    {"quote": "AI helps attackers pursue more targets across more environments, but does not prevent them from making the security mistakes that allowed Recorded Future to uncover preparations and capabilities beyond the reported banking campaign.", "section": "1"},
+    {"quote": "The variety of targets at each financial institution likely demonstrates an advantage of AI over human operators: the ability to opportunistically test for weaknesses at scale until a valuable target is found.", "section": "2"},
+    {"quote": "Agentic attacks use the same tactics and techniques as human operators, though faster and at scale.", "section": "3"},
+    {"quote": "As AI adoption grows, defenders should expect faster, broader attacks that may still be noisy, traceable, and vulnerable to disruption.", "section": "4"}
+  ]
+}

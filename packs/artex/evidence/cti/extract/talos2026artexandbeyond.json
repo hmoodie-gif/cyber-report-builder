@@ -1,0 +1,202 @@
+{
+  "citekey": "talos2026artexandbeyond",
+  "short_name": "Cisco Talos: ARTEX and beyond (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://blog.talosintelligence.com/artex-and-beyond/",
+  "file_md": "talos2026artexandbeyond.md",
+  "file_pdf": "n/a (web clipping)",
+  "clipped": "2026-11-16",
+  "clipper_published": "2026-11-13",
+  "title": "ARTEX and beyond: AI-enabled penetration testing platforms",
+  "publisher": "Cisco Talos",
+  "authors": [],
+  "published": "2026-11-13",
+  "published_page": "not stated",
+  "report_type": "framework/whitepaper",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Cisco Talos says AI-enabled penetration testing frameworks are now used in the wild to automate whole attack chains, and ARTEX, released in July 2026, has been taken up by cybercriminals and China-nexus actors and sits alongside dozens of other offensive tools on its associated infrastructure.",
+  "summary": "Cisco Talos reports growing in-the-wild use of AI-enabled penetration testing frameworks that chain reconnaissance, vulnerability testing and follow-on actions, and that call on outside services such as Censys, Shodan, CAPTCHA bypass, leaked-credential services, residential proxies and hash cracking. Talos describes several flavours: Hephaestus (Telegram-controlled command line tool), PentAGI (web interface, more than 700 reachable instances) and HexStrike AI (MCP integration). The post then focuses on ARTEX, an open-source framework published on GitHub in July 2026 with a planner agent, worker agents and a shared graph. Talos summarises reporting from CrowdStrike, Microsoft, Check Point, Datadog and Dosu on China-nexus and financially motivated actors, including VAPOR PANDA, Storm-0940 and Storm-3358. Talos found more than 2,500 ARTEX-associated C2 IP addresses and lists 16 tools seen on them, including VShell, AdaptixC2, FScan and Cobalt Strike, while cautioning that co-occurrence is not proof of use. Recommendations stress fundamentals: MFA, secret hygiene, least privilege, EDR tamper protection and fast containment. Coverage, rule and IOC sections are product detection lists and are not recorded as findings.",
+  "period_covered": "July 2026 (ARTEX release) to November 2026; VAPOR PANDA campaign from 17 October 2026",
+  "sectors": ["financial services", "cryptocurrency", "government", "telecommunications", "defense", "pharmaceuticals", "semiconductors", "nuclear", "technology"],
+  "regions": ["South Korea", "Southeast Asia", "multiple regions (at least 14 countries in the VAPOR PANDA campaign)"],
+  "threat_actors": [
+    {"name": "VAPOR PANDA", "aliases_in_report": [], "sections": ["3", "4.2"]},
+    {"name": "Storm-0940", "aliases_in_report": [], "sections": ["3", "4.1"]},
+    {"name": "Storm-3358", "aliases_in_report": [], "sections": ["3", "4.2"]},
+    {"name": "Unidentified Chinese-speaking threat group (South Korean financial targets)", "aliases_in_report": [], "sections": ["3"]},
+    {"name": "Unidentified criminal threat actors (Check Point Research)", "aliases_in_report": [], "sections": ["3"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["0", "2", "3", "4.1", "4.2", "5", "7"]},
+    {"name": "Hephaestus", "sections": ["0"]},
+    {"name": "PentAGI", "sections": ["0", "5"]},
+    {"name": "HexStrike AI", "sections": ["0"]},
+    {"name": "norma (agentic harness used in ARTEX)", "sections": ["8"]},
+    {"name": "ScopeWeaver", "sections": ["5"]},
+    {"name": "AntiFox", "sections": ["5"]},
+    {"name": "CyberStrikeAI", "sections": ["5"]},
+    {"name": "ScopeSentry", "sections": ["5"]},
+    {"name": "VShell", "sections": ["2", "4.2", "5", "10"]},
+    {"name": "AdaptixC2", "sections": ["2", "4.2", "5", "9"]},
+    {"name": "GoPhish", "sections": ["2", "5"]},
+    {"name": "Fscan", "sections": ["5", "11"]},
+    {"name": "Nessus", "sections": ["5"]},
+    {"name": "Interactsh", "sections": ["5"]},
+    {"name": "Acunetix", "sections": ["5", "7"]},
+    {"name": "Net Proxy Server (NPS)", "sections": ["5"]},
+    {"name": "Mimikatz", "sections": ["5", "7"]},
+    {"name": "Cobalt Strike", "sections": ["5", "7"]},
+    {"name": "Chisel", "sections": ["5"]},
+    {"name": "WISP", "sections": ["4.2"]},
+    {"name": "BLOODALCHEMY", "sections": ["4.2"]},
+    {"name": "Volta Infostealer", "sections": ["1"]},
+    {"name": "nmap", "sections": ["0"]},
+    {"name": "nuclei", "sections": ["0"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Model Context Protocol (MCP)", "Telegram", "Censys", "Shodan", "Microsoft 365", "Microsoft Graph", "Azure Key Vault", "AWS S3, CloudWatch and Cognito", "public GitHub repositories", "ConnectWise application credentials", "Claude Code", "VS Code"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "0", "section": "Lead"},
+    {"pages": "1", "section": "AI-enabled frameworks: A new reality"},
+    {"pages": "2", "section": "ARTEX"},
+    {"pages": "3", "section": "Threat actors leveraging ARTEX in offensive campaigns"},
+    {"pages": "4.1-4.2", "section": "Observed tactics, techniques, and procedures"},
+    {"pages": "5", "section": "Concurrent tooling observed on ARTEX-associated infrastructure"},
+    {"pages": "6", "section": "Recommendations"},
+    {"pages": "7-11", "section": "Coverage (ARTEX, AdaptixC2, VShell, FScan detection lists)"},
+    {"pages": "12-15", "section": "IOCs and Integrated Coverage"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Talos says AI-enabled penetration testing frameworks are already used in the wild to automate the whole attack chain, leaning on free tools and on commercial or underground services.",
+      "detail": "The frameworks chain reconnaissance, vulnerability testing and follow-on actions, lowering the skill needed and speeding intrusions. Hephaestus is the named example of full chain automation using mapping, CAPTCHA, leaked-credential, proxy and hash-cracking services.",
+      "section": "Lead",
+      "sections": ["0"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Cisco Talos is tracking the growing in-the-wild usage of AI-enabled penetration testing frameworks.", "section": "0", "why": "Talos states the frameworks are in real-world use"},
+        {"quote": "but also take advantage of internet mapping services like Censys and Shodan, CAPTCHA bypass services, credential leak management services, residential proxies, and even hash cracking services.", "section": "0", "why": "external services the frameworks automate and chain"},
+        {"quote": "AI-enabled penetration testing and red team frameworks can automate and chain reconnaissance, vulnerability testing, and follow-on actions, lowering the skill threshold for attackers and accelerating intrusions when the tools are misused.", "section": "0", "why": "stated effect on attacker skill and speed"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["ai-pentest-frameworks", "hephaestus", "attack-chain-automation", "in-the-wild", "censys", "shodan", "residential-proxies", "captcha-bypass"]
+    },
+    {
+      "id": "F2",
+      "finding": "The frameworks come in different flavours: Hephaestus is a Telegram-controlled command line tool, PentAGI has a web interface and many exposed instances, and HexStrike AI plugs into MCP clients.",
+      "detail": "Hephaestus deploys from a single script on a VPS. Talos found more than 700 reachable PentAGI instances on the internet. HexStrike AI works with clients such as Claude Code and VS Code, or any MCP-capable client.",
+      "section": "Lead",
+      "sections": ["0"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Some, like Hephaestus, are command line tools which can be deployed with a single script on a VPS and are completely controllable via Telegram.", "section": "0", "why": "Hephaestus deployment and control model"},
+        {"quote": "Talos found more than 700 instances of currently reachable PentAGI instances on the internet.", "section": "0", "why": "scale of exposed PentAGI deployments"},
+        {"quote": "HexStrike AI integrates with many different clients like Claude Code, VS Code, or any other client that supports MCP.", "section": "0", "why": "HexStrike AI integrates through MCP clients"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["hephaestus", "pentagi", "hexstrike", "mcp", "telegram", "exposure", "framework-types"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX is an open-source planner-and-worker agent framework published in July 2026 that criminal and China-nexus actors adopted within weeks, including VAPOR PANDA, Storm-0940 and Storm-3358.",
+      "detail": "Talos summarises other vendors' reporting: VAPOR PANDA used ARTEX against more than 200 organisations in at least 14 countries, Storm-0940 targeted more than 2,250 Microsoft 365 tenants, and Storm-3358 targeted Southeast Asian financial organisations. Outcomes range from failed attempts to confirmed compromise and data exfiltration.",
+      "section": "ARTEX; Threat actors leveraging ARTEX in offensive campaigns",
+      "sections": ["2", "3"],
+      "report_confidence": "Talos attributes much of this to other vendors; for the unidentified Chinese-speaking group, CrowdStrike \"assessed with moderate confidence\" it was Chinese-speaking and financially motivated",
+      "supporting": [
+        {"quote": "ARTEX is an AI-enabled penetration testing framework developed under the pseudonym Autumn-27 and published on GitHub in July 2026.", "section": "2", "why": "origin and release date of ARTEX"},
+        {"quote": "An operator gives it a target and objective, a planner agent breaks the objective into tasks, worker agents perform them using security tools, and the framework records assets, findings, and progress in a shared graph.", "section": "2", "why": "ARTEX architecture"},
+        {"quote": "Public reporting (referenced below) and Talos observations indicate ARTEX is largely used by financially motivated cybercriminals and threat actors with a China nexus.", "section": "3", "why": "who is using ARTEX"},
+        {"quote": "The actor used ARTEX against more than 200 organizations in at least 14 countries, with targets that included government ministries, telecommunications providers, and organizations in the defense, pharmaceutical, semiconductor, nuclear, and financial sectors.", "section": "3", "why": "scale of the VAPOR PANDA campaign"}
+      ],
+      "contradicting": [
+        {"quote": "The archive did not contain the ARTEX executable or source tree, so these artifacts support an association with an ARTEX environment but do not, by themselves, prove that the complete framework was present or used in a successful attack.", "section": "3", "why": "Talos qualifies its own evidence for one campaign"},
+        {"quote": "Reported outcomes vary from unsuccessful attempts to confirmed compromise and data exfiltration.", "section": "3", "why": "not every campaign succeeded"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "vapor-panda", "storm-0940", "storm-3358", "china-nexus", "cybercrime", "attribution", "adoption"]
+    },
+    {
+      "id": "F4",
+      "finding": "ARTEX acts as an orchestration layer for fast, parallel reconnaissance and intrusion, turning exposed credentials and application weaknesses into cloud access and data theft, with behaviour that varies by campaign.",
+      "detail": "Reported steps include password spraying, searching public GitHub repositories for secrets, abuse of AWS and Microsoft 365 identities, web shells and RATs. One agent went from GitHub search to Azure Key Vault exfiltration in five minutes. Talos says actor-specific actions are not default ARTEX behaviour.",
+      "section": "Observed tactics, techniques, and procedures; Threat actors leveraging ARTEX in offensive campaigns",
+      "sections": ["3", "4.1", "4.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Operators typically set the objective and provided limited direction, while agents adapted their approach to the target.", "section": "4.1", "why": "low operator involvement after the objective is set"},
+        {"quote": "Reported initial access methods in ARTEX campaigns include password spraying, exposed or stolen credentials, and exploitation of application and authorization flaws.", "section": "4.1", "why": "initial access methods reported"},
+        {"quote": "In one case, the agent moved from searching GitHub to exfiltrating data from Azure Key Vault within five minutes.", "section": "3", "why": "speed from exposed secret to cloud data theft"},
+        {"quote": "Microsoft reports Storm-3358 deploying WISP, VShell, and AdaptixC2 for persistence and lateral movement.", "section": "4.2", "why": "follow-on tooling in one actor's campaign"}
+      ],
+      "contradicting": [
+        {"quote": "Of note, these actions are actor-specific examples rather than default ARTEX behavior.", "section": "4.2", "why": "post-compromise behaviours are not built into ARTEX"},
+        {"quote": "The resulting behaviors vary by campaign and should not be treated as a single fixed playbook.", "section": "4.1", "why": "no single ARTEX procedure to rely on"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "initial-access", "credential-access", "cloud-abuse", "github-secrets", "password-spraying", "azure", "aws", "ttps"]
+    },
+    {
+      "id": "F5",
+      "finding": "Talos found more than 2,500 ARTEX-associated C2 IP addresses and lists 16 tools seen on them, including ARTEX derivatives, other AI frameworks and standard C2 and scanning tools.",
+      "detail": "The list includes ScopeWeaver, AntiFox, CyberStrikeAI, PentAGI, VShell, Fscan, AdaptixC2, Mimikatz and Cobalt Strike. ARTEX has no bundled C2, but MCP lets operators add any compatible tool server.",
+      "section": "ARTEX; Concurrent tooling observed on ARTEX-associated infrastructure",
+      "sections": ["2", "5"],
+      "report_confidence": "Talos says co-occurrence \"does not confirm with certainty\" that ARTEX invoked each tool or that one actor operated them all",
+      "supporting": [
+        {"quote": "Talos identified more than 2,500 ARTEX-associated C2 IP addresses, then analyzed the tools observed on those systems and compared their observation periods with ARTEX.", "section": "5", "why": "basis and scale of the co-occurrence analysis"},
+        {"quote": "ScopeWeaver: A localized derivative of ARTEX, rebranded and translated into English and Korean", "section": "5", "why": "most frequently co-observed tool is an ARTEX fork"},
+        {"quote": "This explains why we have observed multiple instances of ARTEX being deployed alongside tools such as VShell, GoPhish, and AdaptixC2.", "section": "2", "why": "ARTEX is paired with separate C2 and phishing tools"}
+      ],
+      "contradicting": [
+        {"quote": "Although co-occurrence does not confirm with certainty that ARTEX invoked each tool or that all were operated by the same actor, this list can help prioritize defenses against potential ARTEX-associated activity.", "section": "5", "why": "list shows co-presence, not proven use by ARTEX"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "scopeweaver", "antifox", "cyberstrikeai", "pentagi", "vshell", "adaptixc2", "fscan", "cobalt-strike", "infrastructure", "c2"]
+    },
+    {
+      "id": "F6",
+      "finding": "Talos expects these frameworks to move towards autonomous lateral movement, data exfiltration and ransomware, and advises defenders to focus on fundamentals and fast containment because human response may be too slow.",
+      "detail": "The Volta Infostealer's victim prioritisation is cited as a precursor. Recommendations cover monitoring, MFA and rate limits, EDR tamper protection, secret scanning, least privilege, cloud hardening and containment procedures.",
+      "section": "AI-enabled frameworks: A new reality; Recommendations",
+      "sections": ["1", "6"],
+      "report_confidence": "\"highly likely\" for future chains ending in autonomous exfiltration and ransomware; \"most likely\" for autonomous lateral movement",
+      "supporting": [
+        {"quote": "It is highly likely that future attack chains involving these frameworks will culminate in data exfiltration and ransomware activation, all being done autonomously by one of these frameworks.", "section": "1", "why": "Talos forecast of end-to-end autonomy"},
+        {"quote": "These frameworks work at speeds that can make it impossible for human operators to identify, assess and react in time to disrupt the attack.", "section": "1", "why": "containment challenge from machine-speed activity"},
+        {"quote": "Defenders should focus on fundamentals that limit the speed and scale of attacks, reduce exposure, protect credentials and cloud identities, and quickly detect suspicious activity.", "section": "6", "why": "overall defensive stance recommended"},
+        {"quote": "Enable endpoint detection and response (EDR) tamper protection and sensor health monitoring, alert on service or configuration changes, and retain independent telemetry to investigate attempted defense evasion, as ARTEX has demonstrated EDR bypass capabilities.", "section": "6", "why": "EDR bypass is a stated ARTEX concern"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["defence", "recommendations", "autonomy", "forecast", "containment", "edr", "mfa", "artex"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Reachable PentAGI instances", "value": "more than 700", "quote": "Talos found more than 700 instances of currently reachable PentAGI instances on the internet.", "section": "0"},
+    {"statistic": "VAPOR PANDA targets", "value": "more than 200 organisations, at least 14 countries", "quote": "The actor used ARTEX against more than 200 organizations in at least 14 countries", "section": "3"},
+    {"statistic": "VAPOR PANDA confirmed post-compromise", "value": "nine organisations, plus at least 12 with credential scanning or spraying", "quote": "CrowdStrike confirmed post-compromise activity at nine organizations and reported additional credential-scanning and password-spraying activity against at least 12 others.", "section": "3"},
+    {"statistic": "Storm-0940 downstream tenants", "value": "more than 2,250 Microsoft 365 tenants", "quote": "Storm-0940 used ARTEX to accelerate sign-in attempts against more than 2,250 downstream Microsoft 365 tenants", "section": "3"},
+    {"statistic": "Dosu incident request volume", "value": "more than 80,000 requests in 90 minutes", "quote": "Dosu reported that the attacker generated more than 80,000 requests in 90 minutes.", "section": "3"},
+    {"statistic": "ARTEX-associated C2 IP addresses", "value": "more than 2,500", "quote": "Talos identified more than 2,500 ARTEX-associated C2 IP addresses, then analyzed the tools observed on those systems and compared their observation periods with ARTEX.", "section": "5"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Although co-occurrence does not confirm with certainty that ARTEX invoked each tool or that all were operated by the same actor, this list can help prioritize defenses against potential ARTEX-associated activity.", "section": "5"},
+    {"quote": "The archive did not contain the ARTEX executable or source tree, so these artifacts support an association with an ARTEX environment but do not, by themselves, prove that the complete framework was present or used in a successful attack.", "section": "3"},
+    {"quote": "Of note, these actions are actor-specific examples rather than default ARTEX behavior.", "section": "4.2"},
+    {"quote": "ARTEX activity may generate varied requests and rapid retries, but tool signatures and user agents can change and should be treated as supporting indicators rather than definitive attribution.", "section": "4.1"}
+  ],
+  "analyst_notes": "My judgement: this is a vendor advisory that mostly summarises other vendors' reporting (CrowdStrike, Microsoft, Check Point, Datadog, Dosu) and adds Talos infrastructure observations, so the campaign claims are second-hand and the in-the-wild framing in the lead (Hephaestus, PentAGI, HexStrike) is asserted without data beyond the 700 PentAGI count. The tool co-occurrence list rests on more than 2,500 C2 IPs but Talos itself says it does not prove ARTEX invoked the tools. The coverage, Snort, ClamAV and IOC sections are product detection lists and were not used for findings; the IOC list sits in a linked GitHub repository and was not captured. No ATT&CK IDs are printed in the text, so attack_techniques is empty.",
+  "quotes_worth_keeping": [
+    {"quote": "One such framework making waves, ARTEX, has enabled threat actors to scale offensive operations, compressing work that may have previously taken skilled teams hours or days into activity that can unfold at machine speed.", "section": "0"},
+    {"quote": "Their evolution will most likely include autonomous lateral movement followed by data identification and exfiltration.", "section": "1"},
+    {"quote": "It was designed for authorized security testing, but recent public reporting documented its use in both criminal and targeted intrusion campaigns within weeks of its release.", "section": "2"},
+    {"quote": "It is important to note that ARTEX is not natively bundled with any traditional command-and-control (C2) framework, though the Model Context Protocol (MCP) extensibility layer means any compatible tool server can be added by an operator.", "section": "2"},
+    {"quote": "its release as open-source software, followed by the continued availability of forks and copies, almost certainly facilitated adoption across different actor groups.", "section": "3"}
+  ]
+}

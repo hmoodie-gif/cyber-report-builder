@@ -1,0 +1,204 @@
+{
+  "citekey": "unit422026artextimely",
+  "short_name": "Unit 42 timely threat intel: ARTEX activity (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+  "file_md": "unit422026artextimely.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-30",
+  "title": "2026-10-30 activity using ARTEX agentic AI (Unit 42 Timely Threat Intel): ARTEX Agentic AI Framework Used to Abuse Exposed APIs and Probe Identity Providers",
+  "publisher": "Palo Alto Networks Unit 42",
+  "authors": ["Ben Magee", "Will Cates"],
+  "published": "2026-10-30",
+  "published_page": "1.1",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Unit 42 saw intrusion attempts it assesses used ARTEX or an ARTEX-derived framework, following one playbook of app mapping, identity-provider probing and a fallback to exposed APIs, with infrastructure linked by a co-located Sub2API LLM gateway.",
+  "summary": "Unit 42 observed intrusion attempts against multiple targets between 24 September and 27 October 2026 (ongoing) that it assesses used ARTEX or an ARTEX-derived framework. It stresses that other vendors tie ARTEX to several unrelated groups, so ARTEX use alone does not identify an actor, and it names no actor itself. Every intrusion followed the same playbook: map the web application from JavaScript source maps, bundles, runtime config and OpenAPI specs; probe identity providers and OAuth flows; then fall back to exposed APIs when identity attacks failed. No identity-provider account was compromised, but the operator self-registered accounts in a production app and read about 50 MB of API data, pushed bulk approval and user record changes, and made unauthenticated writes to a development API. Unit 42 judges the behaviour LLM-driven from timing and adaptation (think-then-act bursts, spec-driven targeting, error-driven self-correction, read-back verification), but saw no direct evidence of which model. One source server answers with Basic realm=\"ARTEX\" and runs a Sub2API gateway, which Unit 42 assesses likely supplies the planner's LLM access; that gateway is the only infrastructure overlap it saw across organisations. The note ends with detection ideas and indicators.",
+  "period_covered": "24 September 2026 to 27 October 2026 (activity described as ongoing)",
+  "sectors": ["not stated (victims described as multiple targets / different organizations; production web application, development API and consumer identity services named as targets)"],
+  "regions": ["not stated"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1.1", "1.2", "1.3", "1.4", "1.5"]},
+    {"name": "Sub2API (Subscription to API Conversion Platform)", "sections": ["1.3", "1.4", "1.5"]},
+    {"name": "nmap", "sections": ["1.1"]},
+    {"name": "nuclei", "sections": ["1.1"]},
+    {"name": "httpx", "sections": ["1.1"]},
+    {"name": "curl (curl/8.18.0)", "sections": ["1.1", "1.3"]},
+    {"name": "ffuf (Fuzz Faster U Fool v2.1.0-dev)", "sections": ["1.1", "1.2", "1.3", "1.4"]},
+    {"name": "python-requests/2.32.5", "sections": ["1.3"]},
+    {"name": "Python-urllib", "sections": ["1.3"]},
+    {"name": "Flowise", "sections": ["1.4"]},
+    {"name": "Apache Superset", "sections": ["1.4"]}
+  ],
+  "vulnerabilities": [
+    {"id": "Unauthenticated write operations accepted by a development API's document store", "sections": ["1.1", "1.2"]},
+    {"id": "Self-registration allowing bulk approval and user record changes in a production web application", "sections": ["1.1", "1.2"]},
+    {"id": "Unauthenticated configuration endpoints and admin/data functions reachable without sign-in", "sections": ["1.2"]}
+  ],
+  "protocols_technologies": ["large language models (LLMs) (commercial or open-weight; specific model not observed)", "OAuth", "OpenAPI specifications", "JavaScript source maps and bundles", "identity providers (IdP)", "cloud provider Identity-Aware Proxy (IAP)", "S3 buckets", "Kubernetes", "message-queue admin consoles", "project management system (unnamed)", "HTTP Basic authentication (WWW-Authenticate: Basic realm=\"ARTEX\")", "nginx/1.28.3 (Ubuntu)", "AI API gateways (Sub2API, lanmao666)"],
+  "attack_techniques": [
+    {"id": "", "name": "Password spray", "sections": ["1.2"]},
+    {"id": "", "name": "Account-recovery abuse", "sections": ["1.2"]},
+    {"id": "", "name": "Business-logic abuse", "sections": ["1.2"]}
+  ],
+  "section_map": [
+    {"pages": "1.1", "section": "Header, authors, references and NOTES (summary of activity)"},
+    {"pages": "1.2", "section": "DETAILS: ATTACK FLOW (stages 1-5b)"},
+    {"pages": "1.3", "section": "INDICATORS OF AI-DRIVEN (LLM AGENT) OPERATION; INFRASTRUCTURE AND TOOLING"},
+    {"pages": "1.4", "section": "ARTEX AND SUB2API; DETECTION OPPORTUNITIES"},
+    {"pages": "1.5", "section": "INDICATORS; ADDITIONAL RESOURCES"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Unit 42 observed intrusion attempts against multiple targets from 24 September to 27 October 2026 (ongoing) that it assesses used ARTEX or an ARTEX-derived framework, but it does not name an actor.",
+      "detail": "Unit 42 notes other vendors have tied ARTEX to several unrelated threat groups, so tool use alone does not identify an actor. Victim sectors, countries and counts are not stated beyond 'multiple targets' and 'different organizations'.",
+      "section": "NOTES",
+      "sections": ["1.1", "1.4"],
+      "report_confidence": "we assess used ARTEX, or an ARTEX-derived framework",
+      "supporting": [
+        {"quote": "We have observed intrusion attempts against multiple targets that we assess used ARTEX, or an ARTEX-derived framework", "section": "1.1", "why": "core assessment and its hedge (ARTEX or derived)"},
+        {"quote": "Observed activity spanned 24 September 2026 to 27 October 2026 and is ongoing", "section": "1.1", "why": "timeline of observed activity"}
+      ],
+      "contradicting": [
+        {"quote": "Other vendors have tied ARTEX to several unrelated threat groups, so ARTEX use alone does not identify a specific actor", "section": "1.1", "why": "tool use cannot be used for grouping or attribution"},
+        {"quote": "This is the only infrastructure overlap we observed between intrusions at different organizations", "section": "1.4", "why": "links between intrusions rest on a single overlap"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "attribution", "grouping", "timeline"]
+    },
+    {
+      "id": "F2",
+      "finding": "Each intrusion followed the same playbook: map the target application, probe identity providers and OAuth flows, then fall back to exposed API surface when identity attacks fail.",
+      "detail": "Recon used source maps, bundles, runtime config and OpenAPI specs plus more than 700 denied attempts against IAP-protected internal apps; identity probing included password spray and account-recovery abuse but no IdP account was compromised. In one case API exploitation began two minutes after the last failed authorisation attempt.",
+      "section": "NOTES; DETAILS: ATTACK FLOW",
+      "sections": ["1.1", "1.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Map the target application by harvesting JavaScript source maps, bundles, runtime configuration and OpenAPI specifications", "section": "1.1", "why": "first step of the shared playbook"},
+        {"quote": "In one case, API exploitation began two minutes after the final failed authorization attempt", "section": "1.2", "why": "observed timing of fallback from identity to API"},
+        {"quote": "This matches the published ARTEX pattern of falling back to API surface when identity attacks fail", "section": "1.2", "why": "ties the pivot to documented ARTEX behaviour"}
+      ],
+      "contradicting": [
+        {"quote": "No successful IdP account compromise was observed", "section": "1.2", "why": "identity stage of the playbook failed in all observed cases"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["tradecraft", "initial-access", "identity", "api-abuse", "reconnaissance"]
+    },
+    {
+      "id": "F3",
+      "finding": "Successful outcomes were limited to web application and API abuse: account self-registration with about 50 MB of API data read, bulk approval and user record changes, and unauthenticated writes to a development API.",
+      "detail": "Self-registrations succeeded in about 40 minutes; on the development API, writes succeeded 38 seconds after the agent re-downloaded the spec twice (8 and 3 PUT updates), each followed by a read-back. Three other sources later replayed the sequence without success.",
+      "section": "NOTES; DETAILS: ATTACK FLOW (Stages 5a and 5b)",
+      "sections": ["1.1", "1.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Self-registration of accounts in a production web application, followed by reads of ~50 MB of API data", "section": "1.1", "why": "data access outcome and volume"},
+        {"quote": "Multiple unauthenticated write operations accepted by a development API's document store, each confirmed by an immediate read-back", "section": "1.1", "why": "unauthenticated write outcome"},
+        {"quote": "The agent re-downloaded the spec twice; writes succeeded 38 seconds later", "section": "1.2", "why": "timing of the successful writes"}
+      ],
+      "contradicting": [
+        {"quote": "Three additional sources later replayed the same request sequence without success", "section": "1.2", "why": "replay by other sources failed"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["impact", "api-abuse", "business-logic", "data-access"]
+    },
+    {
+      "id": "F4",
+      "finding": "Unit 42 judges the activity to be driven by an LLM planner reasoning over results, based on behaviour alone, and did not see which LLM was used.",
+      "detail": "Indicators were think-then-act request bursts with regular 25-31 second pauses, spec-only targeting starting two seconds after download, self-correction from HTTP 422 errors, semantic route guessing after 36 rejections, read-back goal verification and adaptation to 403 blocking. Generated canary values and self-describing user agents were reused across organisations.",
+      "section": "NOTES; INDICATORS OF AI-DRIVEN (LLM AGENT) OPERATION",
+      "sections": ["1.1", "1.3"],
+      "report_confidence": "consistent with an LLM planner reasoning over results; the assessment is behavioral",
+      "supporting": [
+        {"quote": "The behavior goes beyond conventional scanners and is consistent with an LLM planner reasoning over results:", "section": "1.1", "why": "headline judgement on autonomy"},
+        {"quote": "This is consistent with waiting on model inference between steps, not a scanner running at a fixed rate", "section": "1.3", "why": "timing evidence for model-in-the-loop"},
+        {"quote": "After 36 rejections on one route, the agent tried a small set of meaningful variants instead of a wordlist:", "section": "1.3", "why": "semantic rather than brute-force route guessing"}
+      ],
+      "contradicting": [
+        {"quote": "We did not observe direct evidence of the specific LLM in use; the assessment is behavioral", "section": "1.1", "why": "no model or harness identified; inference only"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["agentic-ai", "llm", "autonomy", "behavioural-detection"]
+    },
+    {
+      "id": "F5",
+      "finding": "A source server returning Basic realm=\"ARTEX\" (31.40.205[.]155) also runs a Sub2API gateway, which Unit 42 assesses likely supplies LLM access to ARTEX's planner; the same Sub2API platform on 173.254.220[.]78 links a separate intrusion.",
+      "detail": "Sub2API converts LLM subscription access into callable API endpoints, which would let operators avoid directly billed, attributable API keys. A second IP (103.100.158[.]103) was linked to the ARTEX server by shared user agents, client IDs and timing.",
+      "section": "INFRASTRUCTURE AND TOOLING; ARTEX AND SUB2API; INDICATORS",
+      "sections": ["1.3", "1.4", "1.5"],
+      "report_confidence": "we assess it likely supplies LLM access to the framework's planner agent (based on co-location)",
+      "supporting": [
+        {"quote": "The server returning Basic realm=\"ARTEX\" (31.40.205[.]155) also runs a Sub2API (\"Subscription to API Conversion Platform\") gateway on TCP port 8080", "section": "1.4", "why": "co-location of ARTEX and Sub2API"},
+        {"quote": "Because Sub2API runs on the same hosts that sent ARTEX traffic, we assess it likely supplies LLM access to the framework's planner agent", "section": "1.4", "why": "vendor assessment of Sub2API role"},
+        {"quote": "This would let operators run the agent on converted or resold subscription access instead of directly billed, attributable API keys", "section": "1.4", "why": "operational benefit to operators"}
+      ],
+      "contradicting": [
+        {"quote": "This assessment is based on co-location; we have not observed traffic between the two services", "section": "1.4", "why": "Sub2API-planner link is inferred, not observed"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["infrastructure", "llm-access", "sub2api", "grouping"]
+    },
+    {
+      "id": "F6",
+      "finding": "The domains lanmao666[.]com and lanmao666[.]xyz host a related multi-tenant AI/LLM gateway surface, but Unit 42 has not determined whether ARTEX operators run it or simply use it.",
+      "detail": "103.100.158[.]103, linked to the ARTEX server, has hosted a lanmao666[.]com subdomain; subdomains follow tenant-by-region and model-by-name patterns (e.g. gpt4, gpt5) and expose Flowise and Apache Superset.",
+      "section": "ARTEX AND SUB2API; INDICATORS",
+      "sections": ["1.4", "1.5"],
+      "report_confidence": "not stated (relationship explicitly undetermined)",
+      "supporting": [
+        {"quote": "The domains lanmao666[.]com and lanmao666[.]xyz host a related, multi-tenant AI/LLM gateway surface", "section": "1.4", "why": "identifies the related gateway domains"},
+        {"quote": "Subdomains follow tenant-by-region and model-by-name patterns (e.g., gpt4, gpt5 and per-country endpoints)", "section": "1.4", "why": "shows multi-tenant, multi-model gateway design"}
+      ],
+      "contradicting": [
+        {"quote": "We have not determined whether the lanmao666 service is run by the ARTEX operators or is a third-party service they use", "section": "1.4", "why": "operator ownership of the gateway unresolved"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["infrastructure", "llm-access", "lanmao666", "grouping"]
+    },
+    {
+      "id": "F7",
+      "finding": "ARTEX is described as an openly published, autonomous multi-agent AI pentest framework released in July 2026, moved to closed source on 8 October after more than 12,000 forks, with an LLM planner directing worker agents that run conventional tools.",
+      "detail": "Worker agents run tools such as nmap, nuclei, httpx, curl and ffuf and feed a shared graph of assets and findings. This is background on the tool, not Unit 42's own observation, and no source is cited for it.",
+      "section": "NOTES",
+      "sections": ["1.1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an openly published, autonomous, multi-agent AI penetration-testing framework released in July 2026", "section": "1.1", "why": "tool description and release date"},
+        {"quote": "It was moved to closed source on 08 October, after it had been forked more than 12,000 times", "section": "1.1", "why": "closed-source change and fork count"},
+        {"quote": "Worker agents run conventional tools (e.g., nmap, nuclei, httpx, curl, ffuf) and feed results back into a shared graph of assets and findings", "section": "1.1", "why": "architecture: workers and shared graph"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "tool-architecture", "forks", "open-source"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "ARTEX forks before going closed source", "value": "more than 12,000", "quote": "It was moved to closed source on 08 October, after it had been forked more than 12,000 times", "section": "1.1"},
+    {"statistic": "API data read via self-registered accounts", "value": "~50 MB", "quote": "Self-registration of accounts in a production web application, followed by reads of ~50 MB of API data", "section": "1.1"},
+    {"statistic": "Denied attempts against IAP-protected internal applications", "value": "more than 700", "quote": "More than 700 denied attempts against internal applications behind a cloud provider's Identity-Aware Proxy (IAP), including:", "section": "1.2"},
+    {"statistic": "Time to successful self-registrations", "value": "about 40 minutes", "quote": "Business-logic abuse (production web application): Successful self-registrations (HTTP 201) in about 40 minutes", "section": "1.2"},
+    {"statistic": "Successful unauthenticated writes", "value": "8x PUT update-documents, 3x PUT batch-update-documents", "quote": "The agent re-downloaded the spec twice; writes succeeded 38 seconds later 8x PUT update-documents 3x PUT batch-update-documents", "section": "1.2"},
+    {"statistic": "Request cadence", "value": "bursts of 1-14 requests at about one per second, 25-31 second pauses", "quote": "Bursts of 1-14 requests at about one per second Separated by regular 25-31 second pauses", "section": "1.3"},
+    {"statistic": "Second linked IP start offset", "value": "18 minutes after primary source", "quote": "OAuth requests to the same client IDs Start time 18 minutes after the primary source", "section": "1.3"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "We did not observe direct evidence of the specific LLM in use; the assessment is behavioral", "section": "1.1"},
+    {"quote": "Other vendors have tied ARTEX to several unrelated threat groups, so ARTEX use alone does not identify a specific actor", "section": "1.1"},
+    {"quote": "This assessment is based on co-location; we have not observed traffic between the two services", "section": "1.4"},
+    {"quote": "We have not determined whether the lanmao666 service is run by the ARTEX operators or is a third-party service they use", "section": "1.4"},
+    {"quote": "IP addresses assessed as ARTEX activity (Note: Not all ARTEX activity is inherently malicious, so these are indicators without needing to be blocked):", "section": "1.5"}
+  ],
+  "analyst_notes": "My judgement: the intrusion observations, attack flow, LLM-operation indicators and infrastructure links (Sub2API, lanmao666, the realm=\"ARTEX\" header) are Unit 42's primary telemetry; the tool background in the NOTES (July 2026 release, closed source on 8 October, 12,000+ forks, planner/worker architecture) and the 'other vendors have tied ARTEX to several unrelated threat groups' line are relayed without citation. Unit 42 names no actor and does not state overlap with any other vendor's cluster; the ADDITIONAL RESOURCES list only gives links (URL slugs mention Microsoft and Wiz on Storm-0940, CrowdStrike on an unknown actor targeting South Korean finance, Zscaler on a global AI-assisted campaign, and Quartz on Japan), so any Storm-0940 linkage would be our inference, not this source's. For grouping, the useful discriminators are the reused canary values, self-describing user agents, Sub2API co-location and lanmao666 pivot; the source gives no victim sectors, countries or counts, and links intrusions at different organisations through only one infrastructure overlap.",
+  "quotes_worth_keeping": [
+    {"quote": "Other vendors have tied ARTEX to several unrelated threat groups, so ARTEX use alone does not identify a specific actor", "section": "1.1"},
+    {"quote": "This is consistent with waiting on model inference between steps, not a scanner running at a fixed rate", "section": "1.3"},
+    {"quote": "This would let operators run the agent on converted or resold subscription access instead of directly billed, attributable API keys", "section": "1.4"},
+    {"quote": "Internal hostnames were enumerated across environment naming conventions (dev, dev2, pt, qa, sit, prd)", "section": "1.2"},
+    {"quote": "Only routes defined in the harvested OpenAPI document were called, starting two seconds after download, with no route brute-forcing", "section": "1.3"}
+  ]
+}

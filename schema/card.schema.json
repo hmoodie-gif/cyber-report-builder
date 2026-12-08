@@ -1,0 +1,287 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/hmoodie-gif/report-builder/main/schema/card.schema.json",
+ "title": "Report Builder card",
+ "description": "One piece of evidence: a card in a pack's extracted data, in a pack-data.json, in an imported pack file, or a runtime builder's cards/<id> document (PACK-SPEC.md, \"Card\"). Its type must be a key of the report's manifest types: a pack's own schema adds that list as an enum. This file is the published contract (schema/, #51). The page's own readers (rtCard, rtTable, rtManifest, sanitize in engine/template.html) and validate_pack.py follow the same rules, and tests/test_schema.py holds all three to the same answers on tests/fixtures/schema/. Where the page can read a document that breaks a rule here, it drops or shortens the part named and says why with a reason code (schema/reasons.json). Lengths count characters as JavaScript does (UTF-16 code units).",
+ "type": "object",
+ "required": [
+  "id",
+  "type",
+  "title"
+ ],
+ "properties": {
+  "id": {
+   "$ref": "#/$defs/id"
+  },
+  "type": {
+   "type": "string",
+   "description": "A key from the manifest's types."
+  },
+  "v": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1,
+   "description": "Format version of cards/* (desktop/lib/formats.js); missing means 1. A card from a newer builder is not shown."
+  },
+  "ord": {
+   "type": "number",
+   "description": "Library order (runtime builders): lowest first, then by id."
+  },
+  "title": {
+   "type": "string",
+   "maxLength": 20000,
+   "pattern": "\\S",
+   "description": "Not blank."
+  },
+  "body": {
+   "type": "string",
+   "maxLength": 60000
+  },
+  "quote": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "source": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "loc": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "citation": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "cquote": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "cloc": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "sub": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "snip": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "itemSnip": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "cardTitle": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "drawerTitle": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "search": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "quoteFooter": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "cquoteFooter": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "quoteLabel": {
+   "type": "string",
+   "maxLength": 20000
+  },
+  "bodyFormat": {
+   "enum": [
+    "text",
+    "md"
+   ]
+  },
+  "quotes": {
+   "type": "array",
+   "maxItems": 40,
+   "items": {
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 20000,
+      "minLength": 1
+     },
+     "src": {
+      "type": "string",
+      "maxLength": 400
+     }
+    }
+   }
+  },
+  "links": {
+   "type": "array",
+   "maxItems": 40,
+   "items": {
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "properties": {
+     "url": {
+      "$ref": "#/$defs/url"
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 300
+     }
+    }
+   }
+  },
+  "facts": {
+   "$ref": "#/$defs/facts"
+  },
+  "detailFacts": {
+   "$ref": "#/$defs/facts"
+  },
+  "chips": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "ids": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "$ref": "#/$defs/id"
+      }
+     }
+    }
+   }
+  },
+  "refs": {
+   "type": "array",
+   "maxItems": 200,
+   "items": {
+    "$ref": "#/$defs/id"
+   }
+  },
+  "cites": {
+   "type": "array",
+   "maxItems": 500,
+   "description": "The sources the card rests on, many to many (DATA-MODEL.md, \"Which sources a card cites\"): each a citekey from the Sources register and a location. The page leaves out an entry without a citekey or a p. N / §N location (cite-entry) and reads an unknown role as supports (cite-role).",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "loc"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^\\s*[A-Za-z][A-Za-z0-9-]{2,63}\\s*$",
+      "description": "A citekey: 3 to 64 letters, digits or -, starting with a letter."
+     },
+     "loc": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^\\s*(?:pp?\\.|§)\\s?\\S",
+      "description": "Where in the source: p. N, pp. N-M or §N."
+     },
+     "quote": {
+      "type": "string",
+      "maxLength": 20000
+     },
+     "role": {
+      "enum": [
+       "supports",
+       "qualifies",
+       "contradicts",
+       "context"
+      ],
+      "description": "Missing means supports."
+     },
+     "eid": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:~-]{0,99}$",
+      "description": "An evidence id of the report's own (optional)."
+     }
+    }
+   }
+  },
+  "drawer": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "body",
+     "quote",
+     "cquote",
+     "quotes",
+     "facts",
+     "links",
+     "chips"
+    ]
+   }
+  },
+  "meta": {
+   "type": "object",
+   "maxProperties": 40,
+   "propertyNames": {
+    "maxLength": 60
+   },
+   "additionalProperties": {
+    "type": [
+     "string",
+     "number",
+     "boolean"
+    ],
+    "maxLength": 2000
+   }
+  }
+ },
+ "additionalProperties": true,
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^(?=.{1,64}$)[A-Za-z0-9](?:[A-Za-z0-9._:-]| (?=[A-Za-z0-9._:-]))*$",
+   "description": "1 to 64 letters, digits, '.', '_', ':', '-' or single spaces, starting with a letter or digit."
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\s\\\"'<>]+$",
+   "maxLength": 2000,
+   "description": "An http or https link. Any other link is left out when the page reads it."
+  },
+  "facts": {
+   "type": "array",
+   "maxItems": 60,
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "maxLength": 200
+     },
+     {
+      "maxLength": 4000
+     },
+     {
+      "$ref": "#/$defs/url"
+     }
+    ],
+    "description": "[label, value] or [label, value, url]"
+   }
+  }
+ }
+}

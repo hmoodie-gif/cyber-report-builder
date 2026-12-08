@@ -1,0 +1,183 @@
+{
+  "citekey": "unit422026redteamingtools",
+  "short_name": "Unit 42: ARTEX and AI-powered red teaming tools (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/",
+  "file_md": "unit422026redteamingtools.md",
+  "file_pdf": "",
+  "clipped": "2026-11-13",
+  "clipper_published": "2026-11-11",
+  "title": "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know",
+  "publisher": "Palo Alto Networks Unit 42",
+  "authors": ["Samantha Stallings", "Cuong Dinh", "Richard Emerson"],
+  "published": "2026-11-11",
+  "published_page": "not stated",
+  "report_type": "guidance",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Unit 42 says it has seen ARTEX used in real intrusions and counts 609 exposed ARTEX hosts and 1,323 exposed CyberStrikeAI hosts among 14 AI red-team tools it studied, and it advises defenders to hunt operator behaviour rather than indicators.",
+  "summary": "Unit 42 describes a fast-growing set of AI-enabled red teaming and penetration testing tools that attackers are using to run offensive operations autonomously. Its direct in-the-wild evidence is for ARTEX only: incident response cases where the attacker's server hosted an ARTEX console or used ARTEX-linked infrastructure, and a coordinated ARTEX campaign against customer cloud environments found by Managed Threat Hunting. For CyberStrikeAI it reports exposure (1,323 internet-facing hosts as of October 2026, against 609 for ARTEX, with 21 running both). Another 12 tools are named in a four-category table with no statement about attacker use. Unit 42 says ARTEX turned public password reset pages and exposed APIs into cloud access, sometimes in under a day, without exploiting a software vulnerability, and lists behavioural hallmarks such as think-then-act pauses and canary inputs. It notes that a different tool, Cairn, produced hundreds of thousands of noisy requests from one IP address. Mitigations centre on removing public attack maps, hardening self-service flows, protecting federated identities, hunting behaviour and, tentatively, defensive deception. The author of ARTEX has made it closed-source.",
+  "period_covered": "to October 2026 (host counts as of October 2026); intrusion dates not stated",
+  "sectors": ["retail", "consulting", "cross-sector (any internet-exposed asset)"],
+  "regions": ["worldwide (not itemised)"],
+  "threat_actors": [],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["0", "1", "2", "5", "10", "11.1"], "in_the_wild": "Observed: Unit 42 says it has observed ARTEX used in intrusion attempts against multiple targets; Incident Response investigated multiple intrusions with an ARTEX console or ARTEX-associated infrastructure and user agents; Managed Threat Hunting tracked a coordinated ARTEX campaign against customer cloud environments (retail, consulting). 609 internet-facing ARTEX hosts as of October 2026."},
+    {"name": "CyberStrikeAI", "sections": ["0", "2"], "in_the_wild": "Exposure only: 1,323 internet-facing hosts running it as of October 2026 (21 also running ARTEX). The text does not describe any attack or intrusion using it; no in-the-wild attacker use is stated."},
+    {"name": "Cairn", "sections": ["2", "8"], "in_the_wild": "Studied by Unit 42, which says it generated hundreds of thousands of noisy, high-frequency requests across multiple edge protocols from a single origin IP address. The text does not say who operated it or whether that was an attack on a victim; no attacker use is stated."},
+    {"name": "PentAGI", "sections": ["2"], "in_the_wild": "Named in the agent-led testing category only. No in-the-wild use stated."},
+    {"name": "AutoHunter", "sections": ["2"], "in_the_wild": "Named in the agent-led testing category only. No in-the-wild use stated."},
+    {"name": "ARL", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "ARL-Next", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "Scope Sentry", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "Nemo", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "XingRin", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "OpenEASD", "sections": ["2"], "in_the_wild": "Named in the reconnaissance and attack-surface management category only. No in-the-wild use stated."},
+    {"name": "DeepAudit", "sections": ["2"], "in_the_wild": "Named in the source-code auditing and verification category only. No in-the-wild use stated."},
+    {"name": "AIxVuln", "sections": ["2"], "in_the_wild": "Named in the source-code auditing and verification category only. No in-the-wild use stated."},
+    {"name": "AI-Infra-Guard", "sections": ["2"], "in_the_wild": "Named in the AI-system security assessment category only. No in-the-wild use stated."},
+    {"name": "DeepSeek (LLM)", "sections": ["4"], "in_the_wild": "Named as an example LLM that, combined with off-the-shelf tooling, lets financially motivated actors run concurrent intrusions; no specific incident stated."}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["LLMs", "OpenAPI specifications", "source maps", "password reset and registration flows", "federated identity providers", "cloud keys and storage buckets", "VPN appliances", "application delivery controller", "certificate transparency", "content delivery network (CDN)", "Cortex XDR", "XSIAM"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "0", "section": "Lead (untitled introduction)"},
+    {"pages": "1", "section": "Why Is ARTEX Such an Effective Tool for Attackers?"},
+    {"pages": "2", "section": "AI-Powered Red Teaming and Pentesting Ecosystem Infrastructure"},
+    {"pages": "3-9", "section": "Implications For Defenders (with subsections 4 to 9)"},
+    {"pages": "10", "section": "Recognizing an AI-Driven Operator"},
+    {"pages": "11.1-11.2", "section": "Conclusion and Mitigations for ARTEX Attacks"},
+    {"pages": "12", "section": "Additional Resources"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Unit 42 says it has seen ARTEX used by attackers in the wild, in incident response cases and in a coordinated campaign against customer cloud environments.",
+      "detail": "This is the only tool in the comparison for which the source describes attacker use. Counts of intrusions, victims and dates are not given in the text, and the linked Unit 42 intelligence note is not part of it.",
+      "section": "Lead",
+      "sections": ["0"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Our Incident Response team investigated multiple intrusions in which the attacker’s server hosted an ARTEX console or used infrastructure and user agents associated with ARTEX.", "section": "0", "why": "incident response evidence of ARTEX use"},
+        {"quote": "Separately, Unit 42 Managed Threat Hunting tracked a coordinated ARTEX campaign against customer cloud environments in sectors worldwide, including retail and consulting.", "section": "0", "why": "second, independent observation of a campaign"}
+      ],
+      "contradicting": [
+        {"quote": "Emerging alternatives are rapidly filling the void, introducing new capabilities that threat actors will inevitably co-opt.", "section": "0", "why": "use of the other tools is a prediction, not an observation"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "outcomes", "incident-response", "threat-hunting", "cloud", "in-the-wild"]
+    },
+    {
+      "id": "F2",
+      "finding": "Unit 42 counted 1,323 internet-facing hosts running CyberStrikeAI and 609 running ARTEX as of October 2026, and analysed 14 AI red-team tools in four categories.",
+      "detail": "The count shows exposure, not attacker use: it does not say how many hosts were attacker-operated, and for the 12 other tools it states no in-the-wild use. 21 hosts ran both. The other 12 tools are named only in a category table.",
+      "section": "AI-Powered Red Teaming and Pentesting Ecosystem Infrastructure",
+      "sections": ["2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "As of October 2026, Unit 42 identified 1,323 internet-facing hosts running CyberStrikeAI and 609 running ARTEX. Notably, 21 hosts were running both at the same time.", "section": "2", "why": "exposure counts for the two main tools"},
+        {"quote": "Unit 42 analyzed 14 tools across the pentesting and red-teaming tool ecosystem, highlighting 12 emerging tools alongside CyberStrikeAI and ARTEX.", "section": "2", "why": "scope of the comparison"}
+      ],
+      "contradicting": [
+        {"quote": "Resources available through Unit 42 Threat Intel Services include a deeper technical analysis of Unit 42’s observations of the AI-powered red-team ecosystem.", "section": "11.2", "why": "fuller ecosystem analysis is withheld; this post is a summary"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cyberstrikeai", "artex", "exposure", "ecosystem", "pentagi", "cairn"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX is a free, open-source, multi-agent penetration testing framework that needs little more than LLM access, which Unit 42 says lowers the skill needed for adaptive intrusions.",
+      "detail": "First published in mid-2026 and widely forked. The author later made the repository closed-source and stopped public development. Unit 42 names DeepSeek as an example LLM that gives financially motivated actors cheap compute. The text does not describe the agent roles or models in detail.",
+      "section": "Why Is ARTEX Such an Effective Tool for Attackers?; Lowered Skill Floor for Attackers",
+      "sections": ["0", "1", "4"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an open-source, multi-agent AI penetration testing framework first published in mid-2026. It has been widely forked since.", "section": "1", "why": "what ARTEX is and how it spread"},
+        {"quote": "Off-the-shelf tooling combined with LLMs like DeepSeek allows financially motivated actors to launch and manage dozens of complex, concurrent network intrusions for minimal compute cost.", "section": "4", "why": "claimed effect on attacker skill and cost"}
+      ],
+      "contradicting": [
+        {"quote": "External scrutiny has already disrupted project lifecycles: the author of ARTEX recently made the repository closed-source and ceased public development to prevent misuse.", "section": "0", "why": "public development has stopped, though forks continue"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "architecture", "cost", "llm", "deepseek", "open-source"]
+    },
+    {
+      "id": "F4",
+      "finding": "Unit 42 says ARTEX operators turned public password reset pages and exposed APIs into cloud access, sometimes in under a day, without exploiting any software vulnerability.",
+      "detail": "Its observed hallmarks include think-then-act pauses of 25 to 31 seconds, more than 200 client secrets validated in about three minutes, and recheck loops every 48 seconds for three days. Counts of how many intrusions reached the cloud are not stated.",
+      "section": "Risk of Internet-Exposed Assets; Recognizing an AI-Driven Operator",
+      "sections": ["5", "10"],
+      "report_confidence": "\"Seen together, they point to autonomous tooling.\"",
+      "supporting": [
+        {"quote": "Attackers using the autonomous AI penetration testing framework ARTEX are turning public password reset pages and exposed APIs into a path to cloud access, sometimes in less than a day.", "section": "5", "why": "headline outcome and speed"},
+        {"quote": "Unit 42 Incident Response and Managed Threat Hunting teams observed this activity across multiple organizations and sectors, without exploiting a single software vulnerability.", "section": "5", "why": "observed across organisations, no vulnerability used"},
+        {"quote": "Bursts of one to 14 requests about a second apart, then a pause of 25–31 seconds, consistent with an agent waiting on a model inference call", "section": "10", "why": "measured think-then-act timing"}
+      ],
+      "contradicting": [
+        {"quote": "Any one of these traits could come from an unusually configured tool or a person testing an API by hand. Seen together, they point to autonomous tooling.", "section": "10", "why": "no single hallmark proves automation"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "outcomes", "autonomy", "exposure", "detection", "cloud", "identity"]
+    },
+    {
+      "id": "F5",
+      "finding": "Unit 42 found humans still took part in the ARTEX activity it observed, and says AI tooling changes pace and persistence rather than inventing new attacks.",
+      "detail": "In one engagement the attacker moved from scripted clients to a desktop browser for the password reset and first token request, which Unit 42 reads as a human or browser automation for the most sensitive steps. Unit 42 does not break down how much work agents did versus humans.",
+      "section": "Recognizing an AI-Driven Operator; Conclusion and Mitigations for ARTEX Attacks",
+      "sections": ["10", "11.1"],
+      "report_confidence": "\"This suggests a human in the loop, or browser automation\"",
+      "supporting": [
+        {"quote": "In one engagement, the attacker switched from scripted clients to a desktop browser for the password reset and first token request.", "section": "10", "why": "observed human-like step in the sequence"},
+        {"quote": "AI-driven tooling is not inventing new attacks. Self-service abuse, exposed APIs and stored credentials are long-standing weak points.", "section": "11.1", "why": "techniques are old; tooling is new"},
+        {"quote": "An ARTEX operator can test every exposed workflow in parallel and switch routes within minutes of being blocked. It can act on a stolen credential within a minute of finding it.", "section": "11.1", "why": "pace and persistence of the agent"}
+      ],
+      "contradicting": [
+        {"quote": "This suggests a human in the loop, or browser automation, for the most sensitive steps.", "section": "10", "why": "Unit 42 cannot tell a human from browser automation"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "human-in-the-loop", "autonomy", "outcomes", "failure-modes"]
+    },
+    {
+      "id": "F6",
+      "finding": "Unit 42 recommends detecting AI red-team tools by behaviour rather than indicators, and says Cairn, one tool it studied, was noisy enough to be blocked at the network edge.",
+      "detail": "Cairn produced hundreds of thousands of requests across multiple edge protocols from one IP address. The deception idea (identical generic errors or silent throttling) is a possibility Unit 42 describes, and no measured effect of any defence is given.",
+      "section": "Current AI-Powered Frameworks Are Noisy; Defensive Deception Could Help; Conclusion and Mitigations",
+      "sections": ["8", "9", "11.1"],
+      "report_confidence": "\"Defenders may be able to take advantage of this\"",
+      "supporting": [
+        {"quote": "In our study of a tool called Cairn, it generated hundreds of thousands of noisy, high-frequency requests across multiple edge protocols from a single origin IP address.", "section": "8", "why": "measured noise from one named tool"},
+        {"quote": "Because the framework is open source and widely forked, indicator-based detection will not keep up.", "section": "11.1", "why": "reason to hunt behaviour, not indicators"},
+        {"quote": "When a target serves identical, generic error codes or enforces silent connection throttling, an AI agent lacks the contextual cues needed to adapt.", "section": "9", "why": "proposed deception measure"}
+      ],
+      "contradicting": [
+        {"quote": "Defenders may be able to take advantage of this to trick attackers using AI-powered red teaming tools into wasting resources.", "section": "9", "why": "deception is a possibility, with no measured result"},
+        {"quote": "Current autonomous frameworks prioritize rapid trial-and-error over stealth.", "section": "8", "why": "noise is a trait of current tools and may not last"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["cairn", "artex", "detection", "deception", "failure-modes", "mitigation"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Internet-facing CyberStrikeAI hosts", "value": "1,323 (October 2026)", "quote": "As of October 2026, Unit 42 identified 1,323 internet-facing hosts running CyberStrikeAI and 609 running ARTEX.", "section": "2"},
+    {"statistic": "Internet-facing ARTEX hosts", "value": "609 (October 2026)", "quote": "As of October 2026, Unit 42 identified 1,323 internet-facing hosts running CyberStrikeAI and 609 running ARTEX.", "section": "2"},
+    {"statistic": "Hosts running both tools", "value": "21", "quote": "Notably, 21 hosts were running both at the same time.", "section": "2"},
+    {"statistic": "Tools analysed", "value": "14 (12 emerging plus CyberStrikeAI and ARTEX)", "quote": "Unit 42 analyzed 14 tools across the pentesting and red-teaming tool ecosystem, highlighting 12 emerging tools alongside CyberStrikeAI and ARTEX.", "section": "2"},
+    {"statistic": "Think-then-act cadence", "value": "1 to 14 requests about a second apart, then a 25-31 second pause", "quote": "Bursts of one to 14 requests about a second apart, then a pause of 25–31 seconds, consistent with an agent waiting on a model inference call", "section": "10"},
+    {"statistic": "Client secrets validated", "value": "more than 200 in about three minutes", "quote": "More than 200 client secrets validated in about three minutes", "section": "10"},
+    {"statistic": "Recheck loop", "value": "every 48 seconds for three days", "quote": "Polling every 48 seconds for three days, and attack sequences replayed identically about 30 seconds apart", "section": "10"},
+    {"statistic": "Cairn request volume", "value": "hundreds of thousands from a single origin IP address", "quote": "In our study of a tool called Cairn, it generated hundreds of thousands of noisy, high-frequency requests across multiple edge protocols from a single origin IP address.", "section": "8"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Any one of these traits could come from an unusually configured tool or a person testing an API by hand. Seen together, they point to autonomous tooling.", "section": "10"},
+    {"quote": "This suggests a human in the loop, or browser automation, for the most sensitive steps.", "section": "10"},
+    {"quote": "Resources available through Unit 42 Threat Intel Services include a deeper technical analysis of Unit 42’s observations of the AI-powered red-team ecosystem.", "section": "11.2"}
+  ],
+  "analyst_notes": "My judgement: Unit 42 gives first-hand in-the-wild evidence only for ARTEX, and does not say how many intrusions, victims or dates sit behind it; CyberStrikeAI is evidenced by exposure counts alone, and the other 12 tools are only named in a table, so do not read this source as showing attacker use of them. Exposure counts do not separate attacker-run hosts from legitimate red-team installs. The text prints no author or date; the date (2026-11-11) and authors come from the page metadata supplied with the task, not the clipped text. This is a vendor summary with product promotion (Cortex XDR, XSIAM, Threat Intel Services) and points to fuller material it does not reproduce.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX and other red-teaming platforms are free, quick to deploy and need little more than access to a large language model (LLM).", "section": "1"},
+    {"quote": "Because these autonomous platforms cannot target what they cannot find, continuous discovery and mitigation of exposed edge assets remains an effective barrier against automated campaigns.", "section": "5"},
+    {"quote": "How the operator behaves is more durable, and the behavior across our observations consistently pointed to an automated planner reacting to what it sees.", "section": "10"},
+    {"quote": "Autonomous tooling probes faster than people can review alerts. Defenses need to block by default and remove the credentials these tools are looking for.", "section": "11.1"}
+  ]
+}

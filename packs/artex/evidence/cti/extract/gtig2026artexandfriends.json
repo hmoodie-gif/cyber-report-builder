@@ -1,0 +1,217 @@
+{
+  "citekey": "gtig2026artexandfriends",
+  "short_name": "GTIG/Mandiant: ARTEX and Friends (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+  "file_md": "gtig2026artexandfriends.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-30",
+  "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+  "publisher": "Google Threat Intelligence Group (GTIG) / Mandiant (Google Cloud)",
+  "authors": ["Aurora Blum", "David Mainor", "Rohit Nambiar", "Omar ElAhdan", "Matthew McWhirt", "Will Silverstone", "Bhavesh Dhake", "Chris Busse"],
+  "published": "2026-10-30",
+  "published_page": null,
+  "report_type": "vendor research blog",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "GTIG and Mandiant have seen several threat actors, from financially motivated extortion groups to suspected PRC-nexus clusters including UNC7228 (overlapping Microsoft's STORM-0940), use the open-source ARTEX framework in real intrusions since late August 2026, with fast, noisy, machine-speed activity.",
+  "summary": "Since late August 2026, GTIG and Mandiant have seen multiple threat actors use open-source multi-agent pentesting frameworks, chiefly ARTEX, in incident response engagements. ARTEX is a Go-based, multi-agent C2 and pentesting platform from the GitHub user Autumn-27. Its creator took the repository down in October 2026 because of abuse, but forks such as ScopeWeaver and a commercial ARTEX PRO keep it in circulation. Users span the motivational spectrum: GTIG tracks one campaign as UNC7228, which overlaps Microsoft's PRC-nexus STORM-0940 and which Wiz has tracked hitting US and European enterprise software, industrial automation, semiconductor and telecommunications organisations. Other financially motivated and suspected PRC-nexus clusters hit US government, technology, chemicals and materials, and manufacturing organisations. Operators often handed ARTEX stolen credentials and let it run the next stages. Its activity shows up as 2 to 25 second bursts, heavy trial and error, MySQL log poisoning to plant JSP webshells, and incremental 'artex-probe-*' style naming. GTIG assesses with high confidence that cyber crime actors will keep adopting these tools, while stealth-focused actors are less likely to use public versions. The second half of the post is Mandiant's five-layer defensive guidance.",
+  "period_covered": "late August to October 2026 (ARTEX in-the-wild use); LLM-adversary evolution from late 2025",
+  "sectors": ["enterprise software", "industrial automation", "semiconductor manufacturing and design", "telecommunications", "government", "technology", "chemicals and materials", "manufacturing", "financial (Asia, via public reporting)", "system integrators (PentAGI)", "aerospace (PentAGI)"],
+  "regions": ["United States", "Europe", "Asia"],
+  "threat_actors": [
+    {"name": "UNC7228", "aliases_in_report": ["STORM-0940 (Microsoft, PRC-nexus)", "campaign tracked by Wiz Research"], "sections": ["6.1"]},
+    {"name": "financially motivated threat actors / extortion groups (unnamed)", "aliases_in_report": [], "sections": ["6.1", "6.2"]},
+    {"name": "additional suspected PRC-nexus clusters (unnamed)", "aliases_in_report": [], "sections": ["6.2"]},
+    {"name": "actor in public reporting of ARTEX targeting the financial sector in Asia (unnamed; link points to crowdstrike.com)", "aliases_in_report": [], "sections": ["6.2"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["4", "5", "6.1", "6.2", "6.3", "10"]},
+    {"name": "ScopeWeaver (ARTEX fork)", "sections": ["6.1"]},
+    {"name": "ARTEX PRO (commercial ARTEX version)", "sections": ["6.1"]},
+    {"name": "Hexstrike", "sections": ["4"]},
+    {"name": "CAIRN", "sections": ["4", "5"]},
+    {"name": "PentAGI", "sections": ["5", "8"]},
+    {"name": "JSP webshells (ARTEX-generated)", "sections": ["6.2"]},
+    {"name": "Cobalt Strike", "sections": ["5"]},
+    {"name": "Metasploit", "sections": ["5", "8"]},
+    {"name": "HONESTCUE", "sections": ["9.2"]},
+    {"name": "PROMPTSPY", "sections": ["9.2"]},
+    {"name": "ZeroHollow inference service", "sections": ["9.3"]},
+    {"name": "AgentZero", "sections": ["9.3"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Go", "Next.js", "LLM APIs (frontier and open source models)", "Active Directory", "Azure storage keys", "AWS permissions / security groups", "Weaver OA", "MySQL general_log", "JSP", "Java web servlet", "Kali Linux", "Azure App Service Kudu/SCM", "AD CS", "webhook services"],
+  "attack_techniques": [],
+  "section_map": [
+    {"pages": "1", "section": "ARTEX and Friends: Enter Agentic Offensive Frameworks"},
+    {"pages": "2", "section": "Google Threat Intelligence Group"},
+    {"pages": "3", "section": "Mandiant"},
+    {"pages": "4", "section": "Introduction"},
+    {"pages": "5", "section": "Observations in the Wild"},
+    {"pages": "6.1", "section": "ARTEX Framework"},
+    {"pages": "6.2", "section": "ARTEX Framework (part 2)"},
+    {"pages": "6.3", "section": "ARTEX Framework (part 3)"},
+    {"pages": "7", "section": "Observed ARTEX Activity Mapped along the phases of a targeted attack lifecycle"},
+    {"pages": "8", "section": "PentAGI Offensive Framework"},
+    {"pages": "9.1", "section": "Evolution of Autonomous Offensive Frameworks"},
+    {"pages": "9.2", "section": "Evolution of Autonomous Offensive Frameworks (part 2)"},
+    {"pages": "9.3", "section": "Evolution of Autonomous Offensive Frameworks (part 3)"},
+    {"pages": "10", "section": "Outlook"},
+    {"pages": "11", "section": "Defending Against AI-Enabled Attacks: Five Layers of Defense"},
+    {"pages": "12", "section": "How Adversarial Use of LLMs Changes the Attacker Timeline"},
+    {"pages": "13-15", "section": "Layer 1: Protect the Control Plane"},
+    {"pages": "16-18", "section": "Layer 2: Restrict Identities and Keys"},
+    {"pages": "19-21", "section": "Layer 3: Harden Configurations and Reduce Attack Paths"},
+    {"pages": "22-24", "section": "Layer 4: Application Protections"},
+    {"pages": "25-27", "section": "Layer 5: Detect Behavioral and Volumetric Change"},
+    {"pages": "28", "section": "Google Security Operations (SecOps)"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Since late August 2026, GTIG and Mandiant have observed multiple threat actors operating open-source multi-agent pentesting frameworks such as ARTEX in incident response engagements, with agents conducting significant parts of the attack lifecycle.",
+      "detail": "The frameworks named vary by paragraph (ARTEX, Hexstrike and CAIRN in the introduction; ARTEX, PentAGI and CAIRN later). GTIG says the use is corroborated by its research telemetry.",
+      "section": "Introduction; Observations in the Wild",
+      "sections": ["4", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Since late August 2026, we have observed threat actors actively operating popular open-source multi-agent pentesting platforms like ARTEX, PentAGI, CAIRN and other potentially custom harnesses within Mandiant incident response engagements; use of these platforms has been further corroborated by our research telemetry.", "section": "5", "why": "Primary IR observation, start date and telemetry corroboration"},
+        {"quote": "In these incidents, we have observed agentic activity conducting significant parts of the attack lifecycle (e.g., lateral movement, database exploitation, exfiltration preparation).", "section": "5", "why": "Which lifecycle phases agents carried out"},
+        {"quote": "Since this publication, GTIG and Mandiant have observed multiple threat actors abusing the open-source, agentic pentesting frameworks ARTEX, Hexstrike and CAIRN in incident response engagements to conduct a broad range of actions across multiple phases of the attack life cycle.", "section": "4", "why": "Multiple actors, multiple frameworks, multiple phases"}
+      ],
+      "contradicting": [
+        {"quote": "At the time of reporting, we assess that the current adversary use of autonomous offensive frameworks is still in early stages characterized by open source tools currently being used in low-sophisticated ways, resulting in broad and noisy, but still successful campaigns.", "section": "9.1", "why": "Limits the claim: use is early-stage and unsophisticated"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "agentic-ai", "incident-response", "timeline"]
+    },
+    {
+      "id": "F2",
+      "finding": "ARTEX is a Go-based, multi-agent LLM-driven pentesting and C2 platform by GitHub user Autumn-27; its creator took the repository down in October 2026 because of abuse, but forks including ScopeWeaver and ARTEX PRO keep it spreading.",
+      "detail": "The framework splits the attack lifecycle across six sub-agents and calls frontier and open source model APIs. GTIG lists observed capabilities from AD reconnaissance and privilege escalation to cloud profiling and custom webshells.",
+      "section": "ARTEX Framework",
+      "sections": ["6.1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an autonomous, multi-agent LLM-driven pentesting and offensive command-and-control (C2) platform written in Go with an embedded Next.js web console.", "section": "6.1", "why": "Tool architecture and language"},
+        {"quote": "Although the original repository was taken down by its creator in October 2026 due to widespread threat actor abuse, the framework continues to proliferate globally via community forks, including localized variations such as ScopeWeaver and a commercial version dubbed ARTEX PRO.", "section": "6.1", "why": "Takedown date, reason and named forks"},
+        {"quote": "GTIG has observed capabilities including automated Active Directory reconnaissance, privilege escalation, target cloud-infrastructure profiling (such as harvesting Azure storage keys), to the synthesis and deployment of custom webshells.", "section": "6.1", "why": "Capabilities GTIG says it has observed"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["artex", "tool-profile", "forks", "takedown"]
+    },
+    {
+      "id": "F3",
+      "finding": "GTIG tracks an ARTEX-linked campaign as UNC7228, which overlaps Microsoft's PRC-nexus STORM-0940 and which Wiz has tracked stealing data from US and European organisations since at least August 2026.",
+      "detail": "Victims span enterprise software, industrial automation, semiconductor manufacturing and design, and telecommunications; the actor typically went from first compromised account to deep access in about four hours, once in 15 minutes, and fell back to open proxies when blocked. Victim and speed detail is credited to Wiz.",
+      "section": "ARTEX Framework",
+      "sections": ["6.1"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "For example, the Wiz Research team has been tracking a campaign associated with ARTEX, which GTIG tracks as UNC7228, that overlaps with activity tracked by Microsoft as the PRC-nexus actor STORM-0940.", "section": "6.1", "why": "Cluster name and cross-vendor overlap"},
+        {"quote": "Wiz identified the targeting, compromise, and data theft affecting multiple entities in the US and Europe across the enterprise software, industrial automation, semiconductor manufacturing and design, and telecommunications industry verticals.", "section": "6.1", "why": "Victim geography and sectors, credited to Wiz"},
+        {"quote": "This actor has moved extremely quickly, typically moving from their first compromised account to deep system access in around four hours and in one case as rapidly as 15 minutes.", "section": "6.1", "why": "Speed of UNC7228 intrusions"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "unc7228", "storm-0940", "prc-nexus", "victimology"]
+    },
+    {
+      "id": "F4",
+      "finding": "Beyond UNC7228, GTIG and Mandiant saw multiple other actors, including financially motivated data theft extortion actors and further suspected PRC-nexus clusters, use ARTEX for post-compromise reconnaissance, lateral movement and privilege escalation.",
+      "detail": "Their operations hit US government, technology, chemicals and materials, and manufacturing organisations; the post also cites public reporting of ARTEX targeting finance in Asia. None of these other clusters is named and no victim counts are given.",
+      "section": "ARTEX Framework (part 2)",
+      "sections": ["6.1", "6.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Demonstrating broader adoption of ARTEX, GTIG and Mandiant observed multiple other threat actors using ARTEX for post-compromise reconnaissance, lateral movement, and privilege escalation in incident response investigations.", "section": "6.2", "why": "Primary observation of several other ARTEX users"},
+        {"quote": "This includes financially motivated threat actors who used the framework to facilitate data theft extortion, and additional suspected PRC-nexus clusters.", "section": "6.2", "why": "Motivations of the other ARTEX users"},
+        {"quote": "Their operations collectively impacted organizations across government, technology, chemicals and materials, and manufacturing sectors in the US, alongside public reporting of ARTEX targeting the financial sector in Asia.", "section": "6.2", "why": "Victim sectors and regions, collectively"}
+      ],
+      "contradicting": [
+        {"quote": "We anticipate that actors, who specialize in stealthy operations designed to maintain long-term access, are less likely to use the publicly available versions of these tools, though they may employ them for purposes of scale and speed, depending on operational priorities.", "section": "10", "why": "Tempers expectation of espionage actors using public ARTEX"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["attribution", "financially-motivated", "prc-nexus", "victimology", "grouping"]
+    },
+    {
+      "id": "F5",
+      "finding": "In several cases operators gave ARTEX compromised credentials and told it to run later attack stages, and its activity shows as short machine-speed bursts of roughly 2 to 25 seconds between longer pauses.",
+      "detail": "This shows the human-machine split: humans supply access and objectives, ARTEX executes. One operation logged 27 events in 23 seconds of AWS permission probing, and ARTEX fixed a 'script too large' error and redeployed in about 10 seconds.",
+      "section": "ARTEX Framework (part 2)",
+      "sections": ["6.2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In several cases, adversaries provided ARTEX with compromised credentials for the targeted organization, and instructed the framework to execute subsequent stages of the attack lifecycle.", "section": "6.2", "why": "Human role: supply credentials and instructions"},
+        {"quote": "While each of the intrusions exhibited extended pauses during operational phases, individual ARTEX execution sequences ran in compressed bursts of roughly 2 to 25 seconds.", "section": "6.2", "why": "Timing signature from logs and timestamps"},
+        {"quote": "In at least one operation, we observed 27 events in 23 seconds of active burst time, performing rapid probing of AWS permissions across different security groups.", "section": "6.2", "why": "Concrete burst example in AWS"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["artex", "human-vs-autonomous", "detection", "cloud"]
+    },
+    {
+      "id": "F6",
+      "finding": "ARTEX gets code execution through noisy trial and error, for example abusing a Weaver OA server's SQL API to poison MySQL logs into JSP webshells, and leaves incremental numeric markers in file, account and email names.",
+      "detail": "One attempt produced 240 log events and errors possibly from sub-agents overwriting each other; webshells had incrementing names (cl1217.jsp, f1219a.jsp, z1219.jsp) and probe files were named artex-probe-* with five-digit numbers. These are distinctive host artefacts for grouping and hunting.",
+      "section": "ARTEX Framework (part 2) and (part 3)",
+      "sections": ["6.2", "6.3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "In one instance, supplied with valid credentials, ARTEX accessed an external-facing Linux Weaver OA web server to execute SQL commands via exposed API calls.", "section": "6.2", "why": "Case example: target and access path"},
+        {"quote": "However, this process generated 240 log events and exhibited errors potentially caused by multiple sub-agents overwriting one another while pursuing the same objective.", "section": "6.2", "why": "Forensic noise and multi-agent error artefacts"},
+        {"quote": "In an attempt to pivot from a database-execution context to a system-execution context, ARTEX used an application-specific SQL API, accessible to the supplied-user credential, to modify the MySQL instance to write log files with a .jsp extension to publicly accessible locations.", "section": "6.2", "why": "MySQL log poisoning technique for webshells"}
+      ],
+      "contradicting": [
+        {"quote": "The SQL-commands executed were likely intended to poison MySQL logs into writing web-accessible JSP webshells.", "section": "6.2", "why": "Intent is hedged as 'likely'"},
+        {"quote": "Based on our visibility, it’s difficult to comment on the exact significance of these numbers or how they increment.", "section": "6.3", "why": "Meaning of naming markers not understood"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["artex", "tradecraft", "webshell", "host-artefacts", "hunting"]
+    },
+    {
+      "id": "F7",
+      "finding": "GTIG assesses with high confidence that cyber crime actors will keep incorporating autonomous offensive tools, while frameworks such as ARTEX currently trade stealth for speed.",
+      "detail": "GTIG expects stealth-focused, long-term-access actors to be less likely to use public versions, though they may for scale and speed. It notes that detecting such activity in time does not by itself stop the objective being reached.",
+      "section": "Outlook",
+      "sections": ["10"],
+      "report_confidence": "GTIG assesses with high confidence; \"highly likely that we will continue to see increasing threat actor adoption\"",
+      "supporting": [
+        {"quote": "Consequently, GTIG assesses with high confidence that cyber crime threat actors will continue incorporating autonomous offensive tools into their operations, given that the increased reach of their campaigns will likely compensate for any decreases in success rates.", "section": "10", "why": "The estimative judgement and its reasoning"},
+        {"quote": "Frameworks such as ARTEX compress attack timelines to machine speed; however, they currently trade stealth for velocity.", "section": "10", "why": "Speed versus stealth trade-off"},
+        {"quote": "Unrestricted autonomous execution generates forensic traffic, relies on recognizable identifiers, and leaves behind distinct code-level traces, increasing the likelihood of detection and mitigation.", "section": "10", "why": "Why ARTEX activity is detectable"}
+      ],
+      "contradicting": [
+        {"quote": "We anticipate that actors, who specialize in stealthy operations designed to maintain long-term access, are less likely to use the publicly available versions of these tools, though they may employ them for purposes of scale and speed, depending on operational priorities.", "section": "10", "why": "Adoption expectation differs by actor type"},
+        {"quote": "Additionally, detection and disruption/response are two different functions–simply detecting the attack in time does little to hinder objective completion.", "section": "10", "why": "Detectability does not equal defeat"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["outlook", "estimative", "cybercrime", "espionage"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "UNC7228 time from first compromised account to deep access", "value": "around four hours; in one case 15 minutes", "quote": "typically moving from their first compromised account to deep system access in around four hours and in one case as rapidly as 15 minutes", "section": "6.1"},
+    {"statistic": "ARTEX execution burst length", "value": "roughly 2 to 25 seconds", "quote": "individual ARTEX execution sequences ran in compressed bursts of roughly 2 to 25 seconds", "section": "6.2"},
+    {"statistic": "AWS permission probing burst", "value": "27 events in 23 seconds", "quote": "In at least one operation, we observed 27 events in 23 seconds of active burst time, performing rapid probing of AWS permissions across different security groups.", "section": "6.2"},
+    {"statistic": "Error recovery and snapshot deployment", "value": "17-snapshot instance in approximately 10 seconds", "quote": "ARTEX was capable of successfully adapting to errors quoting “script too large” by trimming the script and relaunching it to successfully deploy a 17-snapshot instance in approximately 10 seconds.", "section": "6.2"},
+    {"statistic": "Log events from Weaver OA code-execution attempt", "value": "240", "quote": "However, this process generated 240 log events and exhibited errors potentially caused by multiple sub-agents overwriting one another while pursuing the same objective.", "section": "6.2"},
+    {"statistic": "ARTEX sub-agents", "value": "six", "quote": "ARTEX abstracts the attack lifecycle across six specialized sub-agents.", "section": "6.1"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Based on our visibility, it’s difficult to comment on the exact significance of these numbers or how they increment.", "section": "6.3"},
+    {"quote": "The SQL-commands executed were likely intended to poison MySQL logs into writing web-accessible JSP webshells.", "section": "6.2"}
+  ],
+  "analyst_notes": "My judgement: Primary material is GTIG/Mandiant's own IR casework (the timing bursts, Weaver OA/MySQL JSP webshell chain, artex-probe-* and incremental naming, and the 'multiple other actors' claim); the UNC7228 victimology, the four-hour/15-minute speed and the open-proxy fallback are relayed from Wiz, and the Asian finance targeting is relayed from public reporting whose link points to CrowdStrike, though the text does not name CrowdStrike. The only named cluster is UNC7228, which the post says overlaps Microsoft's PRC-nexus STORM-0940; the other financially motivated and suspected PRC-nexus clusters are unnamed and uncounted, so the post supports 'several distinct ARTEX users' but not a full grouping. No case is tied explicitly to a named cluster, so the Weaver OA and AWS cases cannot yet be assigned to UNC7228 or anyone else. Hexstrike, CAIRN and PentAGI matter here only as parallel frameworks; the post gives no evidence that ARTEX users also used them.",
+  "quotes_worth_keeping": [
+    {"quote": "Since late August 2026, ARTEX has been adopted by a diverse range of threat actors across the motivational spectrum, including both financially motivated extortion groups and suspected cyber espionage operators.", "section": "6.1"},
+    {"quote": "The research has expanded Wiz’s understanding of this campaign beyond the October IT focused activity with activity now dating back to at least August 2026.", "section": "6.1"},
+    {"quote": "They have also customized their tooling to take advantage of victim-specific setups and fallen back to open proxies if their initial infrastructure was blocked.", "section": "6.1"},
+    {"quote": "Compared to a competent human operator, ARTEX achieved code execution in a far more forensically noisy manner, relying on rapid, iterative trial-and-error.", "section": "6.2"},
+    {"quote": "In another case, during access-probing efforts, ARTEX generated files of various extension types with the filename artex-probe-*, where * carried five digit somewhat-incremental numbers.", "section": "6.3"},
+    {"quote": "However, ARTEX was seen using similar incremental numeric markers within dropped file names, created account names, their passwords and within email subjects.", "section": "6.3"},
+    {"quote": "The emergence of Artex and similar agentic offensive intrusion frameworks underscores a broader shift toward threat actor adoption of open source multi-agent offensive frameworks, as well as potentially custom agentic harnesses.", "section": "4"}
+  ]
+}

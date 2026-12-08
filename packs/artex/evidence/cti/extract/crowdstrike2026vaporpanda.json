@@ -1,0 +1,201 @@
+{
+  "citekey": "crowdstrike2026vaporpanda",
+  "short_name": "CrowdStrike: VAPOR PANDA uses ARTEX (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+  "file_md": "crowdstrike2026vaporpanda.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-29",
+  "title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+  "publisher": "CrowdStrike",
+  "authors": ["CrowdStrike OverWatch"],
+  "published": "2026-10-29",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "CrowdStrike says the China-nexus espionage adversary VAPOR PANDA used ARTEX, mainly with DeepSeek, to run many human-steered intrusions in parallel against more than 200 organisations from 17 October 2026, separate from the Storm-0940 ARTEX activity.",
+  "summary": "CrowdStrike OverWatch reports a VAPOR PANDA espionage campaign that used the ARTEX agentic framework, run mainly on DeepSeek plus a second, unconfirmed commercial LLM, against more than 200 organisations worldwide from 17 October 2026. Targets included foreign ministries in Latin America, Europe, Asia and the Middle East, US semiconductor, defence, pharmaceutical and think tank organisations, and telecommunications providers. CrowdStrike Intelligence linked a single exposed ARTEX controller to VAPOR PANDA infrastructure and confirmed post-exploitation at nine organisations, where the adversary deployed the BLOODALCHEMY backdoor. Recovered agent transcripts show a human operator steering the agents in Chinese at decision points while several engagements ran at once, including instructions to find hosts without the CrowdStrike Falcon sensor. Tradecraft was conventional but broad: SAML and XXE abuse to reach cloud metadata, web shells, LAPS reads, resource-based constrained delegation, and reuse of old leaked mail and VPN keys. CrowdStrike says this activity is separate from Storm-0940, likely meaning ARTEX is spreading among multiple China-nexus adversaries, and judges such adoption highly likely to continue over the next 12 months.",
+  "period_covered": "17 October 2026 onward (an 11-day observation window from 17 October 2026)",
+  "sectors": ["government (foreign ministries, interior ministry, presidency, prime minister's office, defence, justice, finance, intelligence)", "pharmaceutical", "semiconductor", "defence", "nuclear", "financial", "think tanks", "telecommunications"],
+  "regions": ["Latin America", "Central America", "Europe", "Greece", "Belgium", "Asia", "Philippines", "Middle East", "United States"],
+  "threat_actors": [
+    {"name": "VAPOR PANDA", "aliases_in_report": [], "sections": ["1", "3", "4.1", "4.2", "5", "6"]},
+    {"name": "Storm-0940", "aliases_in_report": ["ARTEX activity recently reported by industry sources under the Storm-0940 designation (CrowdStrike says this is a separate campaign)"], "sections": ["1", "6"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "3", "4.1", "6", "7", "9"]},
+    {"name": "DeepSeek (LLM)", "sections": ["1", "4.1", "6"]},
+    {"name": "unconfirmed second subscription-based commercial LLM", "sections": ["1", "4.1"]},
+    {"name": "BLOODALCHEMY", "sections": ["1", "3", "5", "8", "9"]},
+    {"name": "GameHook (legitimate binary renamed svchost.exe)", "sections": ["5", "8", "9"]},
+    {"name": "graphics-hook-filter64.dll (BLOODALCHEMY loader DLL)", "sections": ["5", "8"]},
+    {"name": "JSP and PHP web shells", "sections": ["4.1", "9"]},
+    {"name": "Chisel", "sections": ["9"]},
+    {"name": "SoftEther", "sections": ["9"]},
+    {"name": "Tor", "sections": ["9"]}
+  ],
+  "vulnerabilities": [
+    {"id": "unsigned SAML assertion accepted (SAML signature validation; product not stated)", "sections": ["4.1", "7", "9"]},
+    {"id": "XML external entity (XXE) flaw (product not stated)", "sections": ["4.1", "9"]},
+    {"id": "unauthenticated orchestration service in a production container environment (product not stated)", "sections": ["4.1"]},
+    {"id": "unrotated mail server authentication keys from a 2022 directory export", "sections": ["4.1", "7"]}
+  ],
+  "protocols_technologies": ["SAML", "cloud Instance Metadata Service (IMDS, IMDSv2)", "cloud systems manager / cloud administration commands", "container orchestration", "Active Directory", "LAPS", "resource-based constrained delegation", "mail servers", "VPN", "SOCKS proxies", "CrowdStrike Falcon sensor"],
+  "attack_techniques": [
+    {"id": "T1588.007", "name": "Obtain Capabilities: Artificial Intelligence", "sections": ["9"]},
+    {"id": "T1190", "name": "Exploit Public-Facing Application", "sections": ["9"]},
+    {"id": "T1078", "name": "Valid Accounts", "sections": ["9"]},
+    {"id": "T1133", "name": "External Remote Services", "sections": ["9"]},
+    {"id": "T1651", "name": "Cloud Administration Command", "sections": ["9"]},
+    {"id": "T1505.003", "name": "Server Software Component: Web Shell", "sections": ["9"]},
+    {"id": "T1134.001", "name": "Access Token Manipulation: Token Impersonation/Theft", "sections": ["9"]},
+    {"id": "T1574.001", "name": "Hijack Execution Flow: DLL", "sections": ["9"]},
+    {"id": "T1036.005", "name": "Masquerading: Match Legitimate Resource Name or Location", "sections": ["9"]},
+    {"id": "T1552.005", "name": "Unsecured Credentials: Cloud Instance Metadata API", "sections": ["9"]},
+    {"id": "T1555", "name": "Credentials from Password Stores", "sections": ["9"]},
+    {"id": "T1606.002", "name": "Forge Web Credentials: SAML Tokens", "sections": ["9"]},
+    {"id": "T1606", "name": "Forge Web Credentials", "sections": ["9"]},
+    {"id": "T1110.003", "name": "Brute Force: Password Spraying", "sections": ["9"]},
+    {"id": "T1518.001", "name": "Software Discovery: Security Software Discovery", "sections": ["9"]},
+    {"id": "T1114.002", "name": "Email Collection: Remote Email Collection", "sections": ["9"]},
+    {"id": "T1090.003", "name": "Proxy: Multi-hop Proxy", "sections": ["9"]},
+    {"id": "T1572", "name": "Protocol Tunneling", "sections": ["9"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign (introduction)"},
+    {"pages": "2", "section": "Details (heading only)"},
+    {"pages": "3", "section": "Targeting"},
+    {"pages": "4.1", "section": "Inside the Operation"},
+    {"pages": "4.2", "section": "Inside the Operation (part 2; clipper split)"},
+    {"pages": "5", "section": "BLOODALCHEMY"},
+    {"pages": "6", "section": "Assessment"},
+    {"pages": "7", "section": "Recommendations"},
+    {"pages": "8", "section": "Indicators of Compromise (IOCs)"},
+    {"pages": "9", "section": "MITRE ATT&CK (plus footnotes)"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "CrowdStrike says VAPOR PANDA used ARTEX from 17 October 2026 against more than 200 distinct organisations worldwide, attributing the activity through a single exposed ARTEX controller linked to VAPOR PANDA infrastructure.",
+      "detail": "Victims included foreign ministries in Latin America, Europe, Asia and the Middle East, US semiconductor, defence and think tank organisations, and telecommunications providers. The confirmed footprint is much smaller: post-exploitation at nine organisations and spraying against at least 12 more.",
+      "section": "Introduction; Targeting",
+      "sections": ["1", "3"],
+      "report_confidence": "\"CrowdStrike Intelligence has linked [the controller] to VAPOR PANDA infrastructure\"; \"likely compromised a third\" foreign ministry; \"CrowdStrike Intelligence confirmed post-exploitation activity at nine organizations\"",
+      "supporting": [
+        {"quote": "Beginning on October 17, 2026, the adversary used ARTEX against more than 200 distinct organizations worldwide, including foreign ministries in Latin America, Europe, Asia, and the Middle East; semiconductor, defense, and think tank organizations in the U.S.; and telecommunications providers in multiple regions.", "section": "1", "why": "headline victim count, start date and target mix"},
+        {"quote": "The controller, which CrowdStrike Intelligence has linked to VAPOR PANDA infrastructure, intermittently exposed adversary tooling, target files, and ARTEX agent transcripts.", "section": "3", "why": "basis for attribution and source of the evidence"},
+        {"quote": "A separate engagement targeted 19 U.S.-based organizations in the pharmaceutical, semiconductor, defense, nuclear, and financial sectors. The adversary also compromised telecommunications providers in the U.S., Belgium, and the Philippines.", "section": "3", "why": "specific engagement counts and telecom victim countries"}
+      ],
+      "contradicting": [
+        {"quote": "CrowdStrike Intelligence confirmed post-exploitation activity at nine organizations, where the adversary gained access, deployed BLOODALCHEMY, and conducted follow-on credential spraying, network scanning, and reconnaissance.", "section": "3", "why": "confirmed compromises are nine, far below the 200+ targeted"},
+        {"quote": "Beginning October 17, 2026, CrowdStrike OverWatch observed exploitation activity from a single ARTEX controller directed against entities in at least 14 countries over an 11-day window.", "section": "3", "why": "visibility limited to one controller and 11 days"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "vapor-panda", "victimology", "government", "telecommunications", "artex"]
+    },
+    {
+      "id": "F2",
+      "finding": "CrowdStrike says this VAPOR PANDA campaign is separate from the Storm-0940 ARTEX activity, likely indicating ARTEX is quickly gaining popularity among multiple China-nexus adversaries.",
+      "detail": "It is VAPOR PANDA's first observed use of AI-driven intrusion tooling and broadens its targeting beyond its usual government, think tank, energy and extractive focus. CrowdStrike forecasts continued adoption of agentic frameworks by China-nexus adversaries over the next 12 months.",
+      "section": "Introduction; Assessment",
+      "sections": ["1", "6"],
+      "report_confidence": "\"likely indicating the AI-based framework is quickly gaining popularity among multiple China-nexus adversaries\"; \"China-nexus adversaries will highly likely continue adopting agentic frameworks such as ARTEX over the next 12 months\"",
+      "supporting": [
+        {"quote": "This campaign is separate from the ARTEX activity reported by industry under the Storm-0940 designation, likely indicating the AI-based framework is quickly gaining popularity among multiple China-nexus adversaries.", "section": "6", "why": "separation from Storm-0940 and spread judgement"},
+        {"quote": "CrowdStrike has previously documented ARTEX and similar agentic frameworks in use by financially motivated and unattributed actors; in this campaign, a targeted intrusion adversary used ARTEX to run parallel intrusions against multiple high-value targets.", "section": "1", "why": "ARTEX use spans criminal, unattributed and state actors"},
+        {"quote": "This campaign marks the adversary's first observed use of AI-driven intrusion tooling and a notable broadening of its targeting into the pharmaceutical, semiconductor, nuclear, and defense sectors, as well as foreign ministries, across new regions.", "section": "6", "why": "first AI use and targeting expansion for VAPOR PANDA"}
+      ],
+      "contradicting": [
+        {"quote": "Agentic tooling like ARTEX enables this scale of expansion at speed, allowing a small team to pursue a wider target set than manual operations would support, rather than a wholesale shift away from the adversary's established access-development mission.", "section": "6", "why": "frames it as scale, not a change of mission"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["attribution", "storm-0940", "china-nexus", "clustering", "forecast", "artex"]
+    },
+    {
+      "id": "F3",
+      "finding": "ARTEX ran multiple engagements at once, with a main agent directing planner and worker agents over a shared graph, while a human operator steered them in Chinese at decision points.",
+      "detail": "Recovered transcripts carry a 'human instruction' label and China Standard Time timestamps. CrowdStrike contrasts this with earlier AI-assisted single intrusions and calls it an escalation to simultaneous engagements directed by one operator.",
+      "section": "Inside the Operation",
+      "sections": ["1", "4.1", "4.2"],
+      "report_confidence": "\"This breadth likely enables a single operator to apply a wider range of techniques against more targets at once\"",
+      "supporting": [
+        {"quote": "ARTEX coordinates a main agent with subordinate planner and worker agents over a shared graph of facts, findings, and goals, advancing each engagement from initial access through host reconnaissance and lateral movement.", "section": "4.1", "why": "tool architecture as observed"},
+        {"quote": "The framework kept a human in the loop: Recovered transcripts showed an operator issuing instructions in Chinese", "section": "4.1", "why": "human operator role and language"},
+        {"quote": "VAPOR PANDA used ARTEX to run multiple engagements simultaneously, intervening only to steer the agents at decision points.", "section": "4.1", "why": "degree of autonomy versus human steering"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["autonomy", "human-in-the-loop", "architecture", "multi-agent", "artex"]
+    },
+    {
+      "id": "F4",
+      "finding": "VAPOR PANDA ran ARTEX primarily with DeepSeek, supplemented by a second subscription-based commercial LLM that CrowdStrike could not confirm, and one intrusion's planning agents used about 1.4 billion input tokens.",
+      "detail": "CrowdStrike judges the multi-provider setup, run through a purpose-built harness, as a deliberate effort to build a resilient toolchain. It also says the campaign was assembled largely from open source components on top of commercial LLM subscriptions.",
+      "section": "Inside the Operation; Assessment",
+      "sections": ["1", "4.1", "6"],
+      "report_confidence": "second LLM \"CrowdStrike Intelligence could not confirm\"; \"likely reflects a deliberate effort to construct a resilient toolchain\"",
+      "supporting": [
+        {"quote": "VAPOR PANDA ran ARTEX primarily with the Chinese-origin DeepSeek LLM, supplemented with a second, subscription-based commercial LLM that CrowdStrike Intelligence could not confirm.", "section": "4.1", "why": "models used and the unconfirmed second model"},
+        {"quote": "In a single intrusion, VAPOR PANDA’s planning agents consumed on the order of 1.4 billion input tokens, indicating the scale of the automated activity and implying far higher consumption across the operation as a whole.", "section": "4.1", "why": "token consumption as a scale measure"},
+        {"quote": "The operation’s reliance on DeepSeek and additional commercial LLMs, run through a purpose-built harness, likely reflects a deliberate effort to construct a resilient toolchain from multiple model providers rather than depend on any single service.", "section": "6", "why": "harness and multi-provider resilience judgement"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["llm", "deepseek", "harness", "token-usage", "artex"]
+    },
+    {
+      "id": "F5",
+      "finding": "The agents paired AI-driven workflow with established tradecraft, pursuing several attack paths in parallel across web applications, cloud, containers, Active Directory, and mail and VPN infrastructure.",
+      "detail": "Examples include chaining an unsigned SAML assertion with XXE to reach cloud instance metadata, web shells, LAPS reads, resource-based constrained delegation, and reuse of a 2022 mail server export and a May 2024 leaked VPN key against a Greek government entity. The operator also told agents to find Windows hosts without the Falcon sensor.",
+      "section": "Inside the Operation",
+      "sections": ["1", "4.1", "4.2"],
+      "report_confidence": "keys \"had likely not been rotated since the export\"",
+      "supporting": [
+        {"quote": "At a U.S.-based pharmaceutical organization, the agent chained an unsigned Security Assertion Markup Language (SAML) assertion and an XML external entity (XXE) flaw to query the cloud Instance Metadata Service", "section": "4.1", "why": "cloud exploitation chain at a pharma victim"},
+        {"quote": "Against a Greek government entity, the operator supplied the agent with a 2022 directory export from the organization's mail server containing authentication keys that had likely not been rotated since the export.", "section": "4.1", "why": "operator supplied leaked data to the agent"},
+        {"quote": "Incorporating sensor coverage checks directly into the agentic workflow allows the adversary to concentrate follow-on activity on unprotected hosts.", "section": "4.2", "why": "EDR evasion built into the agent workflow"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tradecraft", "cloud", "saml", "active-directory", "edr-evasion", "credential-access"]
+    },
+    {
+      "id": "F6",
+      "finding": "At a Middle East interior ministry and a Latin American foreign ministry, VAPOR PANDA deployed the BLOODALCHEMY backdoor, side-loaded through a renamed legitimate GameHook binary, with C2 indicators CrowdStrike says are absent from prior public ARTEX reporting.",
+      "detail": "The loader DLL graphics-hook-filter64.dll decrypted the payload graphics-hook_config.bin; copies were staged in exposed open directories. The IOC table lists three C2 domains and their IP addresses.",
+      "section": "BLOODALCHEMY; Indicators of Compromise",
+      "sections": ["1", "5", "8"],
+      "report_confidence": "project path \"likely reflects the malware's in-house development name\"",
+      "supporting": [
+        {"quote": "At a Middle East-based interior ministry and a Latin America-based foreign ministry, VAPOR PANDA deployed BLOODALCHEMY, a backdoor first publicly documented in October 2023.", "section": "5", "why": "where BLOODALCHEMY was deployed"},
+        {"quote": "The adversary used a legitimate GameHook binary renamed svchost.exe to load a malicious DLL, graphics-hook-filter64.dll, which decrypted the BLOODALCHEMY payload file graphics-hook_config.bin.", "section": "5", "why": "loading chain"},
+        {"quote": "CrowdStrike Falcon telemetry also revealed details absent from public ARTEX reporting, including VAPOR PANDA's deployment of the BLOODALCHEMY backdoor and its command-and-control (C2) infrastructure.", "section": "1", "why": "claims new, primary telemetry"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["malware", "bloodalchemy", "dll-sideloading", "c2", "infrastructure"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Organisations targeted with ARTEX", "value": "more than 200", "quote": "the adversary used ARTEX against more than 200 distinct organizations worldwide", "section": "1"},
+    {"statistic": "Countries and window (single controller)", "value": "at least 14 countries over an 11-day window", "quote": "observed exploitation activity from a single ARTEX controller directed against entities in at least 14 countries over an 11-day window.", "section": "3"},
+    {"statistic": "US organisations in one engagement", "value": "19", "quote": "A separate engagement targeted 19 U.S.-based organizations in the pharmaceutical, semiconductor, defense, nuclear, and financial sectors.", "section": "3"},
+    {"statistic": "Confirmed post-exploitation", "value": "nine organisations", "quote": "CrowdStrike Intelligence confirmed post-exploitation activity at nine organizations, where the adversary gained access, deployed BLOODALCHEMY", "section": "3"},
+    {"statistic": "Additional sprayed organisations", "value": "at least 12", "quote": "The adversary also conducted password-spraying and credential-scanning activity against at least 12 additional organizations, including U.S.-based think tanks and government entities in Europe.", "section": "3"},
+    {"statistic": "Input tokens in one intrusion", "value": "on the order of 1.4 billion", "quote": "In a single intrusion, VAPOR PANDA’s planning agents consumed on the order of 1.4 billion input tokens", "section": "4.1"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "VAPOR PANDA ran ARTEX primarily with the Chinese-origin DeepSeek LLM, supplemented with a second, subscription-based commercial LLM that CrowdStrike Intelligence could not confirm.", "section": "4.1"}
+  ],
+  "analyst_notes": "My judgement: this is primary reporting from CrowdStrike OverWatch and CrowdStrike Intelligence (Falcon telemetry plus an exposed ARTEX controller with transcripts, tooling and target files); the Storm-0940 reference is relayed from Microsoft (footnote 1) and the BLOODALCHEMY background from Elastic (footnote 2). CrowdStrike explicitly separates VAPOR PANDA from the Storm-0940 ARTEX cluster but names no overlap with other vendors' tracking names, and gives no detail on how the controller was linked to VAPOR PANDA beyond 'CrowdStrike Intelligence has linked'. The 200+ figure looks like targeting from controller data, while confirmed compromises are nine, so the headline count should be quoted with that gap. The post is vendor marketing as well as intelligence (repeated Falcon promotion in recommendations), and it was published 12 days after first activity, so the picture is early.",
+  "quotes_worth_keeping": [
+    {"quote": "This campaign marks an escalation in China-nexus use of AI agents, from single intrusions to multiple simultaneous engagements directed by a human operator.", "section": "1"},
+    {"quote": "China-nexus adversaries will highly likely continue adopting agentic frameworks such as ARTEX over the next 12 months, pairing them with commercially available LLMs, and enabling small teams to quickly scale intrusions across many targets simultaneously.", "section": "6"},
+    {"quote": "Hunt for ARTEX markers, including command-line parameters containing artx or artex strings, artx-prefixed cloud roles, art18- administration-command comments, and the C:\\ProgramData\\artx5v\\ directory.", "section": "7"},
+    {"quote": "The campaign's reliance on open source components layered on top of commercial LLM subscriptions illustrates how adversaries can assemble scalable, multi-agent intrusions largely from publicly available resources.", "section": "4.1"},
+    {"quote": "Across these engagements, the agents pursued multiple attack paths in parallel, spanning web applications, cloud services, container environments, Active Directory, and mail and VPN infrastructure. They shifted to alternative approaches when a path failed.", "section": "4.2"},
+    {"quote": "Since 2021, VAPOR PANDA has primarily targeted government, think tank, energy, and extractive organizations across Europe, North America, Oceania, and the UK to develop long-term access.", "section": "6"}
+  ]
+}

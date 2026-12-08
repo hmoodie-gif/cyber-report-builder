@@ -1,0 +1,229 @@
+{
+  "citekey": "huntress2026connectwiseai",
+  "short_name": "Huntress: AI, scripts, operator in the ConnectWise attack (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.huntress.com/blog/connectwise-attack-ai",
+  "file_md": "huntress2026connectwiseai.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-26",
+  "title": "AI, Scripts, Operator: Inside the ConnectWise Attack",
+  "publisher": "Huntress",
+  "authors": [],
+  "published": "2026-10-26",
+  "published_page": "not stated",
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; cite section markers (§N)",
+  "one_line_takeaway": "Huntress's own Entra logs from the October 2026 ConnectWise credential abuse show scripted tooling doing most of the work with an operator adapting it quickly between runs; Huntress puts LLM involvement at low to medium confidence on its own telemetry and medium to high only once Microsoft's Storm-0940/ARTEX attribution is taken into account.",
+  "summary": "Bottom line: Huntress's victim-side telemetry fits Microsoft's claim that Storm-0940 used ARTEX in the ConnectWise Cloud Backup credential abuse, but does not independently confirm it. Working from Entra sign-in and directory audit logs in tenants it monitors, Huntress saw most activity on 15 October in under 14 hours, in three modes: scripted loops (a run against almost 1,000 tenants in tenant ID order with Python-urllib/3.12, and thread-pool bursts of 10 or more requests a second that rule out a model making each call), hands-on operator work (trial-and-error credential planting where a retry loop appeared 55 seconds after a failure, and pilot-then-batch targeting seen three times), and loops that kept firing for 22 minutes after their service principal was deleted. Huntress is highly confident an operator adapted the tooling between runs, but cannot say whether that was a person, automation or an LLM. It rates LLM involvement low to medium on its own data and medium to high with Microsoft's attribution. The 22-minute loop is its best evidence against a fully autonomous agent. Missing Graph activity logs are the biggest gap. First enumeration to privileged role change took under three hours.",
+  "period_covered": "13-21 October 2026 (main activity 15 October 2026; password spray 10-14 October)",
+  "sectors": ["organisations across industries (Microsoft's description of Storm-0940 targeting)", "Microsoft 365 tenants reached through ConnectWise application credentials"],
+  "regions": ["not stated"],
+  "threat_actors": [
+    {"name": "Storm-0940", "aliases_in_report": [], "sections": ["2", "12"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["2", "10.1", "12", "17"]},
+    {"name": "Python-urllib/3.12 (user agent of enumeration and escalation tooling)", "sections": ["7", "13", "16"]},
+    {"name": "python-requests (user agent; 2.31 and 2.34.2 strings)", "sections": ["10.2", "13", "16"]},
+    {"name": "curl/7.88.1 (user agent)", "sections": ["11", "13", "16"]},
+    {"name": "azure-toolkit/1.0 (user agent listed by Microsoft, not seen by Huntress)", "sections": ["13", "16"]}
+  ],
+  "vulnerabilities": [
+    {"id": "Compromised ConnectWise Cloud Backup application credential (vendor credential abuse)", "sections": ["2", "12", "13"]}
+  ],
+  "protocols_technologies": ["ConnectWise Cloud Backup", "Microsoft 365", "Microsoft Entra ID (sign-in and directory audit logs)", "Microsoft Graph", "OAuth applications / service principals", "Microsoft Teams application identity", "application secrets and certificates", "python:3.12 container image (Debian 12)", "kiota-dotnet"],
+  "attack_techniques": [
+    {"id": "T1588.002", "name": "Obtain Capabilities: Tool", "sections": ["17"]},
+    {"id": "T1588.007", "name": "Obtain Capabilities: Artificial Intelligence", "sections": ["17"]},
+    {"id": "T1583.003", "name": "Acquire Infrastructure: Virtual Private Server", "sections": ["17"]},
+    {"id": "T1078.004", "name": "Valid Accounts: Cloud Accounts", "sections": ["17"]},
+    {"id": "T1199", "name": "Trusted Relationship", "sections": ["17"]},
+    {"id": "T1098.001", "name": "Account Manipulation: Additional Cloud Credentials", "sections": ["17"]},
+    {"id": "T1098.003", "name": "Account Manipulation: Additional Cloud Roles", "sections": ["17"]},
+    {"id": "T1036", "name": "Masquerading", "sections": ["17"]},
+    {"id": "T1110.003", "name": "Brute Force: Password Spraying", "sections": ["17"]},
+    {"id": "T1087.004", "name": "Account Discovery: Cloud Account", "sections": ["17"]},
+    {"id": "T1526", "name": "Cloud Service Discovery", "sections": ["17"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "AI, Scripts, Operator: Inside the ConnectWise Attack"},
+    {"pages": "2", "section": "Background"},
+    {"pages": "3", "section": "What we can and cannot see"},
+    {"pages": "4", "section": "One day, three modes of operation"},
+    {"pages": "5", "section": "How scripts, people, and AI agents look different in logs"},
+    {"pages": "6", "section": "What we saw"},
+    {"pages": "7", "section": "The loops: scripts at scale"},
+    {"pages": "8", "section": "Trial and error"},
+    {"pages": "9", "section": "The hand-picked targets: pilot, then batch"},
+    {"pages": "10.1", "section": "Where it started to look like an agent"},
+    {"pages": "10.2", "section": "Where it started to look like an agent (part 2)"},
+    {"pages": "11", "section": "What the telemetry can confirm"},
+    {"pages": "12", "section": "What Microsoft says: Storm-0940 and ARTEX"},
+    {"pages": "13", "section": "How our findings line up with Microsoft's report"},
+    {"pages": "14", "section": "Why this matters"},
+    {"pages": "15", "section": "What defenders can do"},
+    {"pages": "16", "section": "Indicators of Compromise (IOCs)"},
+    {"pages": "17", "section": "MITRE ATT&CK"},
+    {"pages": "18", "section": "References"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Huntress's telemetry aligns with Microsoft's attribution of the ConnectWise credential abuse to Storm-0940 using ARTEX, but does not independently confirm it.",
+      "detail": "Huntress saw the same infrastructure (144.172.64[.]128), user agents and attack sequence as Microsoft and corroborates the 144.172.64[.]99 password spray. It notes Microsoft has not said how it identified ARTEX or what links the spray to Storm-0940, and Huntress has not verified either.",
+      "section": "Background; What Microsoft says: Storm-0940 and ARTEX; How our findings line up with Microsoft's report",
+      "sections": ["2", "12", "13"],
+      "report_confidence": "Our telemetry aligns with Microsoft's findings, but does not independently confirm them.",
+      "supporting": [
+        {"quote": "We saw the same infrastructure (144.172.64[.]128) and user agents (Python-urllib/3.12, curl/7.88.1), and the same sequence: compromised application credentials, then Graph follow-on with credential additions and privileged role changes, including the Teams application assigning itself Global Administrator.", "section": "13", "why": "Shared infrastructure, user agents and sequence with Microsoft's account"},
+        {"quote": "Our telemetry also corroborates the password spray Microsoft attributes to 144.172.64[.]99.", "section": "13", "why": "Independent corroboration of the spray Microsoft uses for attribution"}
+      ],
+      "contradicting": [
+        {"quote": "Our telemetry aligns with Microsoft's findings, but does not independently confirm them.", "section": "2", "why": "Huntress explicitly stops short of confirming the attribution"},
+        {"quote": "The report does not describe how Microsoft identified ARTEX, or what links the earlier spray to Storm-0940. We have not independently verified either.", "section": "12", "why": "The ARTEX and Storm-0940 links rest on Microsoft's unexplained reasoning"},
+        {"quote": "We saw python-requests/2.34.2 from 144.172.64[.]99 in the October 10 to 14 password spray, but not azure-toolkit/1.0, and we saw no identity or group changes in the two tenants where we hold directory audit logs.", "section": "13", "why": "Partial mismatch with Microsoft's indicators and observed changes"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "storm-0940", "artex", "infrastructure", "vendor-overlap", "connectwise"]
+    },
+    {
+      "id": "F2",
+      "finding": "Scripted tooling did most of the heavy lifting: a loop ran the credential against almost 1,000 tenants in ascending tenant ID order, and a thread-pool tool fired requests faster than a person or step-by-step model could.",
+      "detail": "Between about 06:13 and 08:46 UTC on 15 October one token request per tenant went out one to six minutes apart with Python-urllib/3.12; separately, about 100 failed requests landed in 10 seconds and a second run hit 13 to 21 attempts per second with a single-tenant secret that could never work. Huntress says this rules out a model making each call but not a model writing the tool.",
+      "section": "The loops: scripts at scale",
+      "sections": ["2", "7"],
+      "report_confidence": "So this was most likely one script, run at least twice.",
+      "supporting": [
+        {"quote": "The logs showed us that on October 15, between roughly 06:13 and 08:46 UTC, the credential was used against almost 1,000 tenants, one after another, in ascending tenant ID order.", "section": "7", "why": "Sorted-list loop across nearly 1,000 tenants"},
+        {"quote": "The same thread-pool tool then ran a second time against 100 tenants, using a different application's key, at 13 to 21 attempts per second, and failed the same way.", "section": "7", "why": "Request rate too high for response-reading operator"},
+        {"quote": "...10 requests a second is faster than anything that reads each response before deciding its next move, whether that is a person or a model working step by step. So this was most likely one script, run at least twice.", "section": "7", "why": "Huntress's reasoning that a script, not a model, made the calls"}
+      ],
+      "contradicting": [
+        {"quote": "A model can write a thread pool as easily as a person can, so while this rules out a model making each call, it does not rule out a model writing the tool.", "section": "7", "why": "Script execution says nothing about who or what wrote the script"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["automation", "scripted-tooling", "enumeration", "tenant-scale", "user-agents"]
+    },
+    {
+      "id": "F3",
+      "finding": "An operator adapted the tooling between runs within seconds to minutes, seen in trial-and-error credential planting and a repeated pilot-then-batch pattern.",
+      "detail": "Between 03:42 and 03:57 UTC on 15 October a secret was added, removed and re-added, a certificate upload failed, Global Administrator was granted and removed twice, and the next run 55 seconds later carried a retry loop into a second tenant 47 seconds after the first. Separately, 17 hand-ordered tenant checks over three hours were followed by a sorted scripted sweep, a pilot-then-batch habit seen three times across two tools.",
+      "section": "Trial and error; The hand-picked targets: pilot, then batch; Where it started to look like an agent",
+      "sections": ["8", "9", "10.1", "11"],
+      "report_confidence": "We are highly confident that an operator, whether a person or an LLM model, adapted the tooling between runs.",
+      "supporting": [
+        {"quote": "On October 15 between 03:42 and 03:57 UTC, the logs indicated a pattern of trial and error in the unauthorized activity, with the tooling changing in less than a minute between runs.", "section": "8", "why": "Tooling changed between runs in under a minute"},
+        {"quote": "The next run, 55 seconds later, did retry the same error, at 3.5 seconds and then 7.1 seconds, until it worked, and it carried the same retry into the second tenant.", "section": "10.1", "why": "Retry logic appeared 55 seconds after an unretried failure"},
+        {"quote": "Someone appears to have chosen the targets, checked them one at a time, and then handed the list to a script.", "section": "9", "why": "Hand-picked pilot targets then scripted batch"}
+      ],
+      "contradicting": [
+        {"quote": "Based on this activity, it's possible that the credential planting and the targeted probe were steered by an operator adapting between runs. However, we can't determine whether that operator was a person, automation, or an LLM model.", "section": "8", "why": "Operator identity (human, automation or LLM) is undetermined"},
+        {"quote": "Either someone edited the code in under a minute, or a prepared tool had a retry option nobody had used yet.", "section": "10.1", "why": "Offers a non-adaptive alternative explanation for the retry"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["operator-adaptation", "persistence", "privilege-escalation", "pilot-then-batch", "tradecraft"]
+    },
+    {
+      "id": "F4",
+      "finding": "Huntress rates LLM involvement in the escalation tooling at low to medium confidence on its own telemetry, rising to medium to high only when Microsoft's attribution is taken into account.",
+      "detail": "Signals pointing to an agent were the speed of the retry change, textbook doubling backoff that generated code tends to add, more elaborate tooling than the job needed, and user agent strings that look hand-set. Each signal also fits a person, and Huntress says no single observation proves anything.",
+      "section": "Where it started to look like an agent; What the telemetry can confirm",
+      "sections": ["2", "10.1", "10.2", "11"],
+      "report_confidence": "On our own telemetry alone, we put our confidence that an LLM was involved in the escalation tooling at low to medium. Taking Microsoft's attribution into account, we put it at medium to high.",
+      "supporting": [
+        {"quote": "The speed of the change is consistent with an agent loop: read the failure, rewrite the call, run it again.", "section": "10.1", "why": "Huntress links the retry speed to an agent loop"},
+        {"quote": "Doubling the wait between attempts is textbook defensive error handling. This is something that generated code tends to add unprompted, and in this incident showed up in a tool that had none just a minute earlier.", "section": "10.1", "why": "Backoff style typical of generated code"},
+        {"quote": "On our own telemetry alone, we put our confidence that an LLM was involved in the escalation tooling at low to medium. Taking Microsoft's attribution into account, we put it at medium to high.", "section": "11", "why": "Huntress's stated confidence levels for LLM involvement"}
+      ],
+      "contradicting": [
+        {"quote": "No single observation here proves anything, and we are not going to pretend otherwise.", "section": "10.1", "why": "Agent indicators are circumstantial"},
+        {"quote": "Both fit a model producing user agents from memory, and both fit a person copying them from documentation.", "section": "10.2", "why": "User agent anomalies are equally consistent with a human"},
+        {"quote": "Speed alone does not separate an agent from a well-prepared script, but it is the kind of compression Microsoft describes agent frameworks delivering.", "section": "10.2", "why": "Speed is not diagnostic of an agent"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["ai-assessment", "llm-involvement", "confidence", "artex", "user-agents"]
+    },
+    {
+      "id": "F5",
+      "finding": "The strongest evidence against a fully autonomous agent is that requests kept firing for 22 minutes, unchanged and rejected, after the Teams service principal was deleted.",
+      "detail": "After 03:57 UTC requests using the deleted principal went out every four to eight seconds. Huntress says an unattended fan-out task in a multi-agent framework or a person who left background loops running could both explain this, and it does not know which.",
+      "section": "What the telemetry can confirm",
+      "sections": ["4", "11"],
+      "report_confidence": "However we don't know which one played out in this situation.",
+      "supporting": [
+        {"quote": "The best evidence against a fully autonomous agent is what happened after 03:57 UTC. The Teams service principal was deleted, and for the next 22 minutes requests using it kept firing every four to eight seconds.", "section": "11", "why": "Unchanged requests after target gone suggests no watching agent"}
+      ],
+      "contradicting": [
+        {"quote": "A multi-agent framework could keep unattended fan-out tasks running while other agents carry on, which could explain this behavior. So too could a person who launched some background loops and walked away.", "section": "11", "why": "Behaviour is consistent with either a framework or a person"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["autonomy", "human-vs-agent", "multi-agent", "artex"]
+    },
+    {
+      "id": "F6",
+      "finding": "Huntress's log sources cannot show Graph reads, the actor's systems or any model provider, so it cannot say whether AI planned the operation, built target lists or wrote the tooling.",
+      "detail": "Graph reads are not in the Entra audit log and no known victim had Graph activity logging on; app-only events lack source IPs. Huntress names the evidence that would settle the question: Graph activity logs, the tooling itself, or traffic from the actor to a model provider's API.",
+      "section": "What we can and cannot see; What the telemetry can confirm",
+      "sections": ["3", "5", "11"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Microsoft Graph reads are not recorded in the Entra audit log, and no victim we know of had Graph activity logging enabled, so the scope and method of any Graph access cannot be seen in the logs available to us.", "section": "3", "why": "Graph activity is invisible in available logs"},
+        {"quote": "We have no visibility into the actor's own systems, so we cannot see the tooling itself, or whether any model provider sat behind it.", "section": "3", "why": "No view of tooling or model provider"},
+        {"quote": "What would potentially help settle it is evidence we do not hold: the Graph activity logs from a victim that had them enabled, the tooling itself, or traffic from the actor's systems to a model provider's API.", "section": "11", "why": "Names the missing evidence needed to confirm AI use"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["visibility-gaps", "telemetry-limits", "graph-logging", "ai-assessment"]
+    },
+    {
+      "id": "F7",
+      "finding": "Relaying Microsoft, Storm-0940 has been active since 2021 and has used ARTEX, an open-source, model-agnostic LLM-agent penetration testing framework, since at least September 2026, with other actors also using ARTEX in several regions.",
+      "detail": "Microsoft describes ARTEX agents running a penetration test from reconnaissance through exfiltration with little human interaction and building an asset graph. Huntress says the parallel probe-learn-fan-out shape it saw matches that description, and that the operation took under three hours from first enumeration to privileged role changes despite clumsy mistakes; Microsoft counts more than 2,250 affected tenants against Huntress's subset.",
+      "section": "What Microsoft says: Storm-0940 and ARTEX; Why this matters",
+      "sections": ["10.1", "10.2", "12", "13", "14"],
+      "report_confidence": "not stated (Microsoft's claims relayed; Huntress has not independently verified the ARTEX identification)",
+      "supporting": [
+        {"quote": "In its October 21 report Microsoft attributes the ConnectWise credential abuse to Storm-0940, a threat actor they say has been active since 2021.", "section": "12", "why": "Microsoft's attribution and actor history"},
+        {"quote": "They report that from at least September 2026 the actor used ARTEX, an open-source framework in which LLM-driven agents run a penetration test from reconnaissance through data exfiltration with little needed human interaction...", "section": "12", "why": "Microsoft's description of ARTEX and timeline of use"},
+        {"quote": "ARTEX can use any AI model, and Microsoft says it has seen other actors using it in several regions.", "section": "12", "why": "ARTEX is model-agnostic and used by multiple actors"}
+      ],
+      "contradicting": [
+        {"quote": "The report does not describe how Microsoft identified ARTEX, or what links the earlier spray to Storm-0940. We have not independently verified either.", "section": "12", "why": "Huntress flags the ARTEX claim as unverified"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "storm-0940", "tool-facts", "relayed", "multi-actor", "speed"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Tenants hit by sorted credential loop (Huntress view)", "value": "almost 1,000", "quote": "The logs showed us that on October 15, between roughly 06:13 and 08:46 UTC, the credential was used against almost 1,000 tenants, one after another, in ascending tenant ID order.", "section": "7"},
+    {"statistic": "Thread-pool burst", "value": "about 100 failed token requests within 10 seconds", "quote": "...about 100 failed token requests had landed within 10 seconds against the first 100 tenants of that same list of 1,000 tenants.", "section": "7"},
+    {"statistic": "Second thread-pool run rate", "value": "13 to 21 attempts per second against 100 tenants", "quote": "The same thread-pool tool then ran a second time against 100 tenants, using a different application's key, at 13 to 21 attempts per second, and failed the same way.", "section": "7"},
+    {"statistic": "Gap before same sequence ran in second tenant", "value": "47 seconds", "quote": "The same sequence ran in a second tenant 47 seconds later, with both keys added in a single run.", "section": "8"},
+    {"statistic": "Hand-picked tenants in pilot sweep", "value": "17 tenants over three hours", "quote": "Between roughly 09:25 and 12:35 UTC on October 15, one sweep touched 17 tenants, with one Graph token request each in a hand-ordered sequence with irregular spacing over three hours.", "section": "9"},
+    {"statistic": "Duration of visible activity on 15 October", "value": "a little under 14 hours", "quote": "Most of what we can see happened on October 15, in a little under 14 hours.", "section": "4"},
+    {"statistic": "Requests after service principal deleted", "value": "22 minutes, every four to eight seconds", "quote": "The Teams service principal was deleted, and for the next 22 minutes requests using it kept firing every four to eight seconds.", "section": "11"},
+    {"statistic": "Tenants affected per Microsoft", "value": "more than 2,250", "quote": "Microsoft counts more than 2,250 tenants and we see only the tenants we protect, so our numbers are only a subset, not a contradiction.", "section": "13"},
+    {"statistic": "First enumeration to privileged role changes", "value": "under three hours", "quote": "Yet, as we saw in the two tenants where we hold audit logs, it took under three hours from the first enumeration activity to privileged role changes, in line with Microsoft's report across multiple environments, because the stolen application credential did much of the work.", "section": "14"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Application-only audit events carry no source IP address, so we cannot tie some of the activity, such as the credential changes, to a specific IP.", "section": "3"},
+    {"quote": "Lastly, we cannot say whether AI was used to plan the operation, develop target lists, or write the tooling.", "section": "3"},
+    {"quote": "These categories are Huntress analyst heuristics for telling the three apart, not an industry standard.", "section": "5"},
+    {"quote": "A person pasting commands from a chatbot into a terminal looks like a person in these logs, because the model never touches the API.", "section": "5"},
+    {"quote": "Logs show who ran the tooling, not who wrote it; a model can write a fixed script that looks like any other script.", "section": "5"},
+    {"quote": "The biggest gap is the missing Graph request logs. They would show query variety, the clearest difference between a script and an agent, and nobody we know of collected them.", "section": "11"}
+  ],
+  "analyst_notes": "My judgement: the timing, sequence and user-agent observations (sections 4-11, 13) are primary Huntress victim-side telemetry from a subset of tenants, with directory audit logs for only two; everything about Storm-0940, ARTEX, the 2,250-tenant count and other ARTEX users is relayed from Microsoft's 21 October report and Huntress explicitly does not verify it. The only cluster overlap stated is with Microsoft's Storm-0940 (plus indicators shared with the ConnectWise advisory); no other vendor tracking names appear. For grouping, the useful primary material is the Storm-0940 tradecraft fingerprint (Python-urllib/3.12, curl/7.88.1, hand-set python-requests/2.31, 144.172.64[.]0/24 VPS range, pilot-then-batch, single-tenant secrets sprayed blindly), but Huntress's own LLM-involvement confidence is only low to medium without Microsoft, so this source should not be cited as independent proof that ARTEX was used. The ATT&CK table states ARTEX integration as fact, more strongly than the body text.",
+  "quotes_worth_keeping": [
+    {"quote": "Taken together, these observations form our working hypothesis: scripted tooling did most of the heavy lifting in this incident, while something adapted the tooling between runs, quickly. That something may very well be an agent.", "section": "2"},
+    {"quote": "Microsoft describes ARTEX as building a graph of the assets it discovers and running parallel breach paths, which has the same shape: probe, learn, and then fan out.", "section": "10.1"},
+    {"quote": "One tool identified itself as python-requests/2.31, where the library sends python-requests/2.31.0 by default, and on October 13 a browser string was missing its standard \"(KHTML, like Gecko)\" segment.", "section": "10.2"},
+    {"quote": "...curl/7.88.1 is the version Debian 12 ships with, and the official python:3.12 container image is built on Debian 12.", "section": "11"},
+    {"quote": "It's clumsy, but it worked. If an agent was in the loop here, it was an early one. It already ran things in parallel, never needed a break, and left defenders a few hours.", "section": "14"},
+    {"quote": "In our view, the signals we relied on here (a retry that showed up 55 seconds after a failure, a fixed beat between requests, and user agent strings customized away from the library default) are the first things a better tool will smooth away.", "section": "14"},
+    {"quote": "Baseline each vendor application's normal user agent (kiota-dotnet for the ConnectWise applications), source ranges, and cadence. The clearest early signal here was a vendor application behaving differently from its baseline.", "section": "15"},
+    {"quote": "Microsoft asserts that the actor targets organizations across industries for data theft, and has historically gotten in through password spraying and internet-facing applications, then kept access by adding credentials to existing OAuth applications.", "section": "12"}
+  ]
+}

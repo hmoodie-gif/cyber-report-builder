@@ -1,0 +1,41 @@
+name: Bug
+description: Something in the builder does not work as described.
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Updates are occasional, so a clear way to reproduce it helps most. Please leave out private report text and evidence.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Claude artifact (claude.ai or the Claude desktop app)
+        - Plugin skill in a Claude chat
+        - MCP App
+        - Desktop app (Electron)
+        - Build or tests (build.py, check_all.py)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open a new builder\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: At the foot of the builder's Settings menu, or in VERSION.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Console errors, screenshots, operating system

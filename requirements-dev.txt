@@ -1,0 +1,7 @@
+# Test dependencies for check_all.py (#77). The build itself needs only the Python standard library.
+#   python -m pip install -r requirements-dev.txt
+#   python -m playwright install chromium        (add --with-deps on Linux)
+# Keep this version the same as playwright in mcp/package.json, so both use one Chromium download.
+playwright==1.65.2
+# The JSON Schema validator for tests/test_schema.py (#51): tests only, never in the builder or the page.
+jsonschema==4.26.0

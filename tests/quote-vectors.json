@@ -1,0 +1,276 @@
+{
+ "about": "Shared test vectors for the quote matcher (#45, ADR 0005). desktop/lib/quote-match.js (tests/quote-match.js) and plugin-src/check_quotes.py (tests/test_plugin.py) must both give `status` and `foundAt` for every case. checkQuote({quote, location}, source).",
+ "normalise": [
+  {
+   "text": "The “actor’s” tool — v2.1",
+   "expect": "theactorstoolv21"
+  },
+  {
+   "text": "Detec­tion [post](https://x.example/a) <b>bold</b>",
+   "expect": "detectionpostbold"
+  },
+  {
+   "text": "ＡＲＴＥＸ ﬁle",
+   "expect": "artexfile"
+  }
+ ],
+ "split": [
+  {
+   "text": "intro\n<!-- page: 2 -->\ntwo\n<!-- section: 3.1 | Head -->\nthree",
+   "expect": [
+    "",
+    "p. 2",
+    "§3.1"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "exact words at the cited page",
+   "quote": "ran on 12 hosts",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "curly quotes and an apostrophe",
+   "quote": "The actor's tool",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "straight quotes where the source has curly ones",
+   "quote": "called \"ARTEX\"",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a hyphen where the source has an em dash",
+   "quote": "tool - called ARTEX - ran",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a line break in the source",
+   "quote": "It was not seen after March",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a soft hyphen in the source",
+   "quote": "Detection improved",
+   "location": "p. 3",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 3"
+   ]
+  },
+  {
+   "name": "a Markdown link and HTML in the source",
+   "quote": "See the vendor post for details",
+   "location": "p. 3",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 3"
+   ]
+  },
+  {
+   "name": "letter case is forgiven",
+   "quote": "THE ACTOR'S TOOL",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "an ellipsis: parts in order",
+   "quote": "The actor's tool ... ran on 12 hosts",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a Unicode ellipsis",
+   "quote": "The actor’s tool … after March",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "an ellipsis: parts out of order",
+   "quote": "after March ... The actor's tool",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "not-found",
+   "foundAt": []
+  },
+  {
+   "name": "a word changed",
+   "quote": "ran on 13 hosts",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "not-found",
+   "foundAt": []
+  },
+  {
+   "name": "the wrong page",
+   "quote": "Detection improved",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "elsewhere",
+   "foundAt": [
+    "p. 3"
+   ]
+  },
+  {
+   "name": "a page range",
+   "quote": "Detection improved",
+   "location": "pp. 2-3",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2",
+    "p. 3"
+   ]
+  },
+  {
+   "name": "a quote that runs onto the next page",
+   "quote": "after March. See the vendor post",
+   "location": "p. 2",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a quote that runs onto the next page, cited at the wrong page",
+   "quote": "after March. See the vendor post",
+   "location": "p. 1",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "elsewhere",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a page with no marker in the text",
+   "quote": "ran on 12 hosts",
+   "location": "p. 9",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "elsewhere",
+   "foundAt": [
+    "p. 2"
+   ]
+  },
+  {
+   "name": "a section",
+   "quote": "banks first, then insurers",
+   "location": "§2.1",
+   "source": "<!-- section: 1 | Intro -->\nOpening words here.\n<!-- section: 2.1 | Findings -->\nThe campaign hit banks first, then insurers.\n",
+   "status": "verified",
+   "foundAt": [
+    "§2.1"
+   ]
+  },
+  {
+   "name": "the wrong section",
+   "quote": "Opening words",
+   "location": "§2.1",
+   "source": "<!-- section: 1 | Intro -->\nOpening words here.\n<!-- section: 2.1 | Findings -->\nThe campaign hit banks first, then insurers.\n",
+   "status": "elsewhere",
+   "foundAt": [
+    "§1"
+   ]
+  },
+  {
+   "name": "Japanese, kept when the quote holds it",
+   "quote": "攻撃者はARTEXを使用した",
+   "location": "p. 1",
+   "source": "<!-- page: 1 -->\n攻撃者は ARTEX を使用した。\n",
+   "status": "verified",
+   "foundAt": [
+    "p. 1"
+   ]
+  },
+  {
+   "name": "Japanese that differs",
+   "quote": "攻撃者はARTEXを使用しない",
+   "location": "p. 1",
+   "source": "<!-- page: 1 -->\n攻撃者は ARTEX を使用した。\n",
+   "status": "not-found",
+   "foundAt": []
+  },
+  {
+   "name": "no source text",
+   "quote": "ran on 12 hosts",
+   "location": "p. 2",
+   "source": "",
+   "status": "no-text",
+   "foundAt": []
+  },
+  {
+   "name": "no quote, the cited page is marked",
+   "quote": "",
+   "location": "p. 3",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "located",
+   "foundAt": [
+    "p. 3"
+   ]
+  },
+  {
+   "name": "no quote, the cited page is not marked",
+   "quote": "",
+   "location": "p. 7",
+   "source": "<!-- page: 1 -->\nCover page.\n<!-- page: 2 -->\nThe actor’s tool — called “ARTEX” — ran on 12 hosts.\nIt was not seen\nafter March.\n<!-- page: 3 -->\nSee the [vendor post](https://example.com/x) for <b>details</b>. Detec­tion improved.\nThe group moved\n",
+   "status": "no-marker",
+   "foundAt": []
+  },
+  {
+   "name": "text with no markers: found anywhere",
+   "quote": "banks first",
+   "location": "p. 4",
+   "source": "The campaign hit banks first.",
+   "status": "verified",
+   "foundAt": []
+  },
+  {
+   "name": "text with no markers: not there",
+   "quote": "insurers first",
+   "location": "p. 4",
+   "source": "The campaign hit banks first.",
+   "status": "not-found",
+   "foundAt": []
+  }
+ ]
+}

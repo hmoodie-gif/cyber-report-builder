@@ -1,0 +1,209 @@
+{
+  "citekey": "censys2026artex",
+  "short_name": "Censys ARC: ARTEX Agentic Asbestos (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://censys.com/blog/artex-agentic-asbestos/",
+  "file_md": "censys2026artex.md",
+  "file_pdf": "n/a (web clipping)",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-11-05",
+  "title": "ARTEX: Agentic Asbestos",
+  "publisher": "Censys (Censys ARC)",
+  "authors": ["Silas Cutler"],
+  "published": "2026-11-05",
+  "published_page": "n/a (date from clipper metadata; not stated in the text)",
+  "report_type": "malware analysis",
+  "pdf_pages": 0,
+  "printed_page_offset": "n/a (web clipping; cite section markers)",
+  "one_line_takeaway": "Censys counts 1,465 internet-exposed consoles for ARTEX, an open-source AI-agent pentest framework that CrowdStrike and Microsoft tied to criminal and state-aligned intrusions, and finds many operators co-hosting C2, other AI attack tools and leaky open directories.",
+  "summary": "ARTEX is an open-source framework that uses large language model agents to run penetration tests with little human input. It was released on GitHub in July 2026 by the author of the ScopeSentry recon platform and pulled after misuse became public, but copies and rebrands still circulate. Censys restates two October 2026 vendor reports: CrowdStrike tied ARTEX to a financially motivated, Chinese-speaking actor who breached South Korean banks, and Microsoft tied it to Storm-0940's ConnectWise Cloud Backup supply-chain compromise. Censys's own contribution is internet-scan data. It counted 1,465 hosts with an exposed ARTEX console, about 650 of them on two templated hosting blocks, leaving about 815 distinct-looking deployments. Some 155 hosts (10.6%) also ran other detected threats, including other AI attack frameworks, Cobalt Strike, Vshell and Adaptix C2, and 43 ran LLM gateway or reseller software. Censys saw the CrowdStrike actor's open directory from 18 August 2026, seven weeks before CrowdStrike published, and counted 32 open directories on ARTEX hosts. Censys says not every exposed instance is malicious.",
+  "period_covered": "July to early November 2026 (ARTEX release on 26 July 2026 to Censys scan data of 3 to 5 November 2026)",
+  "sectors": ["financial services", "managed service providers / IT supply chain", "payment services", "gaming services"],
+  "regions": ["South Korea", "global (exposed hosts mainly United States, Hong Kong, China, Japan, Singapore, South Korea)"],
+  "threat_actors": [
+    {"name": "Storm-0940", "aliases_in_report": [], "sections": ["2", "6"]},
+    {"name": "unattributed actor (CrowdStrike South Korean finance campaign)", "aliases_in_report": ["financially motivated Chinese speaker"], "sections": ["5", "8"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]},
+    {"name": "ScopeSentry", "sections": ["3"]},
+    {"name": "ScopeWeaver", "sections": ["3", "9"]},
+    {"name": "Claude Code", "sections": ["5"]},
+    {"name": "Cobalt Strike", "sections": ["2", "7", "8"]},
+    {"name": "Vshell", "sections": ["2", "5", "8", "9"]},
+    {"name": "Adaptix C2", "sections": ["2", "8"]},
+    {"name": "CyberStrikeAI", "sections": ["5", "8"]},
+    {"name": "PentAGI", "sections": ["8"]},
+    {"name": "HexStrike AI", "sections": ["8"]},
+    {"name": "RedAmon", "sections": ["8"]},
+    {"name": "FRP", "sections": ["5", "8", "9"]},
+    {"name": "NPS", "sections": ["8"]},
+    {"name": "Gophish", "sections": ["8"]},
+    {"name": "ARL (Asset Reconnaissance Lighthouse)", "sections": ["8"]},
+    {"name": "fscan", "sections": ["5"]},
+    {"name": "GodPotato", "sections": ["5"]},
+    {"name": "Invoke-TheHash / SMBExec / WMIExec", "sections": ["5"]},
+    {"name": "mitmproxy", "sections": ["3", "9"]},
+    {"name": "nmap", "sections": ["3"]},
+    {"name": "CLIProxyAPI", "sections": ["8", "9"]},
+    {"name": "New API", "sections": ["8", "9"]}
+  ],
+  "vulnerabilities": [
+    {"id": "CVE-2021-3156 (sudo \"Baron Samedit\")", "sections": ["5"]}
+  ],
+  "protocols_technologies": ["LLM APIs (Anthropic, OpenAI, OpenAI-compatible endpoints)", "DeepSeek v4.1-flash", "GLM", "Grok", "Next.js", "PostgreSQL", "Go", "Docker", "ConnectWise Cloud Backup", "OAuth applications", "CyberPanel", "Python SimpleHTTP", "HTA droppers", "WPAD"],
+  "attack_techniques": [
+    {"id": "", "name": "password spraying", "sections": ["6"]},
+    {"id": "", "name": "OAuth application abuse", "sections": ["6"]},
+    {"id": "", "name": "pass-the-hash", "sections": ["5"]},
+    {"id": "", "name": "data exfiltration", "sections": ["3", "5"]},
+    {"id": "", "name": "supply-chain compromise", "sections": ["6"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "ARTEX: Agentic Asbestos"},
+    {"pages": "2", "section": "Executive summary"},
+    {"pages": "3", "section": "What is ARTEX?"},
+    {"pages": "4", "section": "ARTEX in two campaigns"},
+    {"pages": "5", "section": "South Korean finance (CrowdStrike, October 7)"},
+    {"pages": "6", "section": "Storm-0940 and ConnectWise (Microsoft, October 21)"},
+    {"pages": "7", "section": "Censys ARC Perspective"},
+    {"pages": "8", "section": "What else runs on ARTEX hosts"},
+    {"pages": "9", "section": "Hunting ARTEX with Censys"},
+    {"pages": "10", "section": "Indicators"},
+    {"pages": "11", "section": "References"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "ARTEX is an open-source, LLM-driven autonomous penetration testing framework, released on GitHub in July 2026 by the author of ScopeSentry, that runs Planner and Worker agents in a loop until a goal is met.",
+      "detail": "It sits on top of ScopeSentry's recon data, ships tools such as nmap and mitmproxy, and works with Anthropic, OpenAI or any OpenAI-compatible model. The author took the repository down after the CrowdStrike report, but archived copies and rebrands such as ScopeWeaver still circulate.",
+      "section": "What is ARTEX?",
+      "sections": ["2", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX was published on GitHub as Autumn-27/ARTEX on July 26, 2026, under the AGPL-3.0 license.", "section": "3", "why": "Gives release date, location and licence"},
+        {"quote": "A Planner agent turns the goal into attack “intents”. Worker agents claim those intents, run tools (e.g., nmap, which ships in the Docker image), and write results back.", "section": "3", "why": "Describes the multi-agent design that automates attack steps"},
+        {"quote": "The repository has since been taken down, but archived copies, translations, and rebrands such as ScopeWeaver are still circulating.", "section": "3", "why": "Takedown has not removed the tool from circulation"}
+      ],
+      "contradicting": [
+        {"quote": "...the author (Autumn-27) posted a statement on their GitHub profile, claiming they were not involved in the attacks and that ARTEX was meant for testing within authorized asset scopes.", "section": "3", "why": "Developer frames it as an authorised testing tool, not malware"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["agentic-ai", "offensive-tooling", "open-source", "llm", "artex"]
+    },
+    {
+      "id": "F2",
+      "finding": "CrowdStrike reported that an unattributed, financially motivated Chinese-speaking actor used ARTEX against South Korean finance from late September to early October 2026, and Censys scan history shows the actor's open directory exposed from 18 August 2026, seven weeks before that report.",
+      "detail": "The CrowdStrike claims (two bank systems breached, data exfiltrated, DeepSeek bought through a reseller, Claude Code sessions) are restated by Censys; the 18 August exposure date and the file names pointing to payment and gaming targets are Censys's own scan-history addition.",
+      "section": "South Korean finance (CrowdStrike, October 7)",
+      "sections": ["2", "5"],
+      "report_confidence": "CrowdStrike (as relayed): \"assessed with moderate confidence to be a financially motivated Chinese speaker\"; actor \"likely bought\" model access through an API reseller",
+      "supporting": [
+        {"quote": "The actor was  assessed with moderate confidence to be a financially motivated Chinese speaker.", "section": "5", "why": "CrowdStrike's actor assessment and confidence level, relayed"},
+        {"quote": "The actor breached a broker-facing loan inquiry service at one bank and an employee mobile system at another, and exfiltrated data.", "section": "5", "why": "Reported impact on two South Korean banks"},
+        {"quote": "Censys saw open directories on the ARTEX server named in CrowdStrike’s report starting August 18, 2026, seven weeks before that report was published.", "section": "2", "why": "Censys's own scan evidence extends the exposure timeline"}
+      ],
+      "contradicting": [
+        {"quote": "On 7 October 2026, CrowdStrike reported that an unattributed actor using ARTEX targeted a South Korean finance company from late September to early October.", "section": "5", "why": "Says one finance company; summary and body elsewhere say institutions and two banks"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["south-korea", "financial-sector", "crowdstrike", "attribution", "open-directory", "secondary-reporting"]
+    },
+    {
+      "id": "F3",
+      "finding": "Microsoft attributed the ConnectWise Cloud Backup supply-chain compromise to Storm-0940, a China state-aligned actor, which used ARTEX to automate scanning, password spraying and OAuth application abuse at large scale.",
+      "detail": "As relayed by Censys, the actor attempted sign-ins to more than 2,250 tenants at up to 2,900 attempts per minute, some victims saw privileged cloud access in under three hours, and Microsoft has seen multiple actors across regions using ARTEX. Censys adds no evidence of its own for this campaign beyond listing Microsoft's indicators.",
+      "section": "Storm-0940 and ConnectWise (Microsoft, October 21)",
+      "sections": ["2", "6", "10"],
+      "report_confidence": "not stated (Censys reports Microsoft's attribution without confidence language)",
+      "supporting": [
+        {"quote": "Microsoft attributed the ConnectWise Cloud Backup supply-chain compromise to Storm-0940, a China state-aligned actor active since 2021.", "section": "6", "why": "Microsoft's attribution, relayed by Censys"},
+        {"quote": "It attempted sign-ins to more than 2,250 tenants, peaking at 2,900 attempts per minute, and some victims saw privileged cloud access in under three hours.", "section": "6", "why": "Scale and speed figures attributed to Microsoft"},
+        {"quote": "Microsoft also notes it has seen multiple actors across regions using ARTEX.", "section": "6", "why": "ARTEX use is not limited to one actor"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["storm-0940", "supply-chain", "msp", "china", "microsoft", "secondary-reporting", "attribution"]
+    },
+    {
+      "id": "F4",
+      "finding": "Censys counted 1,465 hosts running an exposed ARTEX console, but about 650 sit on two templated hosting blocks, leaving about 815 distinct-looking deployments, and Censys says true deployment is likely higher.",
+      "detail": "PEG Tech (AS54600, 493 hosts) and Yancy Limited (AS138415, 157 hosts) share identical configurations, which Censys reads as a provisioning template rather than many operators. Detection relies on the console page title plus Next.js static assets; the default port is 8787.",
+      "section": "Censys ARC Perspective",
+      "sections": ["2", "7"],
+      "report_confidence": "\"overall global deployment is likely higher\"; uniform configurations \"suggest a provisioning template\"; large host count \"likely comes down to a few real servers\"",
+      "supporting": [
+        {"quote": "Censys detects ARTEX consoles by their page title (localized versions start with “ARTEX” followed by a space, colon, or dash) together with Next.js static assets.", "section": "7", "why": "States the detection method behind the count"},
+        {"quote": "As of November 3, 2026, this matches 1,465 hosts.", "section": "7", "why": "Headline host count from Censys scan data"},
+        {"quote": "Uniform configurations like these suggest a provisioning template rather than hundreds of individual operators. Excluding them leaves about 815 ARTEX deployments.", "section": "7", "why": "Explains de-duplication to about 815 deployments"}
+      ],
+      "contradicting": [
+        {"quote": "The ARTEX console does not require public-facing access, and overall global deployment is likely higher.", "section": "2", "why": "Scan counts only see exposed consoles, so undercount"},
+        {"quote": "As of November 4, 2026, Censys observed 1,465 hosts running an exposed ARTEX console.", "section": "2", "why": "Gives 4 November, while section 7 gives 3 November"},
+        {"quote": "Not every ARTEX instance is operated with malicious intent, and some of the hosts publicly exposed are likely operated by authorized testers.", "section": "4", "why": "Host count is not a count of malicious operators"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["internet-scanning", "exposure", "infrastructure", "hosting-providers", "censys-primary"]
+    },
+    {
+      "id": "F5",
+      "finding": "155 of the 1,465 ARTEX hosts (10.6%) carry at least one other Censys threat detection, mostly other AI attack frameworks, alongside conventional C2, tunnelling tools and LLM reseller software.",
+      "detail": "CyberStrikeAI shares 70 hosts with ARTEX; a smaller set pairs ARTEX with Cobalt Strike, Adaptix C2, Vshell, NPS, FRP and Gophish; 43 hosts run LLM gateway or reseller software such as CLIProxyAPI and New API. Censys suggests defenders look for unfamiliar LLM proxies and resellers in egress logs.",
+      "section": "What else runs on ARTEX hosts",
+      "sections": ["2", "8", "9"],
+      "report_confidence": "\"Operators appear to be using multiple agent frameworks side by side\"; five cloned hosts are \"Likely\" one device or a cloned image",
+      "supporting": [
+        {"quote": "Of the 1,465 ARTEX hosts, 155 (10.6%) carry at least one other Censys threat detection.", "section": "8", "why": "Headline co-location figure"},
+        {"quote": "CyberStrikeAI shares hosts with ARTEX on 70 hosts, and PentAGI, HexStrike AI, and RedAmon also appear. Operators appear to be using multiple agent frameworks side by side.", "section": "8", "why": "Operators stack several AI attack frameworks"},
+        {"quote": "43 ARTEX hosts also run self-hosted LLM gateway or reseller software, mainly CLIProxyAPI (19) and New API (18).", "section": "8", "why": "LLM access infrastructure sits on the same hosts"}
+      ],
+      "contradicting": [
+        {"quote": "A small but clear set of hosts pairs ARTEX with established command-and-control and tunneling tools", "section": "8", "why": "Pairing with conventional C2 is a small subset only"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["c2", "co-location", "agentic-ai", "llm-reseller", "hunting", "censys-primary"]
+    },
+    {
+      "id": "F6",
+      "finding": "Exposed open directories are a common ARTEX operator mistake: Censys observed 32 open directories on ARTEX hosts exposing post-exploitation kits, stagers and implants, most of them live only for hours to days.",
+      "detail": "Examples include a Windows lateral-movement kit, a CVE-2021-3156 exploit, beacon implant builds, HTA droppers with a MITM root CA private key, and an operator's whole home directory. Censys scan history keeps file listings after operators take directories down.",
+      "section": "South Korean finance (CrowdStrike, October 7)",
+      "sections": ["2", "5", "9"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The more useful finding for defenders is that this mistake is not unusual. During the writing of this report, Censys observed 32 open directories on ARTEX hosts.", "section": "5", "why": "Censys's own count of exposed operator directories"},
+        {"quote": "Most of these directories were only active for hours to a couple of days. Between November 3 and November 5, 10 closed and 15 new ones appeared on other ARTEX hosts.", "section": "5", "why": "Shows short lifetimes and high churn"},
+        {"quote": "Because Censys keeps scan history, the file listings remain available after the operator takes the directory down.", "section": "5", "why": "Explains why short-lived exposures are still usable evidence"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["open-directory", "opsec-failure", "post-exploitation", "hunting", "censys-primary"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Exposed ARTEX console hosts", "value": "1,465", "quote": "As of November 3, 2026, this matches 1,465 hosts.", "section": "7"},
+    {"statistic": "Distinct-looking ARTEX deployments after removing templated blocks", "value": "about 815", "quote": "Uniform configurations like these suggest a provisioning template rather than hundreds of individual operators. Excluding them leaves about 815 ARTEX deployments.", "section": "7"},
+    {"statistic": "Hosts on PEG Tech (AS54600)", "value": "493", "quote": "PEG Tech (AS54600): 493 hosts. They share one of two identical port layouts across 13 /24 networks.", "section": "7"},
+    {"statistic": "Hosts on Yancy Limited (AS138415)", "value": "157", "quote": "Yancy Limited (AS138415): 157 hosts. They share an identical CyberPanel-plus-mail-server template, mostly in 156.234.0[.]0/16.", "section": "7"},
+    {"statistic": "ARTEX hosts with another Censys threat detection", "value": "155 (10.6%)", "quote": "Of the 1,465 ARTEX hosts, 155 (10.6%) carry at least one other Censys threat detection.", "section": "8"},
+    {"statistic": "ARTEX hosts also running CyberStrikeAI", "value": "70", "quote": "CyberStrikeAI shares hosts with ARTEX on 70 hosts, and PentAGI, HexStrike AI, and RedAmon also appear.", "section": "8"},
+    {"statistic": "ARTEX hosts running LLM gateway or reseller software", "value": "43 (CLIProxyAPI 19, New API 18)", "quote": "43 ARTEX hosts also run self-hosted LLM gateway or reseller software, mainly CLIProxyAPI (19) and New API (18).", "section": "8"},
+    {"statistic": "Open directories on ARTEX hosts", "value": "32", "quote": "The more useful finding for defenders is that this mistake is not unusual. During the writing of this report, Censys observed 32 open directories on ARTEX hosts.", "section": "5"},
+    {"statistic": "Storm-0940 tenants targeted and sign-in rate (Microsoft, relayed)", "value": "more than 2,250 tenants; peak 2,900 attempts per minute", "quote": "It attempted sign-ins to more than 2,250 tenants, peaking at 2,900 attempts per minute, and some victims saw privileged cloud access in under three hours.", "section": "6"},
+    {"statistic": "Two hosting netblocks' share of ARTEX hosts", "value": "about 44%", "quote": "Two hosting netblocks account for about 44% of hosts and merit further analysis", "section": "7"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "The ARTEX console does not require public-facing access, and overall global deployment is likely higher.", "section": "2"},
+    {"quote": "Not every ARTEX instance is operated with malicious intent, and some of the hosts publicly exposed are likely operated by authorized testers.", "section": "4"},
+    {"quote": "The full details connection between the two remains unclear, but in both cases a large host count likely comes down to a few real servers.", "section": "7"}
+  ],
+  "analyst_notes": "My judgement: Censys's primary evidence is internet-scan data only (console counts, netblock clustering, co-located threat detections, open-directory listings and the 18 August 2026 exposure date); the actor, victim, impact and attribution claims for both campaigns are secondary, restated from CrowdStrike (moderate confidence on the actor profile) and Microsoft (no confidence language relayed), so cite those vendors directly for the grouping assessment. Host counts measure exposed consoles, not malicious operators, and Censys itself says some hosts are likely authorised testers and that templated blocks inflate the total; the date of the 1,465 count is given as both 3 and 4 November. For range testing in TWIN, the source usefully documents ARTEX's architecture (Go, Next.js console, PostgreSQL, Planner/Worker agents, nmap and mitmproxy in the Docker image, any OpenAI-compatible model), its default port 8787, its title-plus-Next.js fingerprint and early indicators (mitmproxy banners, short-lived Python SimpleHTTP servers), but gives no detail on agent prompts, tool success rates or detection of ARTEX activity on a victim network.",
+  "quotes_worth_keeping": [
+    {"quote": "ARTEX is best understood as an AI agent layer on top of that recon foundation.", "section": "3"},
+    {"quote": "An event-driven engine repeats that explore-decide-execute loop until the goal is met.", "section": "3"},
+    {"quote": "CrowdStrike found the activity because the actor left open directories exposing a .claude folder, prompts, session histories, and ARTEX configuration files.", "section": "5"},
+    {"quote": "The group used ARTEX to automate scanning, password spraying, and OAuth application abuse.", "section": "6"},
+    {"quote": "For defenders, unfamiliar LLM proxies and resellers in egress logs are worth investigating.", "section": "8"},
+    {"quote": "check scan history for mitmproxy banners and short-lived Python SimpleHTTP servers on high ports. They often appear before the console does.", "section": "9"}
+  ]
+}

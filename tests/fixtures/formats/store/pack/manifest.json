@@ -1,0 +1,35 @@
+{
+ "title": "Fixture builder",
+ "subtitle": "Saved before format versions",
+ "types": [
+  {
+   "k": "finding",
+   "label": "Finding",
+   "colour": "#FB923C",
+   "role": "finding"
+  },
+  {
+   "k": "incident",
+   "label": "Incident",
+   "colour": "#F86F84",
+   "tint": true,
+   "role": "incident"
+  },
+  {
+   "k": "source",
+   "label": "Source",
+   "colour": "#B985FF",
+   "role": "source"
+  }
+ ],
+ "tabs": [
+  {
+   "id": "inc",
+   "label": "Incidents",
+   "tables": [
+    "incidents"
+   ]
+  }
+ ],
+ "quoteCite": "card"
+}

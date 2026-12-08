@@ -1,0 +1,195 @@
+{
+  "citekey": "microsoft2026storm0940artex",
+  "short_name": "Microsoft: Storm-0940 uses ARTEX in ConnectWise supply-chain compromise (2026)",
+  "source_kind": "web-clipping",
+  "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+  "file_md": "microsoft2026storm0940artex.md",
+  "file_pdf": "",
+  "clipped": "2026-11-06",
+  "clipper_published": "2026-10-21",
+  "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+  "publisher": "Microsoft Threat Intelligence",
+  "authors": ["Microsoft Threat Intelligence"],
+  "published": "2026-10-21",
+  "published_page": 1,
+  "report_type": "incident report",
+  "pdf_pages": 0,
+  "printed_page_offset": "web clipping; no page numbers (cite section markers)",
+  "one_line_takeaway": "Microsoft attributes the October 2026 ConnectWise Cloud Backup supply-chain compromise to China-state aligned Storm-0940, which used the open-source agentic AI framework ARTEX to run password spraying, OAuth application abuse and Microsoft Graph follow-on activity at machine speed across hundreds of organisations.",
+  "summary": "Microsoft assesses that Storm-0940, a China-state aligned actor active since 2021 with no known industry aliases, was responsible for the ConnectWise supply-chain compromise of a multi-tenant application disclosed in October 2026. From as early as September 2026 the actor used ARTEX, an open-source multi-agent LLM penetration testing framework, to automate attacks on hundreds of organisations worldwide across sectors including defence, energy, government, finance and technology. ARTEX did not give the actor new tradecraft: it sped up the actor's usual password spraying and OAuth application abuse. Between 10 and 14 October 2026 one Storm-0940 IP ran a password spray against 327 accounts at eight organisations (151,000+ failures, no successes). That same IP later appeared in ConnectWise's own indicators. After taking control of ConnectWise cloud application identities, ARTEX tried to sign in to more than 2,250 tenants; in some, the AI agents went on to Graph reconnaissance, credential changes and privileged role changes, and Key Vault secret reads. Some attacks reached privileged cloud access in under three hours. Microsoft stresses most targeting failed and that authentication alone does not prove data access. The blog also describes ARTEX's architecture and notes other actors across multiple regions use it.",
+  "period_covered": "September to October 2026 (Storm-0940 ARTEX activity; password spray 10-14 October 2026; ConnectWise downstream access from 15 October 2026)",
+  "sectors": ["aerospace and defense", "automotive", "chemicals", "energy", "financial services", "government", "legal", "manufacturing", "media", "military", "semiconductor", "software", "technology", "think tanks and non-profits", "managed service / cloud backup supply chain (ConnectWise customers)"],
+  "regions": ["global (\"hundreds of organizations globally\")", "multiple geographic regions (other ARTEX users)", "South Korea (relayed public reporting on Korean financial institutions)"],
+  "threat_actors": [
+    {"name": "Storm-0940", "aliases_in_report": [], "sections": ["1", "2", "3", "4", "5"]},
+    {"name": "unnamed threat actors using ARTEX (Korean financial institution breaches; multiple geographic regions)", "aliases_in_report": [], "sections": ["3"]}
+  ],
+  "malware_tools": [
+    {"name": "ARTEX", "sections": ["1", "2", "3"]},
+    {"name": "Python-urllib/3.12 (user agent)", "sections": ["15"]},
+    {"name": "python-requests/2.31.0 and python-requests/2.34.2 (user agents)", "sections": ["15"]},
+    {"name": "curl/7.88.1 (user agent)", "sections": ["15"]},
+    {"name": "azure-toolkit/1.0 (user agent)", "sections": ["15"]}
+  ],
+  "vulnerabilities": [],
+  "protocols_technologies": ["Microsoft 365", "Exchange Online", "Microsoft Graph", "Microsoft Entra ID service principals", "OAuth multi-tenant applications", "Azure Key Vault", "ConnectWise Cloud Backup", "ConnectWise - MS Teams", "ConnectWise - MS Graph", "Next.js", "Go"],
+  "attack_techniques": [
+    {"id": "T1595", "name": "Active Scanning", "sections": ["19"]},
+    {"id": "T1078.004", "name": "Valid Accounts: Cloud Accounts", "sections": ["19"]},
+    {"id": "T1195", "name": "Supply Chain Compromise", "sections": ["19"]},
+    {"id": "T1199", "name": "Trusted Relationship", "sections": ["19"]},
+    {"id": "T1098.003", "name": "Account Manipulation: Additional Cloud Roles", "sections": ["19"]},
+    {"id": "T1098.001", "name": "Account Manipulation: Additional Cloud Credentials", "sections": ["19"]},
+    {"id": "T1528", "name": "Steal Application Access Token", "sections": ["19"]},
+    {"id": "T1555.006", "name": "Cloud Secrets Management Stores", "sections": ["19"]},
+    {"id": "T1087.004", "name": "Account Discovery: Cloud Account", "sections": ["19"]},
+    {"id": "T1580", "name": "Cloud Infrastructure Discovery", "sections": ["19"]}
+  ],
+  "section_map": [
+    {"pages": "1", "section": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise (introduction)"},
+    {"pages": "2", "section": "What's happening"},
+    {"pages": "3", "section": "What is ARTEX?"},
+    {"pages": "4", "section": "Password Spraying"},
+    {"pages": "5", "section": "Downstream customer access"},
+    {"pages": "6", "section": "Mitigation and protection guidance"},
+    {"pages": "7", "section": "Immediate actions"},
+    {"pages": "8", "section": "Additional recommendations"},
+    {"pages": "9", "section": "Microsoft Defender XDR detections"},
+    {"pages": "10", "section": "Microsoft Defender for Cloud Apps detections"},
+    {"pages": "11", "section": "Microsoft Defender for Cloud (Microsoft Defender for Key Vault)"},
+    {"pages": "12", "section": "Microsoft Security Copilot"},
+    {"pages": "13", "section": "Threat intelligence reports"},
+    {"pages": "14", "section": "Microsoft Defender XDR Threat analytics (heading only)"},
+    {"pages": "15", "section": "Indicators of compromise (IOC)"},
+    {"pages": "16", "section": "Advanced hunting"},
+    {"pages": "17.1", "section": "Microsoft Defender XDR advanced hunting"},
+    {"pages": "17.2", "section": "Microsoft Defender XDR advanced hunting (part 2)"},
+    {"pages": "18", "section": "Sentinel hunting queries"},
+    {"pages": "19", "section": "MITRE ATT&CK Techniques observed"},
+    {"pages": "20", "section": "References"}
+  ],
+  "key_findings": [
+    {
+      "id": "F1",
+      "finding": "Microsoft assesses that Storm-0940, a China-state aligned actor with no known industry aliases, was responsible for the ConnectWise supply-chain compromise and used ARTEX from as early as September 2026 to automate attacks on hundreds of organisations globally.",
+      "detail": "This is Microsoft's primary attribution of the ConnectWise Cloud Backup compromise. Storm-0940 has been active since 2021 and targets many industries for data theft; the blog lists 14 targeted sector groups but gives no country breakdown.",
+      "section": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise; What's happening",
+      "sections": ["1", "2"],
+      "report_confidence": "\"Microsoft assesses\" (no confidence level stated)",
+      "supporting": [
+        {"quote": "Microsoft assesses that Storm-0940 was responsible for the recently disclosed ConnectWise supply chain compromise of a multi-tenant application.", "section": "1", "why": "Microsoft's attribution statement for the ConnectWise compromise"},
+        {"quote": "Storm-0940 is a China-state aligned actor (with no known industry aliases) that has been active since 2021 and targets organizations across multiple industries for data theft.", "section": "2", "why": "Actor profile: state alignment, no aliases, active since 2021"},
+        {"quote": "These include aerospace and defense, automotive, chemicals, energy, financial services, government, legal, manufacturing, media, military, semiconductor, software, technology, and think tanks and non-profits.", "section": "2", "why": "Sectors targeted in the ARTEX-driven campaign"}
+      ],
+      "contradicting": [],
+      "evidence_status": "partially supported",
+      "tags": ["attribution", "storm-0940", "china-nexus", "supply-chain", "victimology"]
+    },
+    {
+      "id": "F2",
+      "finding": "After the unauthorised access to ConnectWise Cloud Backup, Storm-0940 used ARTEX to attempt to sign in to more than 2,250 tenants, and in some environments the AI agents went on to Graph reconnaissance, credential changes and privileged role changes.",
+      "detail": "The agents abused the existing trust of compromised ConnectWise application identities to authenticate without interactive user sign-in. Microsoft found follow-on activity in multiple customer environments, including bulk Key Vault secret reads, but stresses this does not by itself show data access.",
+      "section": "What is ARTEX?; Downstream customer access",
+      "sections": ["3", "5", "9", "11"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Following the unauthorized access, Storm-0940 used ARTEX to attempt to sign-in to more than 2,250 tenants.", "section": "3", "why": "Scale of ARTEX-driven downstream sign-in attempts"},
+        {"quote": "In some of these environments, the AI agents (on behalf of the threat actor) progressed beyond authentication to Microsoft Graph and directory operations, including reconnaissance, application credential modifications to establish persistence, and changes involving identities, groups, and privileged roles.", "section": "5", "why": "Follow-on actions performed by the AI agents"},
+        {"quote": "There, they enumerated cloud resources and read secrets at scale across multiple Azure Key Vaults. Key enumeration and a key-unwrapping operation were also observed.", "section": "11", "why": "Key Vault secret access in downstream environments"}
+      ],
+      "contradicting": [
+        {"quote": "Although Microsoft identified Storm-0940-initiated authentication and follow-on activity in multiple customer environments, the presence of an affected application or successful threat actor authentication does not necessarily indicate that customer data was accessed or exfiltrated.", "section": "1", "why": "Authentication does not prove data access or exfiltration"},
+        {"quote": "The presence of an affected application, or even successful authentication, does not necessarily indicate unauthorized data access or data exfiltration.", "section": "5", "why": "Repeats the caveat on data access"}
+      ],
+      "evidence_status": "partially supported",
+      "tags": ["supply-chain", "oauth-abuse", "microsoft-graph", "persistence", "cloud", "connectwise"]
+    },
+    {
+      "id": "F3",
+      "finding": "Between 10 and 14 October 2026, Storm-0940 infrastructure at 144.172.64[.]99 ran an automated cross-tenant password spray against 327 accounts at eight organisations, with no successful authentication observed.",
+      "detail": "Microsoft links this spray to the ConnectWise compromise through infrastructure overlap: public reports on 15 October and ConnectWise's 16 October advisory cited the same 144.172.64.x range and the exact same IP.",
+      "section": "Password Spraying; Downstream customer access",
+      "sections": ["4", "5"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Between October 10 and 14, 2026, Storm-0940 infrastructure at 144.172.64[.]99 conducted an automated cross-tenant password-spray campaign targeting 327 accounts across eight organizations to gain access to Microsoft 365 and Exchange Online.", "section": "4", "why": "Dates, infrastructure, targets and scale of the spray"},
+        {"quote": "An advisory from the affected cloud backup vendor posted on October 16 shared later additional indicators with one IP address matching exactly the 144.172.64[.]99 infrastructure responsible for the earlier password-spray campaign.", "section": "5", "why": "Exact IP overlap linking spray to ConnectWise compromise"}
+      ],
+      "contradicting": [
+        {"quote": "Despite the scale, no successful authentication, token issuance, Graph call, or directory change was observed.", "section": "4", "why": "Spray itself produced no observed access"}
+      ],
+      "evidence_status": "supported",
+      "tags": ["password-spraying", "infrastructure", "initial-access", "connectwise"]
+    },
+    {
+      "id": "F4",
+      "finding": "Some Storm-0940 ARTEX-driven attacks reached privileged access to an organisation's cloud infrastructure in under three hours from initial targeting, though most targeting was not successful.",
+      "detail": "Microsoft's argument is that AI agents compress time to objective: they generate many alerts, but defenders have little time to respond. It reports privileged cloud persistence at \"many organizations\" without giving a count.",
+      "section": "What's happening",
+      "sections": ["1", "2"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "Several of these Storm-0940 ARTEX-driven attacks have resulted in the actor obtaining privileged access to an organization’s cloud infrastructure – including multiple instances where the time from initial targeting to privileged access was less than 3 hours.", "section": "2", "why": "Speed from targeting to privileged access"},
+        {"quote": "However, the speed of the activity allows very little time for Defenders to respond to those alerts and remediate the actor’s access in a coordinated fashion.", "section": "2", "why": "Operational effect of machine-speed activity on defenders"}
+      ],
+      "contradicting": [
+        {"quote": "While the majority of the targeting wasn’t successful, Storm-0940 achieved privileged cloud persistence at many organizations in a brief time.", "section": "2", "why": "Most targeting failed; success count not given"}
+      ],
+      "evidence_status": "asserted only",
+      "tags": ["speed", "agentic-ai", "privilege-escalation", "cloud"]
+    },
+    {
+      "id": "F5",
+      "finding": "ARTEX is an open-source, multi-agent LLM penetration testing framework, written in Go with a Next.js frontend, that can use any AI model and runs an autonomous test from reconnaissance through data exfiltration with little human interaction.",
+      "detail": "The interface defaults to English but can switch to Korean, Mandarin, Spanish or Japanese, and agents record discovered assets and vulnerabilities in a graph. Microsoft says actors across multiple regions use ARTEX and relays public reporting on breaches of Korean financial institutions; it does not name the model Storm-0940 used.",
+      "section": "What is ARTEX?",
+      "sections": ["3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "ARTEX is an open-source penetration testing framework that can use any AI model to automate a variety of offensive security workflows.", "section": "3", "why": "Tool definition and model-agnostic design"},
+        {"quote": "The ARTEX framework is a multi-agent LLM system written in GO with a Next.js frontend. While the UI and generated output default to English, the framework can be switched to Korean, Mandarin, Spanish, or Japanese.", "section": "3", "why": "Architecture, languages and interface options"},
+        {"quote": "ARTEX is a system of LLM-driven agents that run an autonomous penetration test from reconnaissance through data exfiltration with little needed human interaction.", "section": "3", "why": "Scope of autonomy across the kill chain"}
+      ],
+      "contradicting": [],
+      "evidence_status": "asserted only",
+      "tags": ["artex", "tool-architecture", "agentic-ai", "autonomy", "multi-actor"]
+    },
+    {
+      "id": "F6",
+      "finding": "ARTEX accelerated Storm-0940's existing tradecraft rather than adding new techniques: password spraying, internet-facing application exploitation and adding credentials to OAuth applications were already its methods, and ARTEX pushed them to machine speed.",
+      "detail": "Microsoft describes the actor's historical playbook and says OAuth application abuse is typical for it; ARTEX was used to accelerate scanning, reconnaissance, spraying and OAuth abuse at downstream victims.",
+      "section": "What's happening; What is ARTEX?",
+      "sections": ["2", "3"],
+      "report_confidence": "not stated",
+      "supporting": [
+        {"quote": "The actor has historically gained initial access using password spraying and exploitation of internet-facing applications, before using compromised accounts to move through targeted environments.", "section": "2", "why": "Pre-ARTEX initial access tradecraft"},
+        {"quote": "In cloud environments, the actor has also established persistence by adding credentials to existing OAuth applications, allowing continued access to Microsoft 365 resources.", "section": "2", "why": "Pre-ARTEX OAuth persistence tradecraft"},
+        {"quote": "While OAuth application abuse is a typical part of Storm-0940’s toolset, in this case the actor used ARTEX to accelerate the activity to machine speed.", "section": "3", "why": "ARTEX framed as an accelerant of existing methods"}
+      ],
+      "contradicting": [],
+      "evidence_status": "supported",
+      "tags": ["tradecraft", "oauth-abuse", "password-spraying", "storm-0940", "agentic-ai"]
+    }
+  ],
+  "key_statistics": [
+    {"statistic": "Tenants ARTEX attempted to sign in to after ConnectWise access", "value": "more than 2,250", "quote": "Following the unauthorized access, Storm-0940 used ARTEX to attempt to sign-in to more than 2,250 tenants.", "section": "3"},
+    {"statistic": "Password-spray failed logons and peak rate", "value": "151,000+ failures; peak 2,900 per minute on 11 October; 111,000+ in one day", "quote": "During this large campaign, Microsoft telemetry captured 151,000+ failed logon events, with activity peaking on October 11 at 2,900 failures per minute and concentrating more than 111,000 failures into a single day.", "section": "4"},
+    {"statistic": "Heavily targeted accounts and lockout share", "value": "48 accounts with more than 1,000 failures; nearly 98% lockouts", "quote": "48 accounts received more than 1,000 failures, and lockout responses represented nearly 98% of all activity.", "section": "4"},
+    {"statistic": "Password-spray scope", "value": "327 accounts across eight organisations", "quote": "Between October 10 and 14, 2026, Storm-0940 infrastructure at 144.172.64[.]99 conducted an automated cross-tenant password-spray campaign targeting 327 accounts across eight organizations to gain access to Microsoft 365 and Exchange Online.", "section": "4"},
+    {"statistic": "Fastest time from targeting to privileged access", "value": "less than 3 hours", "quote": "Several of these Storm-0940 ARTEX-driven attacks have resulted in the actor obtaining privileged access to an organization’s cloud infrastructure – including multiple instances where the time from initial targeting to privileged access was less than 3 hours.", "section": "1"}
+  ],
+  "limitations_stated_by_report": [
+    {"quote": "Although Microsoft identified Storm-0940-initiated authentication and follow-on activity in multiple customer environments, the presence of an affected application or successful threat actor authentication does not necessarily indicate that customer data was accessed or exfiltrated.", "section": "1"},
+    {"quote": "These IPs were seen accessing the Graph API via the compromised apps. However, since they are VPN IPs, it is transient and relevant for investigation on October 15 and 16 in context with compromised applications.", "section": "15"},
+    {"quote": "Importantly, the absence of results should not be treated as confirmation that no access occurred; Graph API telemetry should be considered alongside the application permissions and service principal authentication activity identified in the previous hunting steps.", "section": "18"}
+  ],
+  "analyst_notes": "My judgement: this is Microsoft's primary attribution and telemetry for Storm-0940 (the spray statistics, 2,250+ tenant figure, sub-three-hour access and IOCs are first-hand), but the ARTEX tool description and the Korean financial institution use are general or relayed from unnamed public reporting, and the ConnectWise disclosure details come from ConnectWise and Huntress. The blog gives no confidence level for the attribution, no victim counts beyond 'hundreds' and 'many', no country breakdown, does not name the LLM or say how much was human-directed versus autonomous beyond 'AI agents operating on behalf of the threat actor', and explicitly says Storm-0940 has no known industry aliases, so it does not itself link Storm-0940 to any other vendor's cluster; any overlap with other vendors' ARTEX actors must come from other sources. The ATT&CK list is Microsoft's as printed and has not been validated.",
+  "quotes_worth_keeping": [
+    {"quote": "Agents are not constrained by factors affecting humans – they can work around the clock, on weekends, and on holidays and attempt multiple breach paths simultaneously...", "section": "1"},
+    {"quote": "In October 2026, public reporting noted that the ARTEX framework was being used by threat actors, such as the personal data breaches targeting Korean financial institutions. Microsoft Threat Intelligence has identified threat actors across multiple geographic regions leveraging the ARTEX framework.", "section": "3"},
+    {"quote": "...the AI agents operating on behalf of the threat actor continued to use the same IP range to authenticate to customer environments using the illicit access acquired through these stolen app credentials...", "section": "5"},
+    {"quote": "The activity conducted by the threat actor through the usage of ARTEX framework did not result from a compromise of or a vulnerability in Microsoft corporate systems, products, or services.", "section": "1"},
+    {"quote": "During the ConnectWise supply chain compromise, Storm-0940 used ARTEX to accelerate scanning and reconnaissance, password spraying, and OAuth application abuse at downstream victims.", "section": "2"},
+    {"quote": "These changes can remain active as a backdoor even after the original compromised application is mediated.", "section": "5"}
+  ]
+}
