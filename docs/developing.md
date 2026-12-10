@@ -57,9 +57,9 @@ cd desktop; npm test               # the app itself, on a scratch store
 
 In a cloud session run the desktop tests as `cd desktop && ELECTRON_DISABLE_SANDBOX=1 xvfb-run -a npm test`, after `check_all.py` has built the packs.
 
-On GitHub the Check workflow runs the same command as three parallel jobs (`--part=packs`, `base`, `apps`) and skips changes that only touch plans and notes (the list is in `.github/workflows/check.yml`); the Nightly workflow runs it whole, with the extension bundle tests (#193); it is started by hand (Run workflow) or by a maintainer's own scheduler, and has no schedule in the repo. Locally, always run it with no `--part`.
+This repository runs no automated checks on GitHub (the Check and Nightly workflows were removed on 2026-12-10; the maintainer runs them privately). `check_all.py` also takes `--part=packs`, `base` or `apps` to run one part. Locally, always run it with no `--part`.
 
-Use `$env:PYTHONUTF8 = "1"` on Windows. Run `check_all.py` after any engine change, never only one pack. `tests/smoke_debug.py <pack>` maps a smoke failure to its line. The base template has its own asserting test, `tests/run_runtime.py`. The example pack (ARTEX) has `tests/run_example.py`: card counts per type, each type's role, the tabs, a sample draft's Report output headings, the Framework tab opening on Why / Hypothesis, and no console errors, compared with `tests/example-expect.json`; any difference fails `check_all.py`. If the change is meant (new evidence), run `python -I tests/run_example.py packs/artex/dist/report-builder.html --update` and commit the file. GitHub runs `check_all.py` on Windows and Ubuntu for every pull request (`.github/workflows/check.yml`); the desktop self-test is not part of it, because it needs a Research folder's workspaces. Fonts: IBM Plex Sans Condensed and IBM Plex Mono are bundled in `engine/fonts/` and inlined into every page.
+Use `$env:PYTHONUTF8 = "1"` on Windows. Run `check_all.py` after any engine change, never only one pack. `tests/smoke_debug.py <pack>` maps a smoke failure to its line. The base template has its own asserting test, `tests/run_runtime.py`. The example pack (ARTEX) has `tests/run_example.py`: card counts per type, each type's role, the tabs, a sample draft's Report output headings, the Framework tab opening on Why / Hypothesis, and no console errors, compared with `tests/example-expect.json`; any difference fails `check_all.py`. If the change is meant (new evidence), run `python -I tests/run_example.py packs/artex/dist/report-builder.html --update` and commit the file. Fonts: IBM Plex Sans Condensed and IBM Plex Mono are bundled in `engine/fonts/` and inlined into every page.
 
 ### The How to use tab
 
@@ -85,7 +85,7 @@ The release path for the builder as a Claude artifact (spec #98, ADR 0011): a Cl
 
 ## Publishing
 
-The release files (the MCP App's `.mcpb`, and zips of the Claude plugin and the ChatGPT plugin) are built only when a release is tagged (`.github/workflows/release.yml`: raise `version` in `mcp/package.json`, run `npm run pack:openai` in `mcp/`, commit, then tag `v<version>`), never by hand.
+The release files (the MCP App's `.mcpb`, and zips of the Claude plugin and the ChatGPT plugin) are built by the maintainer and attached to the GitHub release by hand: this repository runs no GitHub workflows (the Release workflow was removed on 2026-12-10). To make them: raise `version` in `mcp/package.json`, run `npm run pack:openai` in `mcp/`, run `python -I check_all.py`, commit, and tag `v<version>`. Then in `mcp/` run `npm ci`, `npm test` and `npm run test:bundle`, copy `dist/tia-report-builder-<version>.mcpb` to `report-builder.mcpb`, zip the contents of `plugin/` as `report-builder-claude-plugin.zip` and of `openai-plugin/` as `report-builder-chatgpt-plugin.zip`, and upload the three files to the release for that tag.
 
 Builders are not published by default (desktop only, since 2026-11-25). The engine still runs as a claude.ai artifact if that is wanted again; publishing needs Heath's yes.
 
