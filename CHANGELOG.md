@@ -5,7 +5,7 @@ All notable changes to Report Builder are listed here, newest first. The format 
 ## [Unreleased]
 
 ### Removed
-- The Check and Nightly GitHub workflows (`.github/workflows/check.yml`, `nightly.yml`) are gone from this repository: a public repo should not run code from pull requests, and the checks are run privately before changes land. Run `python -I check_all.py` yourself before opening a pull request. The README badge went with them.
+- All GitHub workflows are gone from this repository (`.github/workflows/check.yml`, `nightly.yml`, `release.yml`): a public repo should not run code from pull requests, so the checks are run privately before changes land and the release files are built and attached by hand (`docs/developing.md`, Publishing). Run `python -I check_all.py` yourself before opening a pull request. The README badge went with them.
 
 ## [1.0.0] - 2026-12-08
 

@@ -23,7 +23,7 @@ Record each run: result (pass, fail, or blocked with the reason), date (YYYY-MM-
 | 15 | Fresh PC, no Research folder | On a Windows PC that has never had the builder: lines 1, 2 and 4 again. Pass: works with no Research folder and no Python. | | | |
 | 16 | A Research workspace (optional) | Add the server by hand with `--research` and `--host openai` (`mcp/INSTALL.md` section 11), open the OT attack modules report from the sidebar, and repeat lines 5, 7 and 8 on it. Pass: as for those lines; `add_cards` politely refuses (its evidence lives in the folder's registers). | | | |
 | 17 | Claude unchanged | After the plugin is installed and used: in the Claude desktop app, run CERTIFY.md lines 4 and 5 on any builder. Pass: Claude works as before (the page still says Claude). | | | |
-| 18 | Automated checks | `python -I check_all.py`, `npm test` in `mcp/` (includes the ChatGPT plugin's tests and its stale check), the Check workflow green on Windows, and a dry run of the Release workflow producing `report-builder.mcpb`, `report-builder-claude-plugin.zip` and `report-builder-chatgpt-plugin.zip`. Pass: all green, all three files. | | | |
+| 18 | Automated checks | `python -I check_all.py`, `npm test` in `mcp/` (includes the ChatGPT plugin's tests and its stale check), and the release files built by hand (`docs/developing.md`, Publishing): `report-builder.mcpb`, `report-builder-claude-plugin.zip` and `report-builder-chatgpt-plugin.zip`. Pass: all green, all three files. | | | |
 
 ## Not checked by stand-in tests (watch for these in the real app)
 
