@@ -4,6 +4,9 @@ All notable changes to Report Builder are listed here, newest first. The format 
 
 ## [Unreleased]
 
+### Removed
+- The Check and Nightly GitHub workflows (`.github/workflows/check.yml`, `nightly.yml`) are gone from this repository: a public repo should not run code from pull requests, and the checks are run privately before changes land. Run `python -I check_all.py` yourself before opening a pull request. The README badge went with them.
+
 ## [1.0.0] - 2026-12-08
 
 The first public release. One version number for the builder (`VERSION`), the Claude plugin and the MCP App and ChatGPT plugin (`mcp/package.json`).

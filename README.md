@@ -1,7 +1,5 @@
 # Report Builder
 
-[![Check](https://github.com/hmoodie-gif/report-builder/actions/workflows/check.yml/badge.svg)](https://github.com/hmoodie-gif/report-builder/actions/workflows/check.yml)
-
 > **This is a work in progress.** The visual design, the UI elements and the overall flow of the tool are still being actively worked on, and any feedback or suggestions would be greatly appreciated. If you try it, please answer the ten questions in [REQUESTED-FEEDBACK.md](REQUESTED-FEEDBACK.md).
 
 Report Builder is a free, open-source workspace for writing threat intelligence reports you can stand behind. You start with a working hypothesis. You bring in your sources, and each one becomes an evidence card with the exact quote and where it came from. The tool then helps you plan sections around the questions your evidence needs to answer. As you write, every claim links back to its card, so readers and reviewers can check it. Claude or ChatGPT works alongside you as a second reader. It suggests edits, checks quotes against the source, and shows every change it makes with the reasons behind it, so you stay in control. It runs inside Claude or the ChatGPT desktop app, saves to your own folder, and comes with a full example report to explore.
